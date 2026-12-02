@@ -267,10 +267,11 @@
 
                     <div>
                         <p id="todayGregorian" class="text-lg sm:text-xl font-bold text-white">Memuat tanggal...</p>
-                        <p id="todayHijri" class="text-sm text-emerald-200/90 mt-0.5 flex items-center gap-1.5">
+                        <button type="button" id="todayHijri" class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-sm font-bold text-amber-200 transition active:scale-95 cursor-pointer" title="Klik untuk melihat Kalender Islam & Hari Besar">
                             <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
-                            <span>Memuat kalender Hijriah...</span>
-                        </p>
+                            <span id="todayHijriText">Memuat kalender Hijriah...</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">Kalender</span>
+                        </button>
                     </div>
 
                     <!-- Pemilih Provinsi & Kota/Kabupaten -->
@@ -444,45 +445,55 @@
                     </div>
                 </div>
 
-                <!-- Baris Ringkas: Kompas Kiblat Bergerak & Tombol Ikon Pengaturan Adzan -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                    <div class="sm:col-span-9 flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
-                        <!-- Kompas Kiblat Bergerak -->
-                        <div class="relative w-20 h-20 rounded-full bg-gradient-to-b from-emerald-950 to-slate-900 border-2 border-emerald-500/40 shadow-inner flex items-center justify-center shrink-0">
-                            <!-- Cincin Arah Mata Angin (Berputar mengikuti heading kompas HP) -->
-                            <div id="qiblaCompassDial" class="absolute inset-1 rounded-full transition-transform duration-150 ease-out" style="transform: rotate(0deg);">
-                                <span class="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] font-extrabold text-rose-400">U</span>
-                                <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[8px] font-bold text-slate-400">S</span>
-                                <span class="absolute left-1 top-1/2 -translate-y-1/2 text-[8px] font-bold text-slate-400">B</span>
-                                <span class="absolute right-1 top-1/2 -translate-y-1/2 text-[8px] font-bold text-slate-400">T</span>
+                <!-- Kompas Kiblat Full + Pilihan Gambar Piringan + Tombol Atur Adzan -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+                    <div class="sm:col-span-9 flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                        <!-- Kompas Kiblat Full (144px) -->
+                        <div class="relative w-36 h-36 rounded-full bg-gradient-to-b from-emerald-950 to-slate-900 border-2 border-emerald-500/50 shadow-xl flex items-center justify-center shrink-0 overflow-hidden">
+                            <!-- Gambar / Piringan Kompas (Berputar mengikuti heading kompas HP) -->
+                            <div id="qiblaCompassDial" class="absolute inset-0 rounded-full transition-transform duration-150 ease-out" style="transform: rotate(0deg);">
+                                <img id="qiblaCompassImage" src="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300" alt="Piringan Kompas" class="w-full h-full object-cover opacity-35">
+                                <span class="absolute top-1.5 left-1/2 -translate-x-1/2 text-[11px] font-extrabold text-rose-400 drop-shadow">U</span>
+                                <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-200 drop-shadow">S</span>
+                                <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-200 drop-shadow">B</span>
+                                <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-200 drop-shadow">T</span>
                             </div>
 
                             <!-- Penunjuk Arah Kiblat / Ka'bah -->
                             <div id="qiblaNeedleWrapper" class="relative z-10 w-full h-full flex items-start justify-center transition-transform duration-150 ease-out" style="transform: rotate(295deg);">
-                                <div class="mt-1 flex flex-col items-center">
-                                    <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 border border-amber-200 shadow-sm shadow-amber-400/60" title="Arah Ka'bah"></span>
-                                    <span class="w-0.5 h-5 bg-gradient-to-b from-amber-400 to-transparent"></span>
+                                <div class="mt-2 flex flex-col items-center">
+                                    <span class="w-4 h-4 rounded-md bg-amber-400 border-2 border-white shadow-lg shadow-amber-400/70" title="Arah Ka'bah"></span>
+                                    <span class="w-1 h-10 bg-gradient-to-b from-amber-300 to-transparent"></span>
                                 </div>
                             </div>
 
                             <!-- Titik Pusat Kompas -->
-                            <div class="absolute w-2.5 h-2.5 rounded-full bg-white ring-2 ring-emerald-500 z-20"></div>
+                            <div class="absolute w-3.5 h-3.5 rounded-full bg-white ring-2 ring-emerald-500 z-20 shadow"></div>
                         </div>
 
-                        <div class="flex-1 min-w-0">
-                            <div class="flex items-center justify-between gap-2">
+                        <div class="flex-1 min-w-0 w-full space-y-2.5 text-center sm:text-left">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
                                 <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
-                                    <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                                    Kompas Kiblat
+                                    <i data-lucide="compass" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                                    Kompas Kiblat Penuh
                                 </span>
-                                <button type="button" id="btnEnableCompassSensor" class="px-2 py-0.5 rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold transition">
-                                    Sensor HP
+                                <button type="button" id="btnEnableCompassSensor" class="px-2.5 py-1 rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold transition">
+                                    Aktifkan Sensor HP
                                 </button>
                             </div>
-                            <p id="qiblaDirectionText" class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">295° Barat Laut</p>
-                            <p id="qiblaCompassStatus" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                            <p id="qiblaDirectionText" class="text-base font-extrabold text-emerald-700 dark:text-emerald-400">295° Barat Laut</p>
+                            <p id="qiblaCompassStatus" class="text-[11px] text-slate-500 dark:text-slate-400">
                                 Arahkan sisi atas HP sesuai kompas • Ka'bah di tanda emas
                             </p>
+
+                            <!-- Pilihan Gambar Piringan Kompas -->
+                            <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                                <span class="text-[10px] font-bold text-slate-500 dark:text-slate-400">Gambar:</span>
+                                <button type="button" data-compass-img="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300" class="btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">Logo</button>
+                                <button type="button" data-compass-img="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQLJVf_wApLlPqRgtzORnGZ9M4NdhgykTkklfjSMYIv9mirS1rQ2RNR7UfT6kY4LrlQbk6Ur41N29OFSFc" class="btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Makkah</button>
+                                <button type="button" data-compass-img="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTG4gJU7BKpzEMTCBccIOPmbVRZQd4YVkWDQqsoLFOD8xnTbIMdARa9BfadmNXfSM8ttc6wTckAhMJXNIU" class="btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Madinah</button>
+                                <button type="button" data-compass-img="" class="btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">Polos</button>
+                            </div>
                         </div>
                     </div>
 
@@ -801,6 +812,52 @@
             <button type="button" id="btnSaveCloseAdzanSettings" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
                 Simpan &amp; Tutup
             </button>
+        </div>
+    </div>
+
+    <!-- Modal Kalender Islam & Hari Besar -->
+    <div id="islamicCalendarModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="calendar-heart" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                        Kalender Islam &amp; Hari Besar
+                    </h3>
+                    <p id="hijriModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Klik tanggal untuk melihat hari besar Islam</p>
+                </div>
+                <button type="button" id="btnCloseHijriModal" aria-label="Tutup Kalender Islam" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Navigasi Bulan Hijriah -->
+            <div class="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 rounded-2xl border border-slate-200/80 dark:border-slate-700/80">
+                <button type="button" id="btnPrevHijriMonth" class="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="hijriMonthYearTitle" class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400">—</span>
+                <button type="button" id="btnNextHijriMonth" class="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Grid Kalender Hijriah -->
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400 uppercase">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div id="hijriCalendarGrid" class="grid grid-cols-7 gap-1.5 text-center"></div>
+
+            <!-- Info Hari Besar Tanggal Terpilih & Daftar Hari Besar Islam -->
+            <div id="selectedHijriHolidayBox" class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-xs text-emerald-950 dark:text-emerald-100 space-y-1">
+                <p class="font-extrabold">Hari Besar pada Tanggal Terpilih:</p>
+                <p id="selectedHijriHolidayDetail" class="text-emerald-800 dark:text-emerald-300">Pilih salah satu tanggal pada kalender di atas.</p>
+            </div>
+
+            <div class="space-y-2">
+                <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Hari Besar Islam Utama (Sepanjang Tahun Hijriah)</p>
+                <div id="allIslamicHolidaysList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1 text-xs"></div>
+            </div>
         </div>
     </div>
 
@@ -1744,7 +1801,8 @@
                 const hijriStr = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
                     day: 'numeric', month: 'long', year: 'numeric'
                 }).format(now);
-                document.getElementById('todayHijri').innerHTML = `<i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i><span>${hijriStr} H</span>`;
+                const textEl = document.getElementById('todayHijriText');
+                if (textEl) textEl.textContent = `${hijriStr} H`;
             } catch (e) {}
         }
 
@@ -2575,6 +2633,201 @@
             });
         }
 
+        const ISLAMIC_HOLIDAYS = [
+            { month: 1, day: 1, name: 'Tahun Baru Islam (1 Muharram)' },
+            { month: 1, day: 9, name: 'Puasa Tasu\'a (9 Muharram)' },
+            { month: 1, day: 10, name: 'Hari Asyura (10 Muharram)' },
+            { month: 3, day: 12, name: 'Maulid Nabi Muhammad SAW' },
+            { month: 7, day: 27, name: 'Isra Mi\'raj Nabi Muhammad SAW' },
+            { month: 8, day: 15, name: 'Nisfu Sya\'ban' },
+            { month: 9, day: 1, name: 'Awal Ramadhan' },
+            { month: 9, day: 17, name: 'Nuzulul Qur\'an' },
+            { month: 10, day: 1, name: 'Hari Raya Idul Fitri (1 Syawal)' },
+            { month: 12, day: 8, name: 'Hari Tarwiyah (8 Dzulhijjah)' },
+            { month: 12, day: 9, name: 'Puasa Arafah (9 Dzulhijjah)' },
+            { month: 12, day: 10, name: 'Hari Raya Idul Adha (10 Dzulhijjah)' },
+            { month: 12, day: 11, name: 'Hari Tasyrik Pertama' },
+            { month: 12, day: 12, name: 'Hari Tasyrik Kedua' },
+            { month: 12, day: 13, name: 'Hari Tasyrik Ketiga' }
+        ];
+
+        const HIJRI_MONTHS_ID = [
+            'Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir',
+            'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Sya\'ban',
+            'Ramadhan', 'Syawal', 'Dzulkaidah', 'Dzulhijjah'
+        ];
+
+        function getHijriPartsForDate(dateObj) {
+            try {
+                const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'numeric', year: 'numeric'
+                }).formatToParts(dateObj);
+                const day = parseInt(parts.find(p => p.type === 'day')?.value || '1', 10);
+                const month = parseInt(parts.find(p => p.type === 'month')?.value || '1', 10);
+                const year = parseInt(parts.find(p => p.type === 'year')?.value || '1448', 10);
+                return { day, month, year };
+            } catch (e) {
+                return { day: 1, month: 1, year: 1448 };
+            }
+        }
+
+        function initHijriCalendarModalAndCompassImages() {
+            const savedImg = localStorage.getItem('adzanpro_compass_img');
+            const imgEl = document.getElementById('qiblaCompassImage');
+            if (savedImg !== null && imgEl) {
+                if (savedImg) {
+                    imgEl.src = savedImg;
+                    imgEl.classList.remove('hidden');
+                } else {
+                    imgEl.classList.add('hidden');
+                }
+            }
+
+            document.querySelectorAll('.btn-compass-img').forEach(btn => {
+                const targetUrl = btn.getAttribute('data-compass-img') || '';
+                const isActive = savedImg !== null ? savedImg === targetUrl : targetUrl.includes('1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P');
+                btn.className = isActive
+                    ? 'btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white'
+                    : 'btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+
+                btn.addEventListener('click', () => {
+                    localStorage.setItem('adzanpro_compass_img', targetUrl);
+                    document.querySelectorAll('.btn-compass-img').forEach(b => {
+                        b.className = 'btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+                    });
+                    btn.className = 'btn-compass-img px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white';
+                    if (imgEl) {
+                        if (targetUrl) {
+                            imgEl.src = targetUrl;
+                            imgEl.classList.remove('hidden');
+                        } else {
+                            imgEl.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+
+            const modal = document.getElementById('islamicCalendarModal');
+            const todayParts = getHijriPartsForDate(new Date());
+            let viewMonth = todayParts.month;
+            let viewYear = todayParts.year;
+
+            const renderAllHolidays = () => {
+                const listEl = document.getElementById('allIslamicHolidaysList');
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                ISLAMIC_HOLIDAYS.forEach(h => {
+                    const div = document.createElement('div');
+                    div.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-between gap-2';
+                    div.innerHTML = `<span class="font-bold text-slate-800 dark:text-slate-100">${h.name}</span><span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 shrink-0">${h.day} ${HIJRI_MONTHS_ID[h.month - 1]}</span>`;
+                    listEl.appendChild(div);
+                });
+            };
+
+            const renderHijriMonth = () => {
+                const titleEl = document.getElementById('hijriMonthYearTitle');
+                const gridEl = document.getElementById('hijriCalendarGrid');
+                if (!titleEl || !gridEl) return;
+
+                titleEl.textContent = `${HIJRI_MONTHS_ID[viewMonth - 1] || ''} ${viewYear} H`;
+                gridEl.innerHTML = '';
+
+                // Petakan hari Gregorian ke bulan Hijriah terpilih
+                const baseDate = new Date();
+                const monthEntries = [];
+                for (let offset = -40; offset <= 40; offset++) {
+                    const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + offset);
+                    const p = getHijriPartsForDate(d);
+                    if (p.month === viewMonth && p.year === viewYear && !monthEntries.some(e => e.day === p.day)) {
+                        monthEntries.push({ day: p.day, dateObj: d, weekday: d.getDay() });
+                    }
+                }
+                monthEntries.sort((a, b) => a.day - b.day);
+
+                if (monthEntries.length === 0) {
+                    for (let day = 1; day <= 30; day++) {
+                        monthEntries.push({ day, dateObj: null, weekday: (day - 1) % 7 });
+                    }
+                }
+
+                const leadingBlanks = monthEntries[0].weekday;
+                for (let i = 0; i < leadingBlanks; i++) {
+                    const blank = document.createElement('div');
+                    gridEl.appendChild(blank);
+                }
+
+                monthEntries.forEach(entry => {
+                    const holiday = ISLAMIC_HOLIDAYS.find(h => h.month === viewMonth && h.day === entry.day);
+                    const isToday = entry.day === todayParts.day && viewMonth === todayParts.month && viewYear === todayParts.year;
+
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.className = `py-2 rounded-xl text-xs font-bold border transition flex flex-col items-center justify-center relative ${
+                        isToday
+                            ? 'bg-emerald-600 text-white border-emerald-500 ring-2 ring-amber-400'
+                            : holiday
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-700 hover:bg-amber-100'
+                                : 'bg-slate-50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-200 border-slate-200/70 dark:border-slate-700/70 hover:border-emerald-400'
+                    }`;
+                    cell.innerHTML = `<span>${entry.day}</span>${holiday ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-0.5"></span>' : ''}`;
+
+                    cell.addEventListener('click', () => {
+                        const detailEl = document.getElementById('selectedHijriHolidayDetail');
+                        if (!detailEl) return;
+                        const labelDate = `${entry.day} ${HIJRI_MONTHS_ID[viewMonth - 1]} ${viewYear} H`;
+                        if (holiday) {
+                            detailEl.innerHTML = `<strong>${labelDate}:</strong> ${holiday.name}`;
+                        } else {
+                            detailEl.textContent = `${labelDate} — Tidak ada peringatan hari besar Islam khusus pada tanggal ini.`;
+                        }
+                    });
+
+                    gridEl.appendChild(cell);
+                });
+            };
+
+            const openCalendarModal = () => {
+                viewMonth = todayParts.month;
+                viewYear = todayParts.year;
+                renderHijriMonth();
+                renderAllHolidays();
+                const currentHoliday = ISLAMIC_HOLIDAYS.find(h => h.month === todayParts.month && h.day === todayParts.day);
+                const detailEl = document.getElementById('selectedHijriHolidayDetail');
+                if (detailEl) {
+                    detailEl.innerHTML = currentHoliday
+                        ? `<strong>Hari Ini (${todayParts.day} ${HIJRI_MONTHS_ID[todayParts.month - 1]} ${todayParts.year} H):</strong> ${currentHoliday.name}`
+                        : `Hari ini: <strong>${todayParts.day} ${HIJRI_MONTHS_ID[todayParts.month - 1]} ${todayParts.year} H</strong>. Ketuk tanggal lain untuk mengecek hari besar.`;
+                }
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+            };
+
+            document.getElementById('todayHijri')?.addEventListener('click', openCalendarModal);
+            document.getElementById('btnCloseHijriModal')?.addEventListener('click', () => {
+                modal?.classList.add('hidden');
+                modal?.classList.remove('flex');
+            });
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+            document.getElementById('btnPrevHijriMonth')?.addEventListener('click', () => {
+                viewMonth--;
+                if (viewMonth < 1) { viewMonth = 12; viewYear--; }
+                renderHijriMonth();
+            });
+            document.getElementById('btnNextHijriMonth')?.addEventListener('click', () => {
+                viewMonth++;
+                if (viewMonth > 12) { viewMonth = 1; viewYear++; }
+                renderHijriMonth();
+            });
+        }
+
         // Bootstrap Aplikasi
         window.addEventListener('DOMContentLoaded', async () => {
             const savedTheme = localStorage.getItem('nida_theme');
@@ -2624,6 +2877,7 @@
             setInterval(updateClockAndCountdown, 1000);
 
             initHeroCarousel();
+            initHijriCalendarModalAndCompassImages();
             await loadProvinsi(false);
             initConditionalPreAlertControls();
             if (!localStorage.getItem('nida_kabkota')) {

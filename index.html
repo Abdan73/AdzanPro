@@ -172,8 +172,8 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <!-- Status API / Cache -->
-                <div id="apiStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+                <!-- Status API / Cache (disembunyikan untuk tampilan GitHub bersih) -->
+                <div id="apiStatusBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                     <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span id="apiStatusText" class="hidden md:inline">Menghubungkan...</span>
                     <span id="apiStatusTextMobile" class="md:hidden">API</span>
@@ -191,8 +191,8 @@
                     <span class="hidden sm:inline">Install App</span>
                 </button>
 
-                <!-- Refresh API -->
-                <button id="btnRefreshApi" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" title="Perbarui Data Terbaru dari equran.id">
+                <!-- Refresh API (disembunyikan) -->
+                <button id="btnRefreshApi" class="hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" title="Perbarui Data Terbaru dari equran.id">
                     <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 </button>
 
@@ -444,94 +444,54 @@
                     </div>
                 </div>
 
-                <!-- Pengaturan Tambahan: Adzan Subuh & Background Keep-Alive -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Adzan Subuh Otomatis</p>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Lafaz khusus waktu Subuh</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="toggleAutoSubuhAdzan" class="sr-only peer" checked>
-                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
-                        </label>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Anti-Sleep Tab Latar</p>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Cegah browser tidur saat minimize</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="toggleBackgroundKeepAlive" class="sr-only peer" checked>
-                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:after:transition-all peer-checked:bg-amber-500"></div>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Arah Kiblat Wilayah & Koreksi Menit (Ihtiyath) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                                <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                                Arah Kiblat
-                            </p>
-                            <p id="qiblaDirectionText" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">295° Barat Laut</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Ka'bah</span>
-                    </div>
-
-                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
-                        <div>
-                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Koreksi Jadwal</p>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Penyesuaian menit (ihtiyath)</p>
-                        </div>
-                        <div class="flex items-center gap-1">
-                            <input type="number" id="inputScheduleOffsetMin" min="-30" max="30" value="0" aria-label="Koreksi menit jadwal sholat" class="w-14 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-right text-xs font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
-                            <span class="text-[11px] text-slate-500">mnt</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pengingat Pra-Waktu Sholat Kondisional -->
-                <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">Pengingat Awal Waktu Kondisional</p>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyi pengingat sebelum masuk waktu sholat</p>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                            <input type="checkbox" id="togglePreAlert" class="sr-only peer" checked>
-                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
-                        </label>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                        <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                            <span class="font-semibold text-slate-700 dark:text-slate-300">Waktu Sebelumnya</span>
-                            <div class="flex items-center gap-1">
-                                <input type="number" id="inputPreAlertMinutes" min="1" max="60" value="10" class="w-14 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-right font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
-                                <span class="text-[11px] text-slate-500">mnt</span>
+                <!-- Baris Ringkas: Kompas Kiblat Bergerak & Tombol Ikon Pengaturan Adzan -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <div class="sm:col-span-9 flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                        <!-- Kompas Kiblat Bergerak -->
+                        <div class="relative w-20 h-20 rounded-full bg-gradient-to-b from-emerald-950 to-slate-900 border-2 border-emerald-500/40 shadow-inner flex items-center justify-center shrink-0">
+                            <!-- Cincin Arah Mata Angin (Berputar mengikuti heading kompas HP) -->
+                            <div id="qiblaCompassDial" class="absolute inset-1 rounded-full transition-transform duration-150 ease-out" style="transform: rotate(0deg);">
+                                <span class="absolute top-0.5 left-1/2 -translate-x-1/2 text-[9px] font-extrabold text-rose-400">U</span>
+                                <span class="absolute bottom-0.5 left-1/2 -translate-x-1/2 text-[8px] font-bold text-slate-400">S</span>
+                                <span class="absolute left-1 top-1/2 -translate-y-1/2 text-[8px] font-bold text-slate-400">B</span>
+                                <span class="absolute right-1 top-1/2 -translate-y-1/2 text-[8px] font-bold text-slate-400">T</span>
                             </div>
+
+                            <!-- Penunjuk Arah Kiblat / Ka'bah -->
+                            <div id="qiblaNeedleWrapper" class="relative z-10 w-full h-full flex items-start justify-center transition-transform duration-150 ease-out" style="transform: rotate(295deg);">
+                                <div class="mt-1 flex flex-col items-center">
+                                    <span class="w-2.5 h-2.5 rounded-sm bg-amber-400 border border-amber-200 shadow-sm shadow-amber-400/60" title="Arah Ka'bah"></span>
+                                    <span class="w-0.5 h-5 bg-gradient-to-b from-amber-400 to-transparent"></span>
+                                </div>
+                            </div>
+
+                            <!-- Titik Pusat Kompas -->
+                            <div class="absolute w-2.5 h-2.5 rounded-full bg-white ring-2 ring-emerald-500 z-20"></div>
                         </div>
 
-                        <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                            <span class="font-semibold text-slate-700 dark:text-slate-300">Suara Awal</span>
-                            <select id="selectPreAlertSound" class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none">
-                                <option value="chime">Nada Lembut</option>
-                                <option value="adzan">Suara Adzan</option>
-                            </select>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                                    <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                                    Kompas Kiblat
+                                </span>
+                                <button type="button" id="btnEnableCompassSensor" class="px-2 py-0.5 rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold transition">
+                                    Sensor HP
+                                </button>
+                            </div>
+                            <p id="qiblaDirectionText" class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 mt-0.5">295° Barat Laut</p>
+                            <p id="qiblaCompassStatus" class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                                Arahkan sisi atas HP sesuai kompas • Ka'bah di tanda emas
+                            </p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5" id="preAlertPrayersContainer">
-                        <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mr-1">Kondisi waktu:</span>
-                        <button type="button" data-pre-key="subuh" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Subuh</button>
-                        <button type="button" data-pre-key="dzuhur" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Dzuhur</button>
-                        <button type="button" data-pre-key="ashar" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Ashar</button>
-                        <button type="button" data-pre-key="maghrib" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Maghrib</button>
-                        <button type="button" data-pre-key="isya" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Isya</button>
+                    <!-- Tombol Ikon Saja untuk Membuka Pop-Up Pengaturan Adzan -->
+                    <div class="sm:col-span-3 flex sm:flex-col items-center justify-between sm:justify-center gap-2 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
+                        <button type="button" id="btnOpenAdzanSettingsModal" aria-label="Pengaturan Adzan" title="Pengaturan Adzan" class="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25 flex items-center justify-center transition active:scale-95">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+                        </button>
+                        <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 text-center leading-tight">Atur Adzan</span>
                     </div>
                 </div>
             </div>
@@ -747,6 +707,103 @@
         </div>
     </div>
 
+    <!-- Modal Pop-Up Pengaturan Adzan -->
+    <div id="adzanSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                    Pengaturan Adzan
+                </h3>
+                <button type="button" id="btnCloseAdzanSettingsModal" aria-label="Tutup Pengaturan Adzan" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Adzan Subuh & Anti-Sleep Tab -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50">
+                    <div>
+                        <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Adzan Subuh Otomatis</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Lafaz khusus waktu Subuh</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="toggleAutoSubuhAdzan" class="sr-only peer" checked>
+                        <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50">
+                    <div>
+                        <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Anti-Sleep Tab Latar</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Cegah browser tidur saat minimize</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="toggleBackgroundKeepAlive" class="sr-only peer" checked>
+                        <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Koreksi Menit (Ihtiyath) -->
+            <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                <div>
+                    <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Koreksi Jadwal</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Penyesuaian menit (ihtiyath)</p>
+                </div>
+                <div class="flex items-center gap-1">
+                    <input type="number" id="inputScheduleOffsetMin" min="-30" max="30" value="0" aria-label="Koreksi menit jadwal sholat" class="w-14 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-right text-xs font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
+                    <span class="text-[11px] text-slate-500">mnt</span>
+                </div>
+            </div>
+
+            <!-- Pengingat Pra-Waktu Sholat Kondisional -->
+            <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-extrabold text-slate-900 dark:text-white">Pengingat Awal Waktu Kondisional</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyi pengingat sebelum masuk waktu sholat</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="togglePreAlert" class="sr-only peer" checked>
+                        <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                        <span class="font-semibold text-slate-700 dark:text-slate-300">Waktu Sebelumnya</span>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="inputPreAlertMinutes" min="1" max="60" value="10" class="w-14 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-right font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
+                            <span class="text-[11px] text-slate-500">mnt</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                        <span class="font-semibold text-slate-700 dark:text-slate-300">Suara Awal</span>
+                        <select id="selectPreAlertSound" class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none">
+                            <option value="chime">Nada Lembut</option>
+                            <option value="adzan">Suara Adzan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5" id="preAlertPrayersContainer">
+                    <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mr-1">Kondisi waktu:</span>
+                    <button type="button" data-pre-key="subuh" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Subuh</button>
+                    <button type="button" data-pre-key="dzuhur" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Dzuhur</button>
+                    <button type="button" data-pre-key="ashar" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Ashar</button>
+                    <button type="button" data-pre-key="maghrib" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Maghrib</button>
+                    <button type="button" data-pre-key="isya" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Isya</button>
+                </div>
+            </div>
+
+            <button type="button" id="btnSaveCloseAdzanSettings" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                Simpan &amp; Tutup
+            </button>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
 
@@ -955,6 +1012,34 @@
             });
         }
 
+        async function saveAutoAdzanEnabledToDB(enabled = true) {
+            try {
+                const db = await openAudioDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put({ enabled: !!enabled, updatedAt: Date.now() }, 'auto_adzan_enabled');
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                });
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function loadAutoAdzanEnabledFromDB() {
+            try {
+                const db = await openAudioDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('auto_adzan_enabled');
+                    req.onsuccess = () => resolve(!!(req.result && req.result.enabled));
+                    req.onerror = () => resolve(false);
+                });
+            } catch (e) {
+                return false;
+            }
+        }
+
         // --- 3. PWA SUPPORT: DYNAMIC BLOB MANIFEST & SERVICE WORKER ---
         function initStandalonePWA() {
             try {
@@ -1078,6 +1163,7 @@
                 audioEl.currentTime = 0;
 
                 state.audioUnlocked = true;
+                await saveAutoAdzanEnabledToDB(true);
                 updateAutoplayUnlockedUI();
 
                 // 3) Jalankan Silent Keep-Alive Oscillator (frekuensi 1Hz tak terdengar agar tab tidak di-throttle browser)
@@ -1101,13 +1187,14 @@
                 }
 
                 document.getElementById('autoplayUnlockBanner').classList.add('hidden');
-                showToast('Auto-Adzan berhasil dibuka! Suara adzan siap berbunyi otomatis.', 'success');
+                showToast('Auto-Adzan tersimpan di IndexedDB dan siap berbunyi otomatis.', 'success');
             } catch (err) {
                 console.warn('Unlock audio notice:', err);
                 state.audioUnlocked = true;
+                await saveAutoAdzanEnabledToDB(true);
                 updateAutoplayUnlockedUI();
                 document.getElementById('autoplayUnlockBanner').classList.add('hidden');
-                showToast('Izin suara diaktifkan.', 'success');
+                showToast('Auto-Adzan tersimpan di IndexedDB.', 'success');
             }
         }
 
@@ -1135,18 +1222,22 @@
 
         function updateAutoplayUnlockedUI() {
             const pill = document.getElementById('btnAudioStatePill');
+            const banner = document.getElementById('autoplayUnlockBanner');
             const icon = document.getElementById('audioStateIcon');
             const label = document.getElementById('audioStateLabel');
             if (state.audioUnlocked) {
-                pill.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 transition';
-                icon.setAttribute('data-lucide', 'volume-2');
-                label.textContent = 'Auto-Adzan Siap';
+                if (banner) banner.classList.add('hidden');
+                if (pill) pill.classList.add('hidden');
             } else {
-                pill.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition';
-                icon.setAttribute('data-lucide', 'volume-x');
-                label.textContent = 'Suara Terkunci';
+                if (banner) banner.classList.remove('hidden');
+                if (pill) {
+                    pill.classList.remove('hidden');
+                    pill.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition';
+                }
+                if (icon) icon.setAttribute('data-lucide', 'volume-x');
+                if (label) label.textContent = 'Suara Terkunci';
             }
-            lucide.createIcons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         // --- 5. PEMUTAR AUDIO ADZAN ASLI (MULTI-MIRROR CASCADE + LOCAL MP3) ---
@@ -2208,6 +2299,7 @@
                     selProv.value = state.provinsi;
                     await loadKabKota(state.provinsi);
                 }
+                await fetchQiblaFromApi(latitude, longitude);
                 showToast(`Lokasi GPS terdeteksi: ${state.kabkota}`, 'success');
             }, () => {});
         }
@@ -2271,13 +2363,119 @@
                 });
             }
 
-            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-            if (isStandalone) {
+            const settingsModal = document.getElementById('adzanSettingsModal');
+            const openSettingsModal = () => {
+                if (!settingsModal) return;
+                settingsModal.classList.remove('hidden');
+                settingsModal.classList.add('flex');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            };
+            const closeSettingsModal = () => {
+                if (!settingsModal) return;
+                settingsModal.classList.add('hidden');
+                settingsModal.classList.remove('flex');
+            };
+
+            document.getElementById('btnOpenAdzanSettingsModal')?.addEventListener('click', openSettingsModal);
+            document.getElementById('btnCloseAdzanSettingsModal')?.addEventListener('click', closeSettingsModal);
+            document.getElementById('btnSaveCloseAdzanSettings')?.addEventListener('click', () => {
+                closeSettingsModal();
+                showToast('Pengaturan adzan disimpan.', 'success');
+            });
+            settingsModal?.addEventListener('click', (e) => {
+                if (e.target === settingsModal) closeSettingsModal();
+            });
+
+            document.getElementById('btnEnableCompassSensor')?.addEventListener('click', enableQiblaCompassSensor);
+            window.addEventListener('deviceorientationabsolute', handleDeviceOrientationEvent, true);
+            window.addEventListener('deviceorientation', handleDeviceOrientationEvent, true);
+            updateQiblaCompassVisual();
+
+            const syncInstalledPwaHeader = () => {
+                const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                const installBtn = document.getElementById('btnInstallPwa');
                 const statusEl = document.getElementById('pwaStatusText');
-                if (statusEl) statusEl.textContent = 'Terpasang';
+                if (isInstalled) {
+                    if (installBtn) installBtn.classList.add('hidden');
+                    if (statusEl) statusEl.textContent = 'Terpasang';
+                }
+            };
+            syncInstalledPwaHeader();
+            window.addEventListener('appinstalled', syncInstalledPwaHeader);
+        }
+        let currentQiblaDeg = 295;
+        let currentDeviceHeading = 0;
+
+        function updateQiblaCompassVisual() {
+            const dial = document.getElementById('qiblaCompassDial');
+            const needle = document.getElementById('qiblaNeedleWrapper');
+            if (dial) {
+                dial.style.transform = `rotate(${-currentDeviceHeading}deg)`;
+            }
+            if (needle) {
+                const relativeAngle = ((currentQiblaDeg - currentDeviceHeading) % 360 + 360) % 360;
+                needle.style.transform = `rotate(${relativeAngle}deg)`;
             }
         }
 
+        function handleDeviceOrientationEvent(e) {
+            let heading = null;
+            if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
+                heading = e.webkitCompassHeading;
+            } else if (e.absolute && typeof e.alpha === 'number') {
+                heading = (360 - e.alpha) % 360;
+            } else if (typeof e.alpha === 'number') {
+                heading = (360 - e.alpha) % 360;
+            }
+
+            if (typeof heading === 'number' && !Number.isNaN(heading)) {
+                currentDeviceHeading = Math.round(heading);
+                updateQiblaCompassVisual();
+                const statusEl = document.getElementById('qiblaCompassStatus');
+                if (statusEl) {
+                    statusEl.textContent = `Arah HP ${currentDeviceHeading}° • Kiblat ${currentQiblaDeg}°`;
+                }
+            }
+        }
+
+        async function enableQiblaCompassSensor() {
+            const statusEl = document.getElementById('qiblaCompassStatus');
+            try {
+                if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    const perm = await DeviceOrientationEvent.requestPermission();
+                    if (perm !== 'granted') {
+                        if (statusEl) statusEl.textContent = 'Izin sensor kompas ditolak';
+                        return;
+                    }
+                }
+                window.removeEventListener('deviceorientationabsolute', handleDeviceOrientationEvent, true);
+                window.removeEventListener('deviceorientation', handleDeviceOrientationEvent, true);
+                window.addEventListener('deviceorientationabsolute', handleDeviceOrientationEvent, true);
+                window.addEventListener('deviceorientation', handleDeviceOrientationEvent, true);
+                if (statusEl) statusEl.textContent = 'Sensor kompas aktif — putar HP perlahan';
+                showToast('Kompas kiblat sensor HP diaktifkan.', 'success');
+            } catch (err) {
+                if (statusEl) statusEl.textContent = 'Kompas tampil statis (sensor tidak tersedia)';
+            }
+        }
+
+        async function fetchQiblaFromApi(lat, lon) {
+            const qiblaEl = document.getElementById('qiblaDirectionText');
+            if (!qiblaEl || lat == null || lon == null) return;
+            try {
+                const res = await fetch(`https://api.aladhan.com/v1/qibla/${lat}/${lon}`);
+                if (!res.ok) return;
+                const json = await res.json();
+                const deg = json?.data?.direction;
+                if (typeof deg === 'number') {
+                    const rounded = Math.round(deg);
+                    currentQiblaDeg = rounded;
+                    const cardinal = rounded >= 270 && rounded <= 315 ? 'Barat Laut' : 'Arah Ka\'bah';
+                    qiblaEl.textContent = `${rounded}° ${cardinal}`;
+                    updateQiblaCompassVisual();
+                }
+            } catch (e) {}
+        }
         function initHeroCarousel() {
             const slides = document.querySelectorAll('#heroCarouselSlides .hero-slide');
             const dots = document.querySelectorAll('#heroCarouselSection .hero-dot');
@@ -2387,6 +2585,29 @@
             initStandalonePWA();
             lucide.createIcons();
             formatDatesHeader();
+
+            // Muat status Auto-Adzan dari IndexedDB
+            const isAutoAdzanSaved = await loadAutoAdzanEnabledFromDB();
+            if (isAutoAdzanSaved) {
+                state.audioUnlocked = true;
+                updateAutoplayUnlockedUI();
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!state.audioCtx && AudioCtx) state.audioCtx = new AudioCtx();
+                    if (state.audioCtx && state.audioCtx.state === 'suspended') {
+                        await state.audioCtx.resume().catch(() => {});
+                    }
+                    startBackgroundKeepAlive();
+                    if ('wakeLock' in navigator) {
+                        state.wakeLockSentinel = await navigator.wakeLock.request('screen').catch(() => null);
+                        if (state.wakeLockSentinel) {
+                            const wlBadge = document.getElementById('wakeLockBadge');
+                            wlBadge?.classList.remove('hidden');
+                            wlBadge?.classList.add('inline-flex');
+                        }
+                    }
+                } catch (e) {}
+            }
 
             // Muat file MP3 custom dari IndexedDB jika pernah diunggah
             const savedCustom = await loadCustomAudioFromDB();

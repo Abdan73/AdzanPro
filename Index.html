@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Adzan Pro — أَرِحْنَا بِالصَّلَاةِ • Pengingat Waktu Sholat</title>
+
+    <!-- PWA & Mobile Meta Tags -->
+    <meta name="theme-color" content="#064e3b">
+    <meta name="description" content="Aplikasi Pengingat Waktu Sholat & Adzan Pilihan untuk seluruh wilayah Indonesia dengan dukungan PWA & Audio Adzan Asli.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Adzan Pro">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Inline SVG Favicon & Apple Touch Icon -->
+    <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23022c22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M64 26c-12 0-22 9-24 21h48c-2-12-12-21-24-21zm-28 27v45h56V53H36zm28 15c5 0 9 4 9 9v21H55V77c0-5 4-9 9-9z' fill='%23fbbf24'/%3E%3Ccircle cx='92' cy='32' r='8' fill='%23fde68a'/%3E%3C/svg%3E">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23064e3b'/%3E%3Cpath d='M64 26c-12 0-22 9-24 21h48c-2-12-12-21-24-21zm-28 27v45h56V53H36zm28 15c5 0 9 4 9 9v21H55V77c0-5 4-9 9-9z' fill='%23fbbf24'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola geometris Islami halus */
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(251, 191, 36, 0.1) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Glassmorphism helper */
+        .glass-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.65); }
+
+        /* Equalizer animasi */
+        @keyframes eqBar {
+            0%, 100% { height: 22%; }
+            50% { height: 100%; }
+        }
+        .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+        .eq-bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+        .eq-bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+        .eq-bar-4 { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Splash Loader Singkat -->
+    <div id="appSplashLoader" class="fixed inset-0 z-50 bg-emerald-950 flex flex-col items-center justify-center text-white transition-opacity duration-500">
+        <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-2xl shadow-emerald-500/30 animate-bounce">
+            <svg class="w-11 h-11 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                <path d="M19 3v4"/><path d="M21 5h-4"/>
+            </svg>
+        </div>
+        <h1 class="mt-4 text-xl font-extrabold tracking-tight">Adzan <span class="text-amber-400">Pro</span></h1>
+        <p class="text-xs text-emerald-300/80 mt-1">Menyiapkan jadwal sholat & sistem audio...</p>
+    </div>
+
+    <!-- Banner Aktivasi Auto-Adzan, Wake Lock & PWA -->
+    <div id="autoplayUnlockBanner" class="bg-gradient-to-r from-amber-500 via-amber-600 to-orange-600 text-white px-4 py-3 shadow-md transition-all">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center shrink-0 animate-pulse">
+                    <i data-lucide="volume-2" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm font-extrabold tracking-tight">
+                        Wajib Klik Sekali: Aktifkan Auto-Adzan & Penjaga Layar
+                    </p>
+                    <p class="text-[11px] text-amber-100 leading-snug">
+                        Membuka kunci pemutar MP3 browser agar adzan berbunyi otomatis tepat waktu tanpa terblokir.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btnUnlockAllAudio" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-300 font-extrabold text-xs shadow-lg transition active:scale-95 flex items-center gap-1.5">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 fill-current"></i>
+                    Aktifkan Auto-Adzan Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 glass-card bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-amber-300 shadow-lg shadow-emerald-600/20">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                        <path d="M19 3v4"/><path d="M21 5h-4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-none">
+                            Adzan <span class="text-emerald-600 dark:text-emerald-400">Pro</span>
+                        </h1>
+                        <span dir="rtl" lang="ar" class="font-arabic text-sm text-amber-600 dark:text-amber-400 leading-none">أَرِحْنَا بِالصَّلَاةِ</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Wahai Bilal, tenangkan aku dengan sholat</p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+                <!-- Status API / Cache -->
+                <div id="apiStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
+                    <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="apiStatusText" class="hidden md:inline">Menghubungkan...</span>
+                    <span id="apiStatusTextMobile" class="md:hidden">API</span>
+                </div>
+
+                <!-- Status Autoplay Badge -->
+                <button id="btnAudioStatePill" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition" title="Klik untuk mengaktifkan izin suara otomatis">
+                    <i id="audioStateIcon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+                    <span id="audioStateLabel" class="hidden sm:inline">Suara Terkunci</span>
+                </button>
+
+                <!-- Tombol Install PWA -->
+                <button id="btnInstallPwa" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95" title="Install sebagai Aplikasi di HP / Desktop">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Install App</span>
+                </button>
+
+                <!-- Refresh API -->
+                <button id="btnRefreshApi" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950 text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition" title="Perbarui Data Terbaru dari equran.id">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="btnThemeToggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Ganti Tema Gelap/Terang">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Hero Section: Jam Real-Time, Countdown & Pemilih Wilayah -->
+        <section id="heroCarouselSection" class="relative overflow-hidden rounded-3xl bg-emerald-950 text-white shadow-xl shadow-emerald-950/25 p-5 sm:p-8">
+            <!-- Carousel Latar Belakang Makkah & Madinah -->
+            <div id="heroCarouselSlides" class="absolute inset-0 z-0 pointer-events-none">
+                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+                    <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQLJVf_wApLlPqRgtzORnGZ9M4NdhgykTkklfjSMYIv9mirS1rQ2RNR7UfT6kY4LrlQbk6Ur41N29OFSFc" alt="Masjidil Haram Makkah" class="w-full h-full object-cover object-center scale-105">
+                </div>
+                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                    <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTG4gJU7BKpzEMTCBccIOPmbVRZQd4YVkWDQqsoLFOD8xnTbIMdARa9BfadmNXfSM8ttc6wTckAhMJXNIU" alt="Masjid Nabawi Madinah" class="w-full h-full object-cover object-center scale-105">
+                </div>
+                <!-- Overlay Gradasi agar teks & kartu tetap tajam -->
+                <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/85 via-emerald-900/70 to-slate-950/85"></div>
+            </div>
+
+            <!-- Bar Label Slide, Teks Arab & Terjemahan Hadits Awal Waktu -->
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-3 border-b border-white/15">
+                <div class="space-y-1.5 flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-2 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="heroSlideCaption" class="text-amber-300">Makkah • Masjidil Haram</span>
+                        </div>
+                        <p id="heroSlideArabic" dir="rtl" lang="ar" class="font-arabic text-base sm:text-lg text-amber-200 leading-relaxed">
+                            الصَّلَاةُ عَلَى وَقْتِهَا
+                        </p>
+                    </div>
+                    <p id="heroSlideQuote" class="text-xs sm:text-[13px] text-emerald-50/95 leading-snug">
+                        <strong>Artinya:</strong> "Amalan yang paling dicintai Allah adalah sholat pada waktunya." <span class="text-amber-300/90 font-semibold">(HR. Bukhari &amp; Muslim)</span>
+                    </p>
+                </div>
+                <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                    <button type="button" id="btnToggleHeroAutoplay" aria-label="Jeda atau Lanjutkan Putar Otomatis" title="Jeda Putar Otomatis" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-amber-300 border border-white/15 transition">
+                        <i id="iconHeroAutoplay" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" id="btnPrevHeroSlide" aria-label="Slide Sebelumnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" data-slide-idx="0" aria-label="Slide 1" class="hero-dot w-5 h-2 rounded-full bg-amber-400 transition-all"></button>
+                    <button type="button" data-slide-idx="1" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                    <button type="button" data-slide-idx="2" aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                    <button type="button" data-slide-idx="3" aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                    <button type="button" id="btnNextHeroSlide" aria-label="Slide Berikutnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Kolom Kiri: Info Lokasi & Tanggal -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium text-emerald-100">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                        <span id="activeRegionDisplay">DKI Jakarta • Kota Jakarta Pusat</span>
+                    </div>
+
+                    <div>
+                        <p id="todayGregorian" class="text-lg sm:text-xl font-bold text-white">Memuat tanggal...</p>
+                        <p id="todayHijri" class="text-sm text-emerald-200/90 mt-0.5 flex items-center gap-1.5">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Memuat kalender Hijriah...</span>
+                        </p>
+                    </div>
+
+                    <!-- Pemilih Provinsi & Kota/Kabupaten -->
+                    <div class="pt-1 space-y-2.5 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-emerald-200">Wilayah (GPS / Manual)</label>
+                            <button type="button" id="btnDetectGps" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition active:scale-95">
+                                <i data-lucide="locate-fixed" class="w-3 h-3"></i>
+                                <span>GPS Otomatis</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="relative">
+                                <select id="selectProvinsi" aria-label="Pilih Provinsi" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
+                                    <option value="DKI Jakarta" class="text-slate-900">DKI Jakarta</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+
+                            <div class="relative">
+                                <select id="selectKabKota" aria-label="Pilih Kabupaten atau Kota" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
+                                    <option value="Kota Jakarta Pusat" class="text-slate-900">Kota Jakarta Pusat</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Tengah: Jam Digital Real-Time -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center text-center py-4 lg:py-0 border-y lg:border-y-0 lg:border-x border-white/10">
+                    <span class="text-xs uppercase tracking-widest text-emerald-200/80 font-semibold mb-1">Waktu Lokal Sekarang</span>
+                    <div id="digitalClock" class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums text-white drop-shadow-sm">
+                        00:00:00
+                    </div>
+                    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                        <div id="timezoneLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-200 text-xs font-medium border border-white/10">
+                            <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
+                            <span>WIB (UTC+7)</span>
+                        </div>
+                        <div id="wakeLockBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-medium border border-amber-400/30">
+                            <i data-lucide="shield-check" class="w-3 h-3 text-amber-300"></i>
+                            <span>Standby Aktif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Sorotan Waktu Sholat Berikutnya & Countdown -->
+                <div class="lg:col-span-3 flex flex-col justify-between bg-gradient-to-br from-amber-500/25 to-amber-600/10 backdrop-blur-md rounded-2xl p-5 border border-amber-400/35">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Menuju Sholat</span>
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+                        </span>
+                    </div>
+
+                    <div class="my-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h2 id="nextPrayerName" class="text-2xl sm:text-3xl font-extrabold text-white">—</h2>
+                            <span id="nextPrayerTime" class="text-lg font-bold text-amber-300 tabular-nums">--:--</span>
+                        </div>
+                        <p id="currentPrayerStatus" class="text-xs text-emerald-100/80 mt-1">Menghitung jadwal...</p>
+                    </div>
+
+                    <div class="bg-black/35 rounded-xl px-3.5 py-2.5 text-center border border-white/10">
+                        <span class="block text-[10px] uppercase tracking-widest text-emerald-200/70">Hitung Mundur</span>
+                        <span id="countdownTimer" class="text-xl sm:text-2xl font-bold font-mono text-amber-300 tracking-wider tabular-nums">
+                            -00:00:00
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid Jadwal Sholat Harian (8 Waktu) -->
+        <section aria-label="Jadwal Sholat Hari Ini" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                        Jadwal Sholat Hari Ini
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk ikon lonceng pada setiap kartu untuk mengatur alarm otomatis.</p>
+                </div>
+                <button id="btnSimulateTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm shadow-amber-500/20 transition active:scale-95">
+                    <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                    Simulasi Adzan Sekarang (Test Autoplay)
+                </button>
+            </div>
+
+            <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                <!-- Di-render dinamis via JS -->
+            </div>
+        </section>
+
+        <!-- Panel Studio Suara Adzan Asli (Multi-Mirror CDN + Upload MP3 Lokal) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Pilihan Suara Adzan & Upload Lokal (7 Kolom) -->
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Pilihan Suara Adzan Asli (MP3)</h3>
+                            <p id="activeStreamInfo" class="text-xs text-slate-500 dark:text-slate-400">Multi-Mirror CDN bebas blokir CORS + Dukungan File MP3 Lokal</p>
+                        </div>
+                    </div>
+
+                    <!-- Equalizer Animasi -->
+                    <div id="audioVisualizer" class="hidden items-end gap-1 h-7 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800">
+                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-1"></span>
+                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-2"></span>
+                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-3"></span>
+                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-4"></span>
+                        <span id="visualizerSourceTag" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 ml-1">MP3 Aktif</span>
+                    </div>
+                </div>
+
+                <!-- Daftar Pilihan Muadzin & MP3 Custom -->
+                <div id="adzanOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- Di-render dinamis -->
+                </div>
+
+                <!-- Upload File Adzan Sendiri (IndexedDB) -->
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-emerald-400/70 dark:border-emerald-700/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="folder-up" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Gunakan File Adzan Sendiri (.mp3 / .m4a / .wav)</p>
+                            <p id="customFileStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                                Tersimpan permanen di memori browser (100% jalan offline).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                        <input type="file" id="inputCustomAdzanFile" accept="audio/*" class="hidden">
+                        <button type="button" id="btnTriggerUploadAdzan" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                            <span>Pilih File MP3</span>
+                        </button>
+                        <button type="button" id="btnDeleteCustomAdzan" class="hidden p-2 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 hover:bg-rose-200 transition" title="Hapus File Custom">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kontrol Play/Stop & Volume -->
+                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <button id="btnTestAdzan" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition active:scale-95">
+                            <i id="iconTestAdzan" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                            <span id="textTestAdzan">Putar Suara Adzan</span>
+                        </button>
+
+                        <button id="btnStopAdzanMain" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition">
+                            <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                            <span>Stop</span>
+                        </button>
+                    </div>
+
+                    <!-- Volume Slider -->
+                    <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                        <i data-lucide="volume-2" class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0"></i>
+                        <input id="volumeSlider" type="range" min="0" max="100" value="90" aria-label="Volume Adzan" class="w-full sm:w-28 accent-emerald-600 cursor-pointer">
+                        <span id="volumeValue" class="text-xs font-bold text-slate-600 dark:text-slate-300 w-8 text-right tabular-nums">90%</span>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tambahan: Adzan Subuh & Background Keep-Alive -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50">
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Adzan Subuh Otomatis</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Lafaz khusus waktu Subuh</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggleAutoSubuhAdzan" class="sr-only peer" checked>
+                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50">
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Anti-Sleep Tab Latar</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Cegah browser tidur saat minimize</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="toggleBackgroundKeepAlive" class="sr-only peer" checked>
+                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:after:transition-all peer-checked:bg-amber-500"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Arah Kiblat Wilayah & Koreksi Menit (Ihtiyath) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+                                Arah Kiblat
+                            </p>
+                            <p id="qiblaDirectionText" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">295° Barat Laut</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Ka'bah</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+                        <div>
+                            <p class="text-xs font-bold text-slate-800 dark:text-slate-200">Koreksi Jadwal</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Penyesuaian menit (ihtiyath)</p>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" id="inputScheduleOffsetMin" min="-30" max="30" value="0" aria-label="Koreksi menit jadwal sholat" class="w-14 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2 py-1 text-right text-xs font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
+                            <span class="text-[11px] text-slate-500">mnt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengingat Pra-Waktu Sholat Kondisional -->
+                <div class="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-extrabold text-slate-900 dark:text-white">Pengingat Awal Waktu Kondisional</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyi pengingat sebelum masuk waktu sholat</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="togglePreAlert" class="sr-only peer" checked>
+                            <div class="w-10 h-5 bg-slate-300 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                            <span class="font-semibold text-slate-700 dark:text-slate-300">Waktu Sebelumnya</span>
+                            <div class="flex items-center gap-1">
+                                <input type="number" id="inputPreAlertMinutes" min="1" max="60" value="10" class="w-14 rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-right font-bold text-emerald-700 dark:text-emerald-300 focus:outline-none">
+                                <span class="text-[11px] text-slate-500">mnt</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                            <span class="font-semibold text-slate-700 dark:text-slate-300">Suara Awal</span>
+                            <select id="selectPreAlertSound" class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none">
+                                <option value="chime">Nada Lembut</option>
+                                <option value="adzan">Suara Adzan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5" id="preAlertPrayersContainer">
+                        <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mr-1">Kondisi waktu:</span>
+                        <button type="button" data-pre-key="subuh" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Subuh</button>
+                        <button type="button" data-pre-key="dzuhur" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Dzuhur</button>
+                        <button type="button" data-pre-key="ashar" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Ashar</button>
+                        <button type="button" data-pre-key="maghrib" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Maghrib</button>
+                        <button type="button" data-pre-key="isya" class="btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white">Isya</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Doa Setelah Adzan & Panduan PWA/APK (5 Kolom) -->
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                            Doa Setelah Adzan
+                        </span>
+                        <button id="btnCopyDoa" class="text-xs font-semibold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 flex items-center gap-1 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2.5">
+                        <p dir="rtl" lang="ar" class="font-arabic text-xl sm:text-2xl leading-loose text-right text-slate-900 dark:text-white">
+                            اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ
+                        </p>
+                        <p class="text-xs italic text-emerald-700 dark:text-emerald-400 leading-relaxed">
+                            "Allahumma rabba hadzihid-da'watit-tammah, wash-shalatil-qa'imah, ati Muhammadanil-wasilata wal-fadhilah, wab'atshu maqaman mahmudanil-ladzi wa'adtah."
+                        </p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <strong>Artinya:</strong> "Ya Allah, Tuhan pemilik panggilan yang sempurna ini dan sholat yang didirikan. Berilah al-wasilah dan keutamaan kepada Nabi Muhammad, dan bangkitkanlah beliau di tempat yang terpuji yang telah Engkau janjikan."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Status Penyimpanan & Layar Utama -->
+                <div class="p-3.5 rounded-2xl bg-slate-900 text-slate-200 text-xs space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-amber-400 flex items-center gap-1.5">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                            Akses Offline & Layar Utama
+                        </span>
+                        <span id="pwaStatusText" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Siap Dipasang</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Jadwal bulanan tersimpan otomatis di browser. Klik <strong>Install App</strong> di atas untuk menambah pintasan ke Layar Utama.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabel Jadwal Sholat Bulanan -->
+        <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                        Jadwal Sholat Bulanan
+                    </h3>
+                    <p id="monthlyTableSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        Jadwal lengkap satu bulan penuh untuk wilayah terpilih
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <select id="selectBulan" aria-label="Pilih Bulan" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="1">Januari</option>
+                        <option value="2">Februari</option>
+                        <option value="3">Maret</option>
+                        <option value="4">April</option>
+                        <option value="5">Mei</option>
+                        <option value="6">Juni</option>
+                        <option value="7">Juli</option>
+                        <option value="8">Agustus</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+
+                    <select id="selectTahun" aria-label="Pilih Tahun" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+                            <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Imsak</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Subuh</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Terbit</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Dhuha</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Dzuhur</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Ashar</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-amber-600 dark:text-amber-400">Maghrib</th>
+                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Isya</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthlyScheduleBody" class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-slate-800 dark:text-slate-100">© Abdan Dev</span>
+                <span>•</span>
+                <span class="font-bold text-emerald-700 dark:text-emerald-400">Adzan Pro</span>
+                <span>•</span>
+                <span>API Jadwal Sholat oleh <a href="https://equran.id/apiv2" target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">eQuran.id v2</a></span>
+            </div>
+            <p>Semoga Allah memberkahi setiap langkah menuju masjid & sholat tepat waktu.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Notifikasi Waktu Sholat Tiba -->
+    <div id="adzanAlertModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-emerald-900 to-slate-950 text-white border border-emerald-500/40 shadow-2xl p-6 sm:p-8 text-center space-y-5 overflow-hidden islamic-pattern">
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 bg-amber-400/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative mx-auto w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 animate-bounce">
+                <i data-lucide="bell-ring" class="w-8 h-8"></i>
+            </div>
+
+            <div class="relative space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold uppercase tracking-wider">
+                    Waktu Sholat Telah Masuk
+                </span>
+                <h2 id="modalPrayerTitle" class="text-3xl font-extrabold text-white">Waktu Dzuhur</h2>
+                <p id="modalPrayerRegion" class="text-sm text-emerald-200/90">Kota Jakarta Pusat • 12:00</p>
+            </div>
+
+            <div class="relative p-4 rounded-2xl bg-black/35 border border-white/10 space-y-1.5">
+                <p dir="rtl" class="font-arabic text-2xl text-amber-300">حَيَّ عَلَى الصَّلَاةِ • حَيَّ عَلَى الْفَلَاحِ</p>
+                <p id="modalAdzanVoiceName" class="text-xs font-medium text-emerald-200">Memutar: Adzan Makkah — Masjidil Haram</p>
+                <p id="modalStreamStatus" class="text-[11px] text-amber-300/90">Menghubungkan aliran audio MP3...</p>
+            </div>
+
+            <div class="relative flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button id="btnModalStopAdzan" class="flex-1 py-3.5 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-lg shadow-rose-600/30 transition active:scale-95 flex items-center justify-center gap-2">
+                    <i data-lucide="volume-x" class="w-4 h-4"></i>
+                    Matikan Suara Adzan
+                </button>
+                <button id="btnModalClose" class="py-3.5 px-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pemberitahuan Audio Tidak Dapat Diputar -->
+    <div id="audioUnavailableModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="volume-x" class="w-5 h-5 text-amber-500"></i>
+                    Audio Adzan Belum Dapat Diputar
+                </h3>
+                <button type="button" id="btnCloseAudioModal" aria-label="Tutup Pop-Up" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p id="audioUnavailableReason" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Suara adzan tidak dapat diputar saat ini.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
+                <p class="font-bold">Solusi cepat:</p>
+                <p>1. Pastikan koneksi internet aktif atau klik <strong>Aktifkan Auto-Adzan</strong> di bagian atas.</p>
+                <p>2. Atau unggah file <strong>MP3 adzan</strong> sendiri agar tetap berbunyi meski offline.</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" id="btnOpenUploadFromModal" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    Pilih File MP3
+                </button>
+                <button type="button" id="btnDismissAudioModal" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs transition">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Panduan Pasang ke Layar Utama -->
+    <div id="pwaGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-emerald-600"></i>
+                    Pasang ke Layar Utama
+                </h3>
+                <button id="btnClosePwaGuide" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p>Untuk memasang <strong>Adzan Pro</strong> ke layar utama HP atau Desktop Anda agar tampil layar penuh layaknya aplikasi native:</p>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+                    <p class="font-bold text-slate-800 dark:text-white">Android (Chrome / Edge):</p>
+                    <p>Ketuk ikon menu <strong>titik tiga (⋮)</strong> di pojok kanan atas browser, lalu pilih <strong>"Tambahkan ke Layar utama"</strong> atau <strong>"Install aplikasi"</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 space-y-1.5">
+                    <p class="font-bold text-slate-800 dark:text-white">iPhone / iPad (Safari):</p>
+                    <p>Ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah Safari, lalu gulir ke bawah dan pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</p>
+                </div>
+                <p class="text-[11px] text-amber-600 dark:text-amber-400">
+                    Catatan: Penyimpanan offline aktif otomatis saat halaman dibuka lewat <strong>HTTPS</strong> atau <strong>localhost</strong>.
+                </p>
+            </div>
+            <button id="btnConfirmPwaGuide" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- Elemen Audio HTML5 Utama (TANPA crossorigin="anonymous" agar stream MP3 lintas domain tidak ditolak preflight CORS!) -->
+    <audio id="adzanAudioPlayer" preload="auto" playsinline></audio>
+
+    <script>
+        /**
+         * ============================================================================
+         * ADZAN PRO PWA — FULL STANDALONE SINGLE-FILE ENGINE
+         * 1. Multi-Mirror Real MP3 Adhan Streaming (CORS-Friendly, Cascade Retry)
+         * 2. Custom Local MP3 Upload & Persistence via IndexedDB
+         * 3. Browser Autoplay Unlock + Screen Wake Lock + 1Hz Tab Keep-Alive
+         * 4. equran.id API v2 + localStorage Monthly Cache + Offline Fallback
+         * 5. Dynamic Blob Web App Manifest & Inline Service Worker PWA
+         * ============================================================================
+         */
+
+        const API_BASE = 'https://equran.id/api/v2/shalat';
+
+        // --- 1. MULTI-MIRROR REAL MP3 ADHAN SOURCES ---
+        // Setiap pilihan punya beberapa mirror URL MP3 asli yang dicoba berurutan otomatis
+        const ADZAN_OPTIONS = [
+            {
+                id: 'makkah',
+                name: 'Adzan Makkah — Masjidil Haram',
+                muadzin: 'Syaikh Ali Ahmed Mulla',
+                badge: 'Populer',
+                urls: [
+                    'https://cdn.jsdelivr.net/gh/islamic-network/cdn@master/islamic/audio/adhan/adhan-makkah.mp3',
+                    'https://archive.org/download/AdhanMakkah/AdhanMakkah.mp3',
+                    'https://www.islamcan.com/audio/adhan/azan1.mp3',
+                    'https://media.blubrry.com/muslim_central_adhan/podcasts.qurancentral.com/adhan/makkah.mp3'
+                ]
+            },
+            {
+                id: 'madinah',
+                name: 'Adzan Madinah — Masjid Nabawi',
+                muadzin: 'Syaikh Essam Bukhari',
+                badge: 'Merdu',
+                urls: [
+                    'https://cdn.jsdelivr.net/gh/islamic-network/cdn@master/islamic/audio/adhan/adhan-madinah.mp3',
+                    'https://archive.org/download/AdhanMadinah/AdhanMadinah.mp3',
+                    'https://www.islamcan.com/audio/adhan/azan2.mp3'
+                ]
+            },
+            {
+                id: 'mishary',
+                name: 'Adzan Mishary Rashid Alafasy',
+                muadzin: 'Syaikh Mishary Alafasy',
+                badge: 'Jernih',
+                urls: [
+                    'https://cdn.jsdelivr.net/gh/islamic-network/cdn@master/islamic/audio/adhan/adhan-mishary-rashid-alafasy.mp3',
+                    'https://archive.org/download/AdhanMisharyRashidAlafasy/Adhan%20Mishary%20Rashid%20Alafasy.mp3',
+                    'https://www.islamcan.com/audio/adhan/azan15.mp3'
+                ]
+            },
+            {
+                id: 'subuh',
+                name: 'Adzan Subuh (Khusus Fajar)',
+                muadzin: 'Lafaz Ash-shalatu khairum minan naum',
+                badge: 'Subuh',
+                urls: [
+                    'https://cdn.jsdelivr.net/gh/islamic-network/cdn@master/islamic/audio/adhan/adhan-fajr-makkah.mp3',
+                    'https://archive.org/download/FajrAdhanMakkah/Fajr%20Adhan%20Makkah.mp3',
+                    'https://www.islamcan.com/audio/adhan/azan20.mp3'
+                ]
+            },
+            {
+                id: 'custom_local',
+                name: 'File Adzan Lokal Anda',
+                muadzin: 'Belum ada file MP3 diunggah',
+                badge: 'Offline 100%',
+                urls: []
+            }
+        ];
+
+        const FALLBACK_REGIONS = {
+            "DKI Jakarta": ["Kota Jakarta Pusat", "Kota Jakarta Selatan", "Kota Jakarta Timur", "Kota Jakarta Barat", "Kota Jakarta Utara", "Kab. Kepulauan Seribu"],
+            "Jawa Barat": ["Kota Bandung", "Kota Bekasi", "Kota Bogor", "Kota Depok", "Kota Cimahi", "Kab. Bandung", "Kab. Bogor", "Kab. Karawang", "Kota Cirebon", "Kota Tasikmalaya"],
+            "Jawa Tengah": ["Kota Semarang", "Kota Surakarta", "Kota Magelang", "Kota Pekalongan", "Kota Tegal", "Kab. Banyumas", "Kab. Cilacap", "Kab. Kudus"],
+            "DI Yogyakarta": ["Kota Yogyakarta", "Kab. Sleman", "Kab. Bantul", "Kab. Kulon Progo", "Kab. Gunungkidul"],
+            "Jawa Timur": ["Kota Surabaya", "Kota Malang", "Kota Kediri", "Kota Madiun", "Kab. Sidoarjo", "Kab. Gresik", "Kab. Banyuwangi", "Kab. Jember"],
+            "Banten": ["Kota Tangerang", "Kota Tangerang Selatan", "Kota Serang", "Kota Cilegon", "Kab. Tangerang"],
+            "Sumatera Utara": ["Kota Medan", "Kota Binjai", "Kota Pematangsiantar", "Kab. Deli Serdang"],
+            "Sumatera Barat": ["Kota Padang", "Kota Bukittinggi", "Kota Payakumbuh", "Kota Pariaman"],
+            "Riau": ["Kota Pekanbaru", "Kota Dumai", "Kab. Kampar", "Kab. Siak"],
+            "Sumatera Selatan": ["Kota Palembang", "Kota Lubuklinggau", "Kota Prabumulih"],
+            "Lampung": ["Kota Bandar Lampung", "Kota Metro", "Kab. Lampung Selatan"],
+            "Kalimantan Timur": ["Kota Samarinda", "Kota Balikpapan", "Kota Bontang", "Kab. Kutai Kartanegara"],
+            "Kalimantan Selatan": ["Kota Banjarmasin", "Kota Banjarbaru", "Kab. Banjar"],
+            "Sulawesi Selatan": ["Kota Makassar", "Kota Parepare", "Kota Palopo", "Kab. Gowa"],
+            "Bali": ["Kota Denpasar", "Kab. Badung", "Kab. Gianyar", "Kab. Buleleng"],
+            "Nusa Tenggara Barat": ["Kota Mataram", "Kota Bima", "Kab. Lombok Barat"],
+            "Aceh": ["Kota Banda Aceh", "Kota Lhokseumawe", "Kota Sabang"]
+        };
+
+        const REGION_TIME_OFFSETS = {
+            "Aceh": { tz: "WIB (UTC+7)", minOffset: 54 },
+            "Sumatera Utara": { tz: "WIB (UTC+7)", minOffset: 33 },
+            "Sumatera Barat": { tz: "WIB (UTC+7)", minOffset: 26 },
+            "Riau": { tz: "WIB (UTC+7)", minOffset: 22 },
+            "Sumatera Selatan": { tz: "WIB (UTC+7)", minOffset: 8 },
+            "Lampung": { tz: "WIB (UTC+7)", minOffset: 6 },
+            "Banten": { tz: "WIB (UTC+7)", minOffset: 3 },
+            "DKI Jakarta": { tz: "WIB (UTC+7)", minOffset: 0 },
+            "Jawa Barat": { tz: "WIB (UTC+7)", minOffset: -3 },
+            "Jawa Tengah": { tz: "WIB (UTC+7)", minOffset: -14 },
+            "DI Yogyakarta": { tz: "WIB (UTC+7)", minOffset: -14 },
+            "Jawa Timur": { tz: "WIB (UTC+7)", minOffset: -24 },
+            "Bali": { tz: "WITA (UTC+8)", minOffset: 26 },
+            "Nusa Tenggara Barat": { tz: "WITA (UTC+8)", minOffset: 22 },
+            "Kalimantan Selatan": { tz: "WITA (UTC+8)", minOffset: 30 },
+            "Kalimantan Timur": { tz: "WITA (UTC+8)", minOffset: 19 },
+            "Sulawesi Selatan": { tz: "WITA (UTC+8)", minOffset: 10 }
+        };
+
+        const PRAYER_META = [
+            { key: 'imsak', label: 'Imsak', icon: 'moon-star' },
+            { key: 'subuh', label: 'Subuh', icon: 'sunrise' },
+            { key: 'terbit', label: 'Terbit', icon: 'sun' },
+            { key: 'dhuha', label: 'Dhuha', icon: 'sun-medium' },
+            { key: 'dzuhur', label: 'Dzuhur', icon: 'sun' },
+            { key: 'ashar', label: 'Ashar', icon: 'cloud-sun' },
+            { key: 'maghrib', label: 'Maghrib', icon: 'sunset' },
+            { key: 'isya', label: 'Isya', icon: 'moon' }
+        ];
+
+        const state = {
+            provinsi: localStorage.getItem('nida_provinsi') || 'DKI Jakarta',
+            kabkota: localStorage.getItem('nida_kabkota') || 'Kota Jakarta Pusat',
+            bulan: new Date().getMonth() + 1,
+            tahun: new Date().getFullYear(),
+            selectedAdzanId: localStorage.getItem('nida_adzan_id') || 'makkah',
+            autoSubuhAdzan: localStorage.getItem('nida_auto_subuh') !== 'false',
+            keepAliveEnabled: localStorage.getItem('nida_keep_alive') !== 'false',
+            volume: parseInt(localStorage.getItem('nida_volume') || '90', 10),
+            alarms: JSON.parse(localStorage.getItem('nida_alarms') || '{"imsak":false,"subuh":true,"terbit":false,"dhuha":false,"dzuhur":true,"ashar":true,"maghrib":true,"isya":true}'),
+            preAlertEnabled: localStorage.getItem('miqat_pre_alert') !== 'false',
+            preAlertMinutes: parseInt(localStorage.getItem('miqat_pre_minutes') || '10', 10),
+            preAlertSound: localStorage.getItem('miqat_pre_sound') || 'chime',
+            preAlertPrayers: JSON.parse(localStorage.getItem('miqat_pre_prayers') || '{"subuh":true,"dzuhur":true,"ashar":true,"maghrib":true,"isya":true}'),
+            scheduleOffsetMin: parseInt(localStorage.getItem('adzanpro_offset_min') || '0', 10),
+            monthlySchedule: [],
+            todaySchedule: null,
+            isPlayingAudio: false,
+            lastTriggeredKey: '',
+            audioUnlocked: false,
+            audioCtx: null,
+            keepAliveOsc: null,
+            wakeLockSentinel: null,
+            customAudioBlobUrl: null,
+            customAudioFileName: localStorage.getItem('nida_custom_audio_name') || '',
+            deferredInstallPrompt: null,
+            synthFallbackTimer: null
+        };
+
+        // --- 2. INDEXEDDB UNTUK PENYIMPANAN FILE MP3 ADZAN LOKAL ---
+        const DB_NAME = 'AdzanAudioDB';
+        const STORE_NAME = 'custom_adzan';
+
+        function openAudioDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveCustomAudioToDB(file) {
+            const db = await openAudioDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put({ blob: file, name: file.name }, 'user_mp3');
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function loadCustomAudioFromDB() {
+            try {
+                const db = await openAudioDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).get('user_mp3');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function deleteCustomAudioFromDB() {
+            const db = await openAudioDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).delete('user_mp3');
+                tx.oncomplete = () => resolve(true);
+            });
+        }
+
+        // --- 3. PWA SUPPORT: DYNAMIC BLOB MANIFEST & SERVICE WORKER ---
+        function initStandalonePWA() {
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#064e3b"/><path d="M256 104c-48 0-88 36-96 84h192c-8-48-48-84-96-84zm-112 108v180h224V212H144zm112 60c20 0 36 16 36 36v84h-72v-84c0-20 16-36 36-36z" fill="#fbbf24"/><circle cx="368" cy="128" r="32" fill="#fde68a"/></svg>`;
+                const iconDataUri = `data:image/svg+xml;base64,${btoa(iconSvg)}`;
+
+                const manifestObj = {
+                    name: "Adzan Pro — Pengingat Waktu Sholat",
+                    short_name: "Adzan Pro",
+                    description: "Aplikasi pengingat waktu sholat dan pemutar adzan otomatis seluruh Indonesia.",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#022c22",
+                    theme_color: "#064e3b",
+                    orientation: "portrait-primary",
+                    icons: [
+                        { src: iconDataUri, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                        { src: iconDataUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.createElement('link');
+                linkEl.rel = 'manifest';
+                linkEl.href = manifestUrl;
+                document.head.appendChild(linkEl);
+            } catch (err) {
+                console.warn('Manifest blob info:', err);
+            }
+
+            // Registrasi Service Worker (berjalan jika protokol http/https)
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+                const swCode = `
+                    const CACHE_NAME = 'adzan-pro-v2';
+                    self.addEventListener('install', (e) => {
+                        e.waitUntil(
+                            caches.open(CACHE_NAME).then((cache) => cache.addAll([self.registration.scope]).catch(() => {}))
+                        );
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (e) => {
+                        e.waitUntil(
+                            caches.keys().then((keys) =>
+                                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                            ).then(() => clients.claim())
+                        );
+                    });
+                    self.addEventListener('fetch', (e) => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            caches.match(e.request).then((cached) => {
+                                const networkFetch = fetch(e.request)
+                                    .then((res) => {
+                                        if (res && res.status === 200 && res.type === 'basic') {
+                                            const copy = res.clone();
+                                            caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
+                                        }
+                                        return res;
+                                    })
+                                    .catch(() => cached);
+                                return cached || networkFetch;
+                            })
+                        );
+                    });
+                    self.addEventListener('notificationclick', (event) => {
+                        event.notification.close();
+                        event.waitUntil(
+                            clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+                                for (const client of clientList) {
+                                    if ('focus' in client) return client.focus();
+                                }
+                                if (clients.openWindow) return clients.openWindow(self.registration.scope);
+                            })
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl)
+                        .then(() => {
+                            document.getElementById('pwaStatusText').textContent = 'Offline Aktif';
+                        })
+                        .catch(() => {
+                            document.getElementById('pwaStatusText').textContent = 'Siap Digunakan';
+                        });
+                } catch (e) {
+                    document.getElementById('pwaStatusText').textContent = 'Mode Standar';
+                }
+            } else {
+                document.getElementById('pwaStatusText').textContent = 'Lokal / WebView';
+            }
+
+            // Tangkap event install prompt browser
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                state.deferredInstallPrompt = e;
+                document.getElementById('pwaStatusText').textContent = 'Siap Diinstall';
+            });
+        }
+
+        // --- 4. AUTOPLAY UNLOCK, SCREEN WAKE LOCK & TAB KEEP-ALIVE ---
+        async function unlockBrowserAudioAndWakeLock() {
+            const audioEl = document.getElementById('adzanAudioPlayer');
+
+            try {
+                // 1) Buka kunci AudioContext
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!state.audioCtx) state.audioCtx = new AudioCtx();
+                if (state.audioCtx.state === 'suspended') {
+                    await state.audioCtx.resume();
+                }
+
+                // 2) Buka kunci elemen HTML5 <audio> dengan WAV hening super singkat (data URI)
+                const silentWav = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+                audioEl.src = silentWav;
+                audioEl.muted = true;
+                await audioEl.play();
+                audioEl.pause();
+                audioEl.muted = false;
+                audioEl.currentTime = 0;
+
+                state.audioUnlocked = true;
+                updateAutoplayUnlockedUI();
+
+                // 3) Jalankan Silent Keep-Alive Oscillator (frekuensi 1Hz tak terdengar agar tab tidak di-throttle browser)
+                startBackgroundKeepAlive();
+
+                // 4) Minta Screen Wake Lock agar layar ponsel tidak mati saat aplikasi terbuka
+                if ('wakeLock' in navigator) {
+                    try {
+                        state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+                        const wlBadge = document.getElementById('wakeLockBadge');
+                        wlBadge.classList.remove('hidden');
+                        wlBadge.classList.add('inline-flex');
+                    } catch (wlErr) {
+                        console.info('WakeLock tidak aktif:', wlErr.message);
+                    }
+                }
+
+                // 5) Minta izin Notifikasi Sistem
+                if ('Notification' in window && Notification.permission === 'default') {
+                    await Notification.requestPermission();
+                }
+
+                document.getElementById('autoplayUnlockBanner').classList.add('hidden');
+                showToast('Auto-Adzan berhasil dibuka! Suara adzan siap berbunyi otomatis.', 'success');
+            } catch (err) {
+                console.warn('Unlock audio notice:', err);
+                state.audioUnlocked = true;
+                updateAutoplayUnlockedUI();
+                document.getElementById('autoplayUnlockBanner').classList.add('hidden');
+                showToast('Izin suara diaktifkan.', 'success');
+            }
+        }
+
+        function startBackgroundKeepAlive() {
+            if (!state.keepAliveEnabled || !state.audioCtx) return;
+            try {
+                if (state.keepAliveOsc) return;
+                const osc = state.audioCtx.createOscillator();
+                const gain = state.audioCtx.createGain();
+                osc.frequency.value = 1; // 1 Hz infrasonik (tidak terdengar telinga manusia)
+                gain.gain.value = 0.0001; // Amplitudo nyaris nol
+                osc.connect(gain);
+                gain.connect(state.audioCtx.destination);
+                osc.start();
+                state.keepAliveOsc = osc;
+            } catch (e) {}
+        }
+
+        function stopBackgroundKeepAlive() {
+            if (state.keepAliveOsc) {
+                try { state.keepAliveOsc.stop(); } catch (e) {}
+                state.keepAliveOsc = null;
+            }
+        }
+
+        function updateAutoplayUnlockedUI() {
+            const pill = document.getElementById('btnAudioStatePill');
+            const icon = document.getElementById('audioStateIcon');
+            const label = document.getElementById('audioStateLabel');
+            if (state.audioUnlocked) {
+                pill.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 transition';
+                icon.setAttribute('data-lucide', 'volume-2');
+                label.textContent = 'Auto-Adzan Siap';
+            } else {
+                pill.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 transition';
+                icon.setAttribute('data-lucide', 'volume-x');
+                label.textContent = 'Suara Terkunci';
+            }
+            lucide.createIcons();
+        }
+
+        // --- 5. PEMUTAR AUDIO ADZAN ASLI (MULTI-MIRROR CASCADE + LOCAL MP3) ---
+        function openAudioUnavailableModal(reasonText) {
+            const modal = document.getElementById('audioUnavailableModal');
+            const reasonEl = document.getElementById('audioUnavailableReason');
+            if (reasonEl && reasonText) reasonEl.textContent = reasonText;
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        }
+
+        function closeAudioUnavailableModal() {
+            const modal = document.getElementById('audioUnavailableModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function playAdzanAudio(adzanId = null) {
+            const chosenId = adzanId || state.selectedAdzanId;
+            const adzanObj = ADZAN_OPTIONS.find(a => a.id === chosenId) || ADZAN_OPTIONS[0];
+            const audioEl = document.getElementById('adzanAudioPlayer');
+            const statusText = document.getElementById('modalStreamStatus');
+            const sourceTag = document.getElementById('visualizerSourceTag');
+
+            stopAdzanAudio(false);
+            state.isPlayingAudio = true;
+            updateAudioPlayerUI(true);
+            audioEl.volume = state.volume / 100;
+
+            const candidateUrls = [];
+            if (chosenId === 'custom_local' && state.customAudioBlobUrl) {
+                candidateUrls.push({ url: state.customAudioBlobUrl, label: `File Lokal: ${state.customAudioFileName}` });
+            } else {
+                adzanObj.urls.forEach((u, i) => {
+                    candidateUrls.push({ url: u, label: `Audio MP3 Adzan (Server ${i + 1})` });
+                });
+                if (state.customAudioBlobUrl) {
+                    candidateUrls.push({ url: state.customAudioBlobUrl, label: `Cadangan Lokal: ${state.customAudioFileName}` });
+                }
+            }
+
+            if (candidateUrls.length === 0) {
+                stopAdzanAudio(false);
+                if (statusText) statusText.textContent = 'File MP3 adzan belum tersedia.';
+                openAudioUnavailableModal('Belum ada file MP3 adzan lokal yang dipilih dan sumber audio tidak tersedia. Silakan pilih file MP3 dari perangkat Anda.');
+                return;
+            }
+
+            let mirrorIndex = 0;
+
+            const tryNextMirror = () => {
+                if (!state.isPlayingAudio) return;
+
+                if (mirrorIndex >= candidateUrls.length) {
+                    stopAdzanAudio(false);
+                    if (statusText) statusText.textContent = 'Audio tidak dapat dimuat saat ini.';
+                    if (sourceTag) sourceTag.textContent = 'Tidak Tersedia';
+                    const reason = !navigator.onLine
+                        ? 'Perangkat sedang offline dan belum ada file MP3 adzan lokal yang tersimpan di aplikasi.'
+                        : 'Seluruh server audio MP3 sedang tidak merespons atau pemutaran otomatis diblokir browser. Klik "Aktifkan Auto-Adzan" atau gunakan file MP3 lokal.';
+                    openAudioUnavailableModal(reason);
+                    return;
+                }
+
+                const currentCandidate = candidateUrls[mirrorIndex];
+                mirrorIndex++;
+
+                if (statusText) statusText.textContent = `Memuat ${currentCandidate.label}...`;
+                if (sourceTag) sourceTag.textContent = currentCandidate.label.includes('Lokal') ? 'MP3 Lokal' : 'MP3 Adzan';
+
+                audioEl.src = currentCandidate.url;
+                audioEl.load();
+
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            state.audioUnlocked = true;
+                            updateAutoplayUnlockedUI();
+                            if (statusText) statusText.textContent = `Sedang Mengumandangkan (${currentCandidate.label})`;
+                        })
+                        .catch((err) => {
+                            console.warn(`Mirror ${mirrorIndex} gagal (${err.message}), mencoba mirror berikutnya...`);
+                            tryNextMirror();
+                        });
+                }
+            };
+
+            audioEl.onerror = () => {
+                if (state.isPlayingAudio) {
+                    tryNextMirror();
+                }
+            };
+
+            audioEl.onended = () => {
+                stopAdzanAudio(false);
+            };
+
+            tryNextMirror();
+        }
+
+        function stopAdzanAudio(hideModal = true) {
+            const audioEl = document.getElementById('adzanAudioPlayer');
+            audioEl.onerror = null;
+            audioEl.onended = null;
+            audioEl.pause();
+            audioEl.currentTime = 0;
+
+            state.isPlayingAudio = false;
+            updateAudioPlayerUI(false);
+            if ('mediaSession' in navigator) {
+                try { navigator.mediaSession.playbackState = 'none'; } catch (e) {}
+            }
+
+            if (hideModal) {
+                const modal = document.getElementById('adzanAlertModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function syncMediaSession(title, artist = 'Adzan Pro') {
+            if (!('mediaSession' in navigator)) return;
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title,
+                    artist: artist,
+                    album: `${state.kabkota} • ${state.provinsi}`
+                });
+                navigator.mediaSession.setActionHandler('play', () => {
+                    if (!state.isPlayingAudio) playAdzanAudio();
+                });
+                navigator.mediaSession.setActionHandler('pause', () => {
+                    stopAdzanAudio(false);
+                });
+                navigator.mediaSession.setActionHandler('stop', () => {
+                    stopAdzanAudio(true);
+                });
+            } catch (e) {}
+        }
+
+        function updateAudioPlayerUI(isPlaying) {
+            const visualizer = document.getElementById('audioVisualizer');
+            const btnTest = document.getElementById('btnTestAdzan');
+            const textTest = document.getElementById('textTestAdzan');
+            const btnStopMain = document.getElementById('btnStopAdzanMain');
+
+            if (isPlaying) {
+                visualizer.classList.remove('hidden');
+                visualizer.classList.add('flex');
+                textTest.textContent = 'Sedang Memutar...';
+                btnTest.classList.add('opacity-80');
+                btnStopMain.classList.remove('hidden');
+            } else {
+                visualizer.classList.add('hidden');
+                visualizer.classList.remove('flex');
+                textTest.textContent = 'Putar Suara Adzan';
+                btnTest.classList.remove('opacity-80');
+                btnStopMain.classList.add('hidden');
+            }
+        }
+
+        function triggerPrayerAlert(prayerKey, prayerLabel, prayerTime) {
+            const modal = document.getElementById('adzanAlertModal');
+            document.getElementById('modalPrayerTitle').textContent = `Waktu ${prayerLabel}`;
+            document.getElementById('modalPrayerRegion').textContent = `${state.kabkota} • ${prayerTime}`;
+
+            let adzanToPlay = state.selectedAdzanId;
+            if (prayerKey === 'subuh' && state.autoSubuhAdzan && state.selectedAdzanId !== 'custom_local') {
+                adzanToPlay = 'subuh';
+            }
+
+            const adzanObj = ADZAN_OPTIONS.find(a => a.id === adzanToPlay) || ADZAN_OPTIONS[0];
+            document.getElementById('modalAdzanVoiceName').textContent = `Memutar: ${adzanObj.name}`;
+            syncMediaSession(`Adzan ${prayerLabel} (${prayerTime})`, adzanObj.name);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            playAdzanAudio(adzanToPlay);
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                const notifTitle = `Waktu ${prayerLabel} Telah Tiba`;
+                const notifOptions = {
+                    body: `${prayerTime} — ${state.kabkota}, ${state.provinsi}`,
+                    tag: `adzan-${prayerKey}`,
+                    renotify: true
+                };
+                if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+                    navigator.serviceWorker.ready
+                        .then((reg) => reg.showNotification(notifTitle, notifOptions))
+                        .catch(() => new Notification(notifTitle, notifOptions));
+                } else {
+                    new Notification(notifTitle, notifOptions);
+                }
+            }
+        }
+
+        // --- 6. INTEGRASI API EQURAN.ID V2 + CACHE LOCALSTORAGE ---
+        function updateApiStatusBadge(mode, customText = null) {
+            const badge = document.getElementById('apiStatusBadge');
+            const dot = document.getElementById('apiStatusDot');
+            const text = document.getElementById('apiStatusText');
+            const textMobile = document.getElementById('apiStatusTextMobile');
+
+            if (mode === 'live') {
+                badge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                text.textContent = customText || 'Live API equran.id';
+                textMobile.textContent = 'Live';
+            } else if (mode === 'cache') {
+                badge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/70';
+                dot.className = 'w-2 h-2 rounded-full bg-sky-500';
+                text.textContent = customText || 'Cache Tersimpan';
+                textMobile.textContent = 'Cache';
+            } else {
+                badge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                text.textContent = customText || 'Offline Kalkulasi';
+                textMobile.textContent = 'Offline';
+            }
+        }
+
+        async function fetchApiWithFallback(endpoint, payload = null, method = 'POST') {
+            const url = `${API_BASE}${endpoint}`;
+            const upperMethod = method.toUpperCase();
+            try {
+                const options = {
+                    method: upperMethod,
+                    headers: { 'Accept': 'application/json' }
+                };
+                if (upperMethod !== 'GET' && payload) {
+                    options.headers['Content-Type'] = 'application/json';
+                    options.body = JSON.stringify(payload);
+                }
+
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 6500);
+                options.signal = controller.signal;
+
+                const response = await fetch(url, options);
+                clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const json = await response.json();
+
+                if (json && (json.code === 200 || json.data)) {
+                    return { success: true, data: json.data };
+                }
+                throw new Error('Respons tidak valid');
+            } catch (err) {
+                return { success: false, error: err.message };
+            }
+        }
+
+        async function loadProvinsi(forceRefresh = false) {
+            const selectProv = document.getElementById('selectProvinsi');
+            const cacheKey = 'shalat_cache_provinsi_list';
+            let listProvinsi = null;
+
+            if (!forceRefresh) {
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) {
+                    try { listProvinsi = JSON.parse(cached); } catch (e) {}
+                }
+            }
+
+            if (!listProvinsi) {
+                const res = await fetchApiWithFallback('/provinsi', null, 'GET');
+                if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+                    listProvinsi = res.data;
+                    localStorage.setItem(cacheKey, JSON.stringify(listProvinsi));
+                    updateApiStatusBadge('live');
+                } else {
+                    listProvinsi = Object.keys(FALLBACK_REGIONS);
+                    updateApiStatusBadge('offline');
+                }
+            } else {
+                updateApiStatusBadge('cache');
+            }
+
+            selectProv.innerHTML = '';
+            listProvinsi.forEach(prov => {
+                const opt = document.createElement('option');
+                opt.value = prov;
+                opt.textContent = prov;
+                opt.className = 'text-slate-900 bg-white';
+                if (prov === state.provinsi) opt.selected = true;
+                selectProv.appendChild(opt);
+            });
+
+            if (!listProvinsi.includes(state.provinsi)) {
+                state.provinsi = listProvinsi[0];
+                selectProv.value = state.provinsi;
+            }
+
+            await loadKabKota(state.provinsi, forceRefresh);
+        }
+
+        async function loadKabKota(provinsi, forceRefresh = false) {
+            const selectKota = document.getElementById('selectKabKota');
+            selectKota.innerHTML = '<option class="text-slate-900">Memuat kota...</option>';
+
+            const cacheKey = `shalat_cache_kabkota_${provinsi}`;
+            let listKota = null;
+
+            if (!forceRefresh) {
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) {
+                    try { listKota = JSON.parse(cached); } catch (e) {}
+                }
+            }
+
+            if (!listKota) {
+                const res = await fetchApiWithFallback('/kabkota', { provinsi });
+                if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+                    listKota = res.data;
+                    localStorage.setItem(cacheKey, JSON.stringify(listKota));
+                } else {
+                    listKota = FALLBACK_REGIONS[provinsi] || [`Kota ${provinsi}`, `Kab. ${provinsi}`];
+                }
+            }
+
+            selectKota.innerHTML = '';
+            listKota.forEach(kota => {
+                const opt = document.createElement('option');
+                opt.value = kota;
+                opt.textContent = kota;
+                opt.className = 'text-slate-900 bg-white';
+                if (kota === state.kabkota) opt.selected = true;
+                selectKota.appendChild(opt);
+            });
+
+            if (!listKota.includes(state.kabkota)) {
+                state.kabkota = listKota[0];
+                selectKota.value = state.kabkota;
+            }
+
+            localStorage.setItem('nida_provinsi', state.provinsi);
+            localStorage.setItem('nida_kabkota', state.kabkota);
+            updateActiveRegionUI();
+
+            await loadJadwalSholat(forceRefresh);
+        }
+
+        function generateFallbackMonthlySchedule(provinsi, bulan, tahun) {
+            const daysInMonth = new Date(tahun, bulan, 0).getDate();
+            const hariNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const offsetInfo = REGION_TIME_OFFSETS[provinsi] || { tz: 'WIB (UTC+7)', minOffset: 0 };
+
+            const shiftTime = (baseHour, baseMin, addMinutes) => {
+                let total = baseHour * 60 + baseMin + addMinutes;
+                total = ((total % 1440) + 1440) % 1440;
+                const h = String(Math.floor(total / 60)).padStart(2, '0');
+                const m = String(Math.floor(total % 60)).padStart(2, '0');
+                return `${h}:${m}`;
+            };
+
+            const jadwal = [];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(tahun, bulan - 1, d);
+                const dayOfYear = Math.floor((dateObj - new Date(tahun, 0, 0)) / 86400000);
+                const seasonalShift = Math.round(Math.sin((dayOfYear - 80) * (2 * Math.PI / 365)) * 6);
+                const totalOffset = offsetInfo.minOffset + seasonalShift;
+
+                const dd = String(d).padStart(2, '0');
+                const mm = String(bulan).padStart(2, '0');
+
+                jadwal.push({
+                    tanggal: d,
+                    tanggal_lengkap: `${tahun}-${mm}-${dd}`,
+                    hari: hariNames[dateObj.getDay()],
+                    imsak: shiftTime(4, 24, totalOffset),
+                    subuh: shiftTime(4, 34, totalOffset),
+                    terbit: shiftTime(5, 49, totalOffset),
+                    dhuha: shiftTime(6, 17, totalOffset),
+                    dzuhur: shiftTime(11, 56, totalOffset),
+                    ashar: shiftTime(15, 16, totalOffset),
+                    maghrib: shiftTime(17, 59, totalOffset),
+                    isya: shiftTime(19, 11, totalOffset)
+                });
+            }
+            return jadwal;
+        }
+
+        async function loadJadwalSholat(forceRefresh = false) {
+            const cacheKey = `shalat_cache_${state.provinsi}_${state.kabkota}_${state.tahun}_${state.bulan}`;
+            let scheduleData = null;
+
+            if (!forceRefresh) {
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) {
+                    try {
+                        scheduleData = JSON.parse(cached);
+                        updateApiStatusBadge('cache', 'Cache Tersimpan');
+                    } catch (e) {}
+                }
+            }
+
+            if (!scheduleData) {
+                const payload = {
+                    provinsi: state.provinsi,
+                    kabkota: state.kabkota,
+                    bulan: Number(state.bulan),
+                    tahun: Number(state.tahun)
+                };
+
+                const res = await fetchApiWithFallback('', payload);
+                if (res.success && res.data && Array.isArray(res.data.jadwal)) {
+                    scheduleData = res.data.jadwal;
+                    localStorage.setItem(cacheKey, JSON.stringify(scheduleData));
+                    updateApiStatusBadge('live', 'Live API equran.id');
+                } else {
+                    scheduleData = generateFallbackMonthlySchedule(state.provinsi, state.bulan, state.tahun);
+                    updateApiStatusBadge('offline', 'Offline Kalkulasi');
+                }
+            }
+
+            state.monthlySchedule = scheduleData;
+
+            const now = new Date();
+            const todayDate = now.getDate();
+            const isCurrentMonthYear = (now.getMonth() + 1 === Number(state.bulan)) && (now.getFullYear() === Number(state.tahun));
+
+            if (isCurrentMonthYear) {
+                state.todaySchedule = state.monthlySchedule.find(item => Number(item.tanggal) === todayDate) || state.monthlySchedule[0];
+            } else if (!state.todaySchedule) {
+                state.todaySchedule = state.monthlySchedule[0];
+            }
+
+            renderDailyPrayerCards();
+            renderMonthlyTable();
+            updateClockAndCountdown();
+        }
+
+        // --- 7. RENDER UI & HELPERS ---
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+                success: 'bg-emerald-700 text-white border-emerald-500',
+                warning: 'bg-amber-600 text-white border-amber-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        function updateActiveRegionUI() {
+            document.getElementById('activeRegionDisplay').textContent = `${state.provinsi} • ${state.kabkota}`;
+            const namaBulan = document.getElementById('selectBulan').options[state.bulan - 1]?.text || '';
+            document.getElementById('monthlyTableSubtitle').textContent = `Bulan ${namaBulan} ${state.tahun} — ${state.kabkota}, ${state.provinsi}`;
+
+            const offsetInfo = REGION_TIME_OFFSETS[state.provinsi];
+            const tzLabel = document.getElementById('timezoneLabel');
+            if (tzLabel) {
+                const tzText = offsetInfo ? offsetInfo.tz : 'Waktu Lokal Indonesia';
+                tzLabel.innerHTML = `<i data-lucide="clock" class="w-3 h-3 text-amber-400"></i><span>${tzText}</span>`;
+            }
+
+            const qiblaEl = document.getElementById('qiblaDirectionText');
+            if (qiblaEl) {
+                const qiblaMap = {
+                    'Kalimantan Timur': '292° Barat Laut',
+                    'Kalimantan Selatan': '293° Barat Laut',
+                    'DKI Jakarta': '295° Barat Laut',
+                    'Jawa Barat': '295° Barat Laut',
+                    'Banten': '295° Barat Laut',
+                    'Jawa Tengah': '294° Barat Laut',
+                    'DI Yogyakarta': '294° Barat Laut',
+                    'Jawa Timur': '294° Barat Laut',
+                    'Sulawesi Selatan': '292° Barat Laut',
+                    'Bali': '294° Barat Laut',
+                    'Nusa Tenggara Barat': '293° Barat Laut',
+                    'Sumatera Utara': '292° Barat Laut',
+                    'Sumatera Barat': '294° Barat Laut',
+                    'Aceh': '292° Barat Laut'
+                };
+                qiblaEl.textContent = qiblaMap[state.provinsi] || '293° Barat Laut';
+            }
+            lucide.createIcons();
+        }
+
+        function formatDatesHeader() {
+            const now = new Date();
+            document.getElementById('todayGregorian').textContent = new Intl.DateTimeFormat('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            }).format(now);
+
+            try {
+                const hijriStr = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                }).format(now);
+                document.getElementById('todayHijri').innerHTML = `<i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i><span>${hijriStr} H</span>`;
+            } catch (e) {}
+        }
+
+        function getPrayerProgress() {
+            if (!state.todaySchedule) return { nextKey: 'subuh', nextLabel: 'Subuh', nextTime: '04:34', diffSeconds: 0, passedKeys: [] };
+
+            const now = new Date();
+            const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            const passedKeys = [];
+            let nextPrayer = null;
+
+            for (const p of PRAYER_META) {
+                const timeStr = state.todaySchedule[p.key];
+                if (!timeStr) continue;
+                const [hh, mm] = timeStr.split(':').map(Number);
+                const pSec = hh * 3600 + mm * 60;
+
+                if (pSec <= currentSec) {
+                    passedKeys.push(p.key);
+                } else if (!nextPrayer) {
+                    nextPrayer = { key: p.key, label: p.label, time: timeStr, diffSeconds: pSec - currentSec };
+                }
+            }
+
+            if (!nextPrayer) {
+                const subuhStr = state.todaySchedule.subuh || '04:34';
+                const [hh, mm] = subuhStr.split(':').map(Number);
+                nextPrayer = {
+                    key: 'subuh',
+                    label: 'Subuh (Besok)',
+                    time: subuhStr,
+                    diffSeconds: (24 * 3600 - currentSec) + (hh * 3600 + mm * 60)
+                };
+            }
+
+            return {
+                nextKey: nextPrayer.key,
+                nextLabel: nextPrayer.label,
+                nextTime: nextPrayer.time,
+                diffSeconds: nextPrayer.diffSeconds,
+                passedKeys
+            };
+        }
+
+        function renderDailyPrayerCards() {
+            const grid = document.getElementById('prayerCardsGrid');
+            if (!state.todaySchedule) return;
+
+            const { nextKey, passedKeys } = getPrayerProgress();
+            grid.innerHTML = '';
+
+            PRAYER_META.forEach(p => {
+                const timeVal = state.todaySchedule[p.key] || '--:--';
+                const isNext = p.key === nextKey;
+                const isPassed = passedKeys.includes(p.key) && !isNext;
+                const isAlarmOn = !!state.alarms[p.key];
+
+                let cardStyle = 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-100';
+                let timeStyle = 'text-slate-900 dark:text-white';
+                let badgeHtml = '';
+
+                if (isNext) {
+                    cardStyle = 'bg-gradient-to-br from-emerald-600 to-teal-700 border-emerald-500 text-white shadow-lg shadow-emerald-600/25 ring-2 ring-amber-400/70 scale-[1.02]';
+                    timeStyle = 'text-white';
+                    badgeHtml = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">Berikutnya</span>`;
+                } else if (isPassed) {
+                    cardStyle = 'bg-slate-100/70 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 text-slate-500 dark:text-slate-400 opacity-80';
+                    timeStyle = 'text-slate-600 dark:text-slate-400';
+                }
+
+                const card = document.createElement('div');
+                card.className = `relative rounded-2xl p-4 border transition-all duration-300 flex flex-col justify-between gap-3 ${cardStyle}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="${p.icon}" class="w-4 h-4 ${isNext ? 'text-amber-300' : 'text-emerald-600 dark:text-emerald-400'}"></i>
+                            <span class="text-xs font-bold tracking-wide">${p.label}</span>
+                        </div>
+                        <button type="button" data-alarm-key="${p.key}" class="btn-toggle-alarm p-1.5 rounded-xl transition ${isNext ? 'hover:bg-white/15 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400'}" title="${isAlarmOn ? 'Matikan Alarm' : 'Aktifkan Alarm'}">
+                            <i data-lucide="${isAlarmOn ? 'bell' : 'bell-off'}" class="w-3.5 h-3.5 ${isAlarmOn ? (isNext ? 'text-amber-300 fill-amber-300' : 'text-emerald-600 dark:text-emerald-400') : ''}"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-1">
+                        <span class="text-xl sm:text-2xl font-extrabold tabular-nums tracking-tight ${timeStyle}">${timeVal}</span>
+                        ${badgeHtml}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.querySelectorAll('.btn-toggle-alarm').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const key = btn.getAttribute('data-alarm-key');
+                    state.alarms[key] = !state.alarms[key];
+                    localStorage.setItem('nida_alarms', JSON.stringify(state.alarms));
+                    const label = PRAYER_META.find(m => m.key === key)?.label || key;
+                    showToast(
+                        state.alarms[key] ? `Alarm Adzan ${label} diaktifkan` : `Alarm Adzan ${label} dimatikan`,
+                        state.alarms[key] ? 'success' : 'info'
+                    );
+                    renderDailyPrayerCards();
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        function renderAdzanOptions() {
+            const listEl = document.getElementById('adzanOptionsList');
+            listEl.innerHTML = '';
+
+            ADZAN_OPTIONS.forEach(opt => {
+                // Sembunyikan kartu 'custom_local' jika user belum mengunggah file MP3 sendiri
+                if (opt.id === 'custom_local' && !state.customAudioBlobUrl) return;
+
+                const isSelected = opt.id === state.selectedAdzanId;
+                const displayMuadzin = opt.id === 'custom_local' ? state.customAudioFileName : opt.muadzin;
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = `text-left p-3.5 rounded-2xl border transition-all flex items-start justify-between gap-2.5 ${
+                    isSelected
+                        ? 'bg-emerald-50/90 dark:bg-emerald-950/60 border-emerald-500 ring-1 ring-emerald-500/40'
+                        : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-400'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-start gap-2.5 min-w-0">
+                        <div class="mt-0.5 w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                            isSelected ? 'border-emerald-600 bg-emerald-600' : 'border-slate-400'
+                        }">
+                            ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug truncate">${opt.name}</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${displayMuadzin}</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
+                        isSelected
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                    }">${opt.badge}</span>
+                `;
+
+                item.addEventListener('click', () => {
+                    state.selectedAdzanId = opt.id;
+                    localStorage.setItem('nida_adzan_id', opt.id);
+                    renderAdzanOptions();
+                    if (state.isPlayingAudio) {
+                        playAdzanAudio(opt.id);
+                    }
+                });
+
+                listEl.appendChild(item);
+            });
+        }
+
+        function renderMonthlyTable() {
+            const tbody = document.getElementById('monthlyScheduleBody');
+            tbody.innerHTML = '';
+
+            const now = new Date();
+            const isCurrentMonth = (now.getMonth() + 1 === Number(state.bulan)) && (now.getFullYear() === Number(state.tahun));
+            const todayNum = now.getDate();
+
+            state.monthlySchedule.forEach(row => {
+                const isToday = isCurrentMonth && Number(row.tanggal) === todayNum;
+                const tr = document.createElement('tr');
+                tr.className = isToday
+                    ? 'bg-emerald-50/90 dark:bg-emerald-950/60 font-bold text-emerald-950 dark:text-emerald-100 ring-1 ring-inset ring-emerald-500/40'
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/40 text-slate-700 dark:text-slate-300 transition-colors';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                            <span>${row.hari}, ${row.tanggal_lengkap || row.tanggal}</span>
+                            ${isToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">Hari Ini</span>' : ''}
+                        </div>
+                    </td>
+                    <td class="py-3 px-3 text-center tabular-nums">${row.imsak}</td>
+                    <td class="py-3 px-3 text-center tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">${row.subuh}</td>
+                    <td class="py-3 px-3 text-center tabular-nums">${row.terbit}</td>
+                    <td class="py-3 px-3 text-center tabular-nums">${row.dhuha}</td>
+                    <td class="py-3 px-3 text-center tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">${row.dzuhur}</td>
+                    <td class="py-3 px-3 text-center tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">${row.ashar}</td>
+                    <td class="py-3 px-3 text-center tabular-nums font-semibold text-amber-600 dark:text-amber-400">${row.maghrib}</td>
+                    <td class="py-3 px-3 text-center tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">${row.isya}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateClockAndCountdown() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+
+            document.getElementById('digitalClock').textContent = `${hh}:${mm}:${ss}`;
+
+            if (hh === '00' && mm === '00' && ss === '00') {
+                formatDatesHeader();
+                loadJadwalSholat();
+            }
+
+            const progress = getPrayerProgress();
+            document.getElementById('nextPrayerName').textContent = progress.nextLabel;
+            document.getElementById('nextPrayerTime').textContent = progress.nextTime;
+
+            const remH = String(Math.floor(progress.diffSeconds / 3600)).padStart(2, '0');
+            const remM = String(Math.floor((progress.diffSeconds % 3600) / 60)).padStart(2, '0');
+            const remS = String(progress.diffSeconds % 60).padStart(2, '0');
+            document.getElementById('countdownTimer').textContent = `-${remH}:${remM}:${remS}`;
+
+            const lastPassed = progress.passedKeys[progress.passedKeys.length - 1];
+            const lastPassedLabel = PRAYER_META.find(m => m.key === lastPassed)?.label;
+            document.getElementById('currentPrayerStatus').textContent = lastPassedLabel
+                ? `Setelah waktu ${lastPassedLabel}`
+                : 'Menjelang fajar';
+
+            if (ss === '00') {
+                renderDailyPrayerCards();
+            }
+
+            // Cek waktu sholat masuk & pengingat awal kondisional (toleransi jika timer sempat tertunda)
+            if (state.todaySchedule) {
+                const currentHHMM = `${hh}:${mm}`;
+                const currentTotalMin = now.getHours() * 60 + now.getMinutes();
+                const triggerId = `${now.toDateString()}_${currentHHMM}`;
+
+                if (state.lastTriggeredKey !== triggerId) {
+                    let fired = false;
+                    for (const p of PRAYER_META) {
+                        if (state.todaySchedule[p.key] === currentHHMM && state.alarms[p.key]) {
+                            state.lastTriggeredKey = triggerId;
+                            triggerPrayerAlert(p.key, p.label, currentHHMM);
+                            fired = true;
+                            break;
+                        }
+                    }
+
+                    if (!fired && state.preAlertEnabled && state.preAlertMinutes > 0) {
+                        for (const p of PRAYER_META) {
+                            if (!state.preAlertPrayers[p.key] || !state.todaySchedule[p.key]) continue;
+                            const [pH, pM] = state.todaySchedule[p.key].split(':').map(Number);
+                            const pMin = pH * 60 + pM;
+                            if (pMin - currentTotalMin === state.preAlertMinutes) {
+                                state.lastTriggeredKey = triggerId;
+                                showToast(`${state.preAlertMinutes} menit lagi menuju waktu ${p.label} (${state.todaySchedule[p.key]})`, 'warning');
+                                if (state.preAlertSound === 'adzan') {
+                                    playAdzanAudio();
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // --- 8. EVENT LISTENERS & BOOTSTRAP ---
+        function initEventListeners() {
+            // Tombol Unlock Autoplay & WakeLock
+            document.getElementById('btnUnlockAllAudio').addEventListener('click', unlockBrowserAudioAndWakeLock);
+            document.getElementById('btnAudioStatePill').addEventListener('click', unlockBrowserAudioAndWakeLock);
+
+            const runPwaInstallPrompt = async () => {
+                if (state.deferredInstallPrompt) {
+                    const promptEvent = state.deferredInstallPrompt;
+                    state.deferredInstallPrompt = null;
+                    promptEvent.prompt();
+                    const { outcome } = await promptEvent.userChoice;
+                    if (outcome === 'accepted') {
+                        showToast('Aplikasi Adzan Pro sedang dipasang!', 'success');
+                        const statusEl = document.getElementById('pwaStatusText');
+                        if (statusEl) statusEl.textContent = 'Terpasang';
+                    }
+                    return true;
+                }
+                return false;
+            };
+
+            // Tombol Install PWA langsung memicu prompt install browser jika tersedia
+            document.getElementById('btnInstallPwa').addEventListener('click', async () => {
+                const installed = await runPwaInstallPrompt();
+                if (!installed) {
+                    const guide = document.getElementById('pwaGuideModal');
+                    guide.classList.remove('hidden');
+                    guide.classList.add('flex');
+                }
+            });
+
+            document.getElementById('btnClosePwaGuide').addEventListener('click', () => {
+                document.getElementById('pwaGuideModal').classList.add('hidden');
+                document.getElementById('pwaGuideModal').classList.remove('flex');
+            });
+
+            // Saat klik "Mengerti", tutup modal lalu langsung jalankan prompt install jika siap
+            document.getElementById('btnConfirmPwaGuide').addEventListener('click', async () => {
+                document.getElementById('pwaGuideModal').classList.add('hidden');
+                document.getElementById('pwaGuideModal').classList.remove('flex');
+                const installed = await runPwaInstallPrompt();
+                if (!installed) {
+                    showToast('Gunakan browser HTTPS/Chrome/Edge untuk memunculkan dialog install otomatis.', 'info');
+                }
+            });
+
+            // Theme Toggle
+            document.getElementById('btnThemeToggle').addEventListener('click', () => {
+                const html = document.documentElement;
+                html.classList.toggle('dark');
+                localStorage.setItem('nida_theme', html.classList.contains('dark') ? 'dark' : 'light');
+            });
+
+            // Force Refresh API
+            document.getElementById('btnRefreshApi').addEventListener('click', async () => {
+                showToast('Memperbarui data jadwal langsung dari server equran.id...', 'info');
+                await loadProvinsi(true);
+            });
+
+            // Dropdown Wilayah
+            document.getElementById('selectProvinsi').addEventListener('change', async (e) => {
+                state.provinsi = e.target.value;
+                await loadKabKota(state.provinsi);
+            });
+
+            document.getElementById('selectKabKota').addEventListener('change', async (e) => {
+                state.kabkota = e.target.value;
+                localStorage.setItem('nida_kabkota', state.kabkota);
+                updateActiveRegionUI();
+                await loadJadwalSholat();
+            });
+
+            // Filter Bulan & Tahun
+            const selectBulan = document.getElementById('selectBulan');
+            const selectTahun = document.getElementById('selectTahun');
+            selectBulan.value = String(state.bulan);
+
+            const currentYear = new Date().getFullYear();
+            for (let y = currentYear - 1; y <= currentYear + 2; y++) {
+                const opt = document.createElement('option');
+                opt.value = String(y);
+                opt.textContent = String(y);
+                if (y === state.tahun) opt.selected = true;
+                selectTahun.appendChild(opt);
+            }
+
+            selectBulan.addEventListener('change', async (e) => {
+                state.bulan = parseInt(e.target.value, 10);
+                updateActiveRegionUI();
+                await loadJadwalSholat();
+            });
+
+            selectTahun.addEventListener('change', async (e) => {
+                state.tahun = parseInt(e.target.value, 10);
+                updateActiveRegionUI();
+                await loadJadwalSholat();
+            });
+
+            // Upload File Adzan Sendiri (IndexedDB)
+            const inputCustomFile = document.getElementById('inputCustomAdzanFile');
+            document.getElementById('btnTriggerUploadAdzan').addEventListener('click', () => {
+                inputCustomFile.click();
+            });
+
+            inputCustomFile.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                try {
+                    await saveCustomAudioToDB(file);
+                    if (state.customAudioBlobUrl) URL.revokeObjectURL(state.customAudioBlobUrl);
+                    state.customAudioBlobUrl = URL.createObjectURL(file);
+                    state.customAudioFileName = file.name;
+                    state.selectedAdzanId = 'custom_local';
+
+                    localStorage.setItem('nida_custom_audio_name', file.name);
+                    localStorage.setItem('nida_adzan_id', 'custom_local');
+
+                    updateCustomFileUI();
+                    renderAdzanOptions();
+                    showToast(`Berhasil menyimpan "${file.name}" ke memori aplikasi!`, 'success');
+                } catch (err) {
+                    showToast('Gagal menyimpan file audio lokal.', 'warning');
+                }
+            });
+
+            document.getElementById('btnDeleteCustomAdzan').addEventListener('click', async () => {
+                await deleteCustomAudioFromDB();
+                if (state.customAudioBlobUrl) URL.revokeObjectURL(state.customAudioBlobUrl);
+                state.customAudioBlobUrl = null;
+                state.customAudioFileName = '';
+                localStorage.removeItem('nida_custom_audio_name');
+
+                if (state.selectedAdzanId === 'custom_local') {
+                    state.selectedAdzanId = 'makkah';
+                    localStorage.setItem('nida_adzan_id', 'makkah');
+                }
+
+                updateCustomFileUI();
+                renderAdzanOptions();
+                showToast('File adzan lokal dihapus.', 'info');
+            });
+
+            // Kontrol Play / Stop Adzan
+            document.getElementById('btnTestAdzan').addEventListener('click', () => {
+                if (state.isPlayingAudio) {
+                    stopAdzanAudio(false);
+                } else {
+                    playAdzanAudio();
+                }
+            });
+
+            document.getElementById('btnStopAdzanMain').addEventListener('click', () => {
+                stopAdzanAudio(true);
+            });
+
+            // Simulasi Adzan Sekarang (Test Autoplay)
+            document.getElementById('btnSimulateTop').addEventListener('click', () => {
+                const { nextKey, nextLabel, nextTime } = getPrayerProgress();
+                triggerPrayerAlert(nextKey, nextLabel.replace(' (Besok)', ''), nextTime);
+            });
+
+            // Slider Volume
+            const volSlider = document.getElementById('volumeSlider');
+            const volVal = document.getElementById('volumeValue');
+            volSlider.value = state.volume;
+            volVal.textContent = `${state.volume}%`;
+
+            volSlider.addEventListener('input', (e) => {
+                state.volume = parseInt(e.target.value, 10);
+                volVal.textContent = `${state.volume}%`;
+                localStorage.setItem('nida_volume', String(state.volume));
+                document.getElementById('adzanAudioPlayer').volume = state.volume / 100;
+            });
+
+            // Toggle Adzan Subuh Otomatis
+            const toggleSubuh = document.getElementById('toggleAutoSubuhAdzan');
+            toggleSubuh.checked = state.autoSubuhAdzan;
+            toggleSubuh.addEventListener('change', (e) => {
+                state.autoSubuhAdzan = e.target.checked;
+                localStorage.setItem('nida_auto_subuh', String(state.autoSubuhAdzan));
+            });
+
+            // Toggle Keep-Alive Tab
+            const toggleKeepAlive = document.getElementById('toggleBackgroundKeepAlive');
+            toggleKeepAlive.checked = state.keepAliveEnabled;
+            toggleKeepAlive.addEventListener('change', (e) => {
+                state.keepAliveEnabled = e.target.checked;
+                localStorage.setItem('nida_keep_alive', String(state.keepAliveEnabled));
+                if (state.keepAliveEnabled) {
+                    startBackgroundKeepAlive();
+                    showToast('Penjaga tab latar diaktifkan.', 'success');
+                } else {
+                    stopBackgroundKeepAlive();
+                }
+            });
+
+            // Salin Doa
+            document.getElementById('btnCopyDoa').addEventListener('click', () => {
+                const doaText = `Doa Setelah Adzan:\nاللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ\n\nArtinya: Ya Allah, Tuhan pemilik panggilan yang sempurna ini dan sholat yang didirikan. Berilah al-wasilah dan keutamaan kepada Nabi Muhammad, dan bangkitkanlah beliau di tempat yang terpuji yang telah Engkau janjikan.`;
+                const tempInput = document.createElement('textarea');
+                tempInput.value = doaText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Doa setelah adzan berhasil disalin!', 'success');
+                } catch (err) {}
+                document.body.removeChild(tempInput);
+            });
+
+            // Modal Adzan Close/Stop
+            document.getElementById('btnModalStopAdzan').addEventListener('click', () => stopAdzanAudio(true));
+            document.getElementById('btnModalClose').addEventListener('click', () => stopAdzanAudio(true));
+
+            // Modal Audio Tidak Dapat Diputar
+            document.getElementById('btnCloseAudioModal')?.addEventListener('click', closeAudioUnavailableModal);
+            document.getElementById('btnDismissAudioModal')?.addEventListener('click', closeAudioUnavailableModal);
+            document.getElementById('btnOpenUploadFromModal')?.addEventListener('click', () => {
+                closeAudioUnavailableModal();
+                document.getElementById('inputCustomAdzanFile')?.click();
+            });
+
+            // Sinkronisasi ulang saat tab kembali aktif / terlihat
+            document.addEventListener('visibilitychange', async () => {
+                if (document.visibilityState === 'visible') {
+                    updateClockAndCountdown();
+                    renderDailyPrayerCards();
+                    if (state.audioUnlocked && 'wakeLock' in navigator && !state.wakeLockSentinel) {
+                        try {
+                            state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+                        } catch (e) {}
+                    }
+                    if (state.audioCtx && state.audioCtx.state === 'suspended') {
+                        state.audioCtx.resume().catch(() => {});
+                    }
+                }
+            });
+
+        }
+
+        function updateCustomFileUI() {
+            const statusText = document.getElementById('customFileStatusText');
+            const btnDel = document.getElementById('btnDeleteCustomAdzan');
+            if (state.customAudioBlobUrl && state.customAudioFileName) {
+                statusText.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Aktif: ${state.customAudioFileName}</span> (Tersimpan offline)`;
+                btnDel.classList.remove('hidden');
+            } else {
+                statusText.textContent = 'Tersimpan permanen di memori browser (100% jalan offline).';
+                btnDel.classList.add('hidden');
+            }
+        }
+
+        async function detectLocationByGps() {
+            if (!('geolocation' in navigator)) return;
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const { latitude, longitude } = pos.coords;
+                const refs = [
+                    { prov: 'Kalimantan Timur', kota: 'Kab. Kutai Timur', lat: 0.5694, lon: 116.7519 },
+                    { prov: 'Kalimantan Timur', kota: 'Kota Samarinda', lat: -0.5022, lon: 117.1537 },
+                    { prov: 'Kalimantan Timur', kota: 'Kota Balikpapan', lat: -1.2379, lon: 116.8529 },
+                    { prov: 'DKI Jakarta', kota: 'Kota Jakarta Pusat', lat: -6.1862, lon: 106.8341 },
+                    { prov: 'Jawa Barat', kota: 'Kota Bandung', lat: -6.9175, lon: 107.6191 },
+                    { prov: 'Jawa Timur', kota: 'Kota Surabaya', lat: -7.2575, lon: 112.7521 },
+                    { prov: 'Sulawesi Selatan', kota: 'Kota Makassar', lat: -5.1477, lon: 119.4327 }
+                ];
+                let nearest = refs[0];
+                let bestDist = Infinity;
+                for (const r of refs) {
+                    const d = Math.hypot(r.lat - latitude, r.lon - longitude);
+                    if (d < bestDist) { bestDist = d; nearest = r; }
+                }
+                state.provinsi = nearest.prov;
+                state.kabkota = nearest.kota;
+                localStorage.setItem('nida_provinsi', state.provinsi);
+                localStorage.setItem('nida_kabkota', state.kabkota);
+                const selProv = document.getElementById('selectProvinsi');
+                if (selProv) {
+                    selProv.value = state.provinsi;
+                    await loadKabKota(state.provinsi);
+                }
+                showToast(`Lokasi GPS terdeteksi: ${state.kabkota}`, 'success');
+            }, () => {});
+        }
+
+        function initConditionalPreAlertControls() {
+            const toggleEl = document.getElementById('togglePreAlert');
+            const minEl = document.getElementById('inputPreAlertMinutes');
+            const soundEl = document.getElementById('selectPreAlertSound');
+            if (!toggleEl || !minEl || !soundEl) return;
+
+            toggleEl.checked = state.preAlertEnabled;
+            minEl.value = String(state.preAlertMinutes);
+            soundEl.value = state.preAlertSound;
+
+            toggleEl.addEventListener('change', (e) => {
+                state.preAlertEnabled = e.target.checked;
+                localStorage.setItem('miqat_pre_alert', String(state.preAlertEnabled));
+            });
+            minEl.addEventListener('change', (e) => {
+                const val = Math.max(1, Math.min(60, parseInt(e.target.value || '10', 10)));
+                state.preAlertMinutes = val;
+                minEl.value = String(val);
+                localStorage.setItem('miqat_pre_minutes', String(val));
+            });
+            soundEl.addEventListener('change', (e) => {
+                state.preAlertSound = e.target.value;
+                localStorage.setItem('miqat_pre_sound', state.preAlertSound);
+            });
+
+            document.querySelectorAll('.btn-pre-prayer').forEach(btn => {
+                const key = btn.getAttribute('data-pre-key');
+                const syncStyle = () => {
+                    const active = !!state.preAlertPrayers[key];
+                    btn.className = active
+                        ? 'btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white'
+                        : 'btn-pre-prayer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500';
+                };
+                syncStyle();
+                btn.addEventListener('click', () => {
+                    state.preAlertPrayers[key] = !state.preAlertPrayers[key];
+                    localStorage.setItem('miqat_pre_prayers', JSON.stringify(state.preAlertPrayers));
+                    syncStyle();
+                });
+            });
+
+            const btnGps = document.getElementById('btnDetectGps');
+            if (btnGps) btnGps.addEventListener('click', detectLocationByGps);
+
+            const offsetInput = document.getElementById('inputScheduleOffsetMin');
+            if (offsetInput) {
+                offsetInput.value = String(state.scheduleOffsetMin);
+                offsetInput.addEventListener('change', async (e) => {
+                    const val = Math.max(-30, Math.min(30, parseInt(e.target.value || '0', 10)));
+                    state.scheduleOffsetMin = val;
+                    offsetInput.value = String(val);
+                    localStorage.setItem('adzanpro_offset_min', String(val));
+                    renderDailyPrayerCards();
+                    renderMonthlyTable();
+                    updateClockAndCountdown();
+                    showToast(`Koreksi waktu jadwal sholat diatur ke ${val > 0 ? '+' + val : val} menit.`, 'info');
+                });
+            }
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const statusEl = document.getElementById('pwaStatusText');
+                if (statusEl) statusEl.textContent = 'Terpasang';
+            }
+        }
+
+        function initHeroCarousel() {
+            const slides = document.querySelectorAll('#heroCarouselSlides .hero-slide');
+            const dots = document.querySelectorAll('#heroCarouselSection .hero-dot');
+            const caption = document.getElementById('heroSlideCaption');
+            const quoteEl = document.getElementById('heroSlideQuote');
+            if (!slides.length) return;
+
+            const arabicEl = document.getElementById('heroSlideArabic');
+            const carouselItems = [
+                {
+                    label: 'Makkah • Masjidil Haram',
+                    bgIdx: 0,
+                    arabic: 'الصَّلَاةُ عَلَى وَقْتِهَا',
+                    quote: '<strong>Artinya:</strong> "Amalan yang paling dicintai Allah adalah sholat pada waktunya." <span class="text-amber-300/90 font-semibold">(HR. Bukhari &amp; Muslim)</span>'
+                },
+                {
+                    label: 'Madinah • Masjid Nabawi',
+                    bgIdx: 1,
+                    arabic: 'يَا بِلَالُ أَقِمِ الصَّلَاةَ أَرِحْنَا بِهَا',
+                    quote: '<strong>Artinya:</strong> "Wahai Bilal, tegakkanlah sholat; tenangkan kami dengannya." <span class="text-amber-300/90 font-semibold">(HR. Abu Dawud)</span>'
+                },
+                {
+                    label: 'Makkah • Keutamaan Awal Waktu',
+                    bgIdx: 0,
+                    arabic: 'أَوَّلُ الْوَقْتِ رِضْوَانُ اللَّهِ',
+                    quote: '<strong>Artinya:</strong> "Awal waktu adalah ridha Allah, pertengahan waktu adalah rahmat Allah, dan akhir waktu adalah ampunan Allah." <span class="text-amber-300/90 font-semibold">(HR. Tirmidzi)</span>'
+                },
+                {
+                    label: 'Madinah • Menjaga Waktu Sholat',
+                    bgIdx: 1,
+                    arabic: 'إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا',
+                    quote: '<strong>Artinya:</strong> "Sungguh, sholat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." <span class="text-amber-300/90 font-semibold">(QS. An-Nisa: 103)</span>'
+                }
+            ];
+            let currentIdx = 0;
+
+            const showSlide = (idx) => {
+                currentIdx = ((idx % carouselItems.length) + carouselItems.length) % carouselItems.length;
+                const item = carouselItems[currentIdx];
+                const activeBg = item.bgIdx % slides.length;
+                slides.forEach((el, i) => {
+                    el.classList.toggle('opacity-100', i === activeBg);
+                    el.classList.toggle('opacity-0', i !== activeBg);
+                });
+                dots.forEach((dot, i) => {
+                    if (i === currentIdx) {
+                        dot.className = 'hero-dot w-5 h-2 rounded-full bg-amber-400 transition-all';
+                    } else {
+                        dot.className = 'hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all';
+                    }
+                });
+                if (caption) caption.textContent = item.label;
+                if (arabicEl) arabicEl.textContent = item.arabic;
+                if (quoteEl) quoteEl.innerHTML = item.quote;
+            };
+
+            let timer = setInterval(() => showSlide(currentIdx + 1), 6000);
+            const resetTimer = () => {
+                clearInterval(timer);
+                timer = setInterval(() => showSlide(currentIdx + 1), 6000);
+            };
+
+            document.getElementById('btnPrevHeroSlide')?.addEventListener('click', () => {
+                showSlide(currentIdx - 1);
+                resetTimer();
+            });
+            document.getElementById('btnNextHeroSlide')?.addEventListener('click', () => {
+                showSlide(currentIdx + 1);
+                resetTimer();
+            });
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const idx = parseInt(dot.getAttribute('data-slide-idx') || '0', 10);
+                    showSlide(idx);
+                    resetTimer();
+                });
+            });
+        }
+
+        // Bootstrap Aplikasi
+        window.addEventListener('DOMContentLoaded', async () => {
+            const savedTheme = localStorage.getItem('nida_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+
+            initStandalonePWA();
+            lucide.createIcons();
+            formatDatesHeader();
+
+            // Muat file MP3 custom dari IndexedDB jika pernah diunggah
+            const savedCustom = await loadCustomAudioFromDB();
+            if (savedCustom && savedCustom.blob) {
+                state.customAudioBlobUrl = URL.createObjectURL(savedCustom.blob);
+                state.customAudioFileName = savedCustom.name || 'Adzan_Lokal.mp3';
+                updateCustomFileUI();
+            }
+
+            renderAdzanOptions();
+            initEventListeners();
+
+            updateClockAndCountdown();
+            setInterval(updateClockAndCountdown, 1000);
+
+            initHeroCarousel();
+            await loadProvinsi(false);
+            initConditionalPreAlertControls();
+            if (!localStorage.getItem('nida_kabkota')) {
+                await detectLocationByGps();
+            }
+
+            // Sembunyikan splash loader
+            setTimeout(() => {
+                const splash = document.getElementById('appSplashLoader');
+                if (splash) {
+                    splash.classList.add('opacity-0');
+                    setTimeout(() => splash.remove(), 500);
+                }
+            }, 450);
+        });
+    </script>
+</body>
+</html>

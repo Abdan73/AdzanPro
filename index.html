@@ -13,9 +13,10 @@
     <meta name="apple-mobile-web-app-title" content="Adzan Pro">
     <meta name="mobile-web-app-capable" content="yes">
 
-    <!-- Inline SVG Favicon & Apple Touch Icon -->
-    <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%23022c22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M64 26c-12 0-22 9-24 21h48c-2-12-12-21-24-21zm-28 27v45h56V53H36zm28 15c5 0 9 4 9 9v21H55V77c0-5 4-9 9-9z' fill='%23fbbf24'/%3E%3Ccircle cx='92' cy='32' r='8' fill='%23fde68a'/%3E%3C/svg%3E">
-    <link id="dynamicAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23064e3b'/%3E%3Cpath d='M64 26c-12 0-22 9-24 21h48c-2-12-12-21-24-21zm-28 27v45h56V53H36zm28 15c5 0 9 4 9 9v21H55V77c0-5 4-9 9-9z' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <!-- Favicon & Apple Touch Icon -->
+    <link id="dynamicFavicon" rel="icon" type="image/png" sizes="300x300" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
+    <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
+    <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -82,17 +83,44 @@
         .eq-bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
         .eq-bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
         .eq-bar-4 { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+
+        /* Optimasi responsif semua ukuran layar mobile & notch/safe-area */
+        body {
+            overflow-x: clip;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        @media (max-width: 420px) {
+            #digitalClock {
+                font-size: clamp(2rem, 10.5vw, 2.5rem);
+                line-height: 1.1;
+            }
+            #countdownTimer {
+                font-size: clamp(1.1rem, 5.5vw, 1.35rem);
+            }
+            #prayerCardsGrid {
+                gap: 0.5rem;
+            }
+            #prayerCardsGrid > div {
+                padding: 0.75rem;
+            }
+        }
+        @media (max-height: 540px) and (orientation: landscape) {
+            #adzanAlertModal > div,
+            #pwaGuideModal > div,
+            #audioUnavailableModal > div {
+                max-height: 92vh;
+                overflow-y: auto;
+                padding: 1rem;
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-dvh flex flex-col selection:bg-emerald-500 selection:text-white">
 
     <!-- Splash Loader Singkat -->
-    <div id="appSplashLoader" class="fixed inset-0 z-50 bg-emerald-950 flex flex-col items-center justify-center text-white transition-opacity duration-500">
-        <div class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-2xl shadow-emerald-500/30 animate-bounce">
-            <svg class="w-11 h-11 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                <path d="M19 3v4"/><path d="M21 5h-4"/>
-            </svg>
+    <div id="appSplashLoader" class="fixed inset-0 z-50 bg-emerald-950 flex flex-col items-center justify-center text-white px-4 text-center transition-opacity duration-500">
+        <div class="relative w-20 h-20 rounded-3xl overflow-hidden bg-emerald-900 ring-2 ring-amber-400/50 shadow-2xl shadow-emerald-500/30 animate-bounce">
+            <img src="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300" alt="Logo Adzan Pro" class="w-full h-full object-cover">
         </div>
         <h1 class="mt-4 text-xl font-extrabold tracking-tight">Adzan <span class="text-amber-400">Pro</span></h1>
         <p class="text-xs text-emerald-300/80 mt-1">Menyiapkan jadwal sholat & sistem audio...</p>
@@ -127,12 +155,9 @@
     <header class="sticky top-0 z-30 glass-card bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <!-- Brand -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 flex items-center justify-center text-amber-300 shadow-lg shadow-emerald-600/20">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                        <path d="M19 3v4"/><path d="M21 5h-4"/>
-                    </svg>
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl overflow-hidden bg-emerald-900 ring-1 ring-emerald-500/30 shadow-lg shadow-emerald-600/20 shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300" alt="Adzan Pro" class="w-full h-full object-cover">
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -933,8 +958,7 @@
         // --- 3. PWA SUPPORT: DYNAMIC BLOB MANIFEST & SERVICE WORKER ---
         function initStandalonePWA() {
             try {
-                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#064e3b"/><path d="M256 104c-48 0-88 36-96 84h192c-8-48-48-84-96-84zm-112 108v180h224V212H144zm112 60c20 0 36 16 36 36v84h-72v-84c0-20 16-36 36-36z" fill="#fbbf24"/><circle cx="368" cy="128" r="32" fill="#fde68a"/></svg>`;
-                const iconDataUri = `data:image/svg+xml;base64,${btoa(iconSvg)}`;
+                const appIconUrl = 'https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300';
 
                 const manifestObj = {
                     name: "Adzan Pro — Pengingat Waktu Sholat",
@@ -946,8 +970,8 @@
                     theme_color: "#064e3b",
                     orientation: "portrait-primary",
                     icons: [
-                        { src: iconDataUri, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-                        { src: iconDataUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                        { src: appIconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: appIconUrl, sizes: "300x300", type: "image/png", purpose: "any maskable" }
                     ]
                 };
 
@@ -1633,6 +1657,15 @@
             } catch (e) {}
         }
 
+        function applyMinuteOffset(timeStr, offsetMin = 0) {
+            if (!timeStr || !timeStr.includes(':') || !offsetMin) return timeStr;
+            const [hh, mm] = timeStr.split(':').map(Number);
+            if (Number.isNaN(hh) || Number.isNaN(mm)) return timeStr;
+            let total = hh * 60 + mm + Number(offsetMin);
+            total = ((total % 1440) + 1440) % 1440;
+            return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(Math.floor(total % 60)).padStart(2, '0')}`;
+        }
+
         function getPrayerProgress() {
             if (!state.todaySchedule) return { nextKey: 'subuh', nextLabel: 'Subuh', nextTime: '04:34', diffSeconds: 0, passedKeys: [] };
 
@@ -1642,8 +1675,9 @@
             let nextPrayer = null;
 
             for (const p of PRAYER_META) {
-                const timeStr = state.todaySchedule[p.key];
-                if (!timeStr) continue;
+                const rawTime = state.todaySchedule[p.key];
+                if (!rawTime) continue;
+                const timeStr = applyMinuteOffset(rawTime, state.scheduleOffsetMin);
                 const [hh, mm] = timeStr.split(':').map(Number);
                 const pSec = hh * 3600 + mm * 60;
 
@@ -2270,7 +2304,7 @@
                     bgIdx: 0,
                     arabic: 'أَوَّلُ الْوَقْتِ رِضْوَانُ اللَّهِ',
                     quote: '<strong>Artinya:</strong> "Awal waktu adalah ridha Allah, pertengahan waktu adalah rahmat Allah, dan akhir waktu adalah ampunan Allah." <span class="text-amber-300/90 font-semibold">(HR. Tirmidzi)</span>'
-                },
+                },  
                 {
                     label: 'Madinah • Menjaga Waktu Sholat',
                     bgIdx: 1,
@@ -2300,11 +2334,31 @@
                 if (quoteEl) quoteEl.innerHTML = item.quote;
             };
 
+            let isAutoPlaying = true;
             let timer = setInterval(() => showSlide(currentIdx + 1), 6000);
             const resetTimer = () => {
                 clearInterval(timer);
-                timer = setInterval(() => showSlide(currentIdx + 1), 6000);
+                if (isAutoPlaying) {
+                    timer = setInterval(() => showSlide(currentIdx + 1), 6000);
+                }
             };
+
+            document.getElementById('btnToggleHeroAutoplay')?.addEventListener('click', () => {
+                isAutoPlaying = !isAutoPlaying;
+                clearInterval(timer);
+                if (isAutoPlaying) {
+                    timer = setInterval(() => showSlide(currentIdx + 1), 6000);
+                }
+                const iconEl = document.getElementById('iconHeroAutoplay');
+                const btnEl = document.getElementById('btnToggleHeroAutoplay');
+                if (iconEl) {
+                    iconEl.setAttribute('data-lucide', isAutoPlaying ? 'pause' : 'play');
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+                if (btnEl) {
+                    btnEl.title = isAutoPlaying ? 'Jeda Putar Otomatis' : 'Lanjutkan Putar Otomatis';
+                }
+            });
 
             document.getElementById('btnPrevHeroSlide')?.addEventListener('click', () => {
                 showSlide(currentIdx - 1);

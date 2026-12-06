@@ -87,123 +87,6 @@
             background: linear-gradient(180deg, rgba(6, 78, 59, 0.45) 0%, rgba(15, 23, 42, 0.9) 100%);
         }
         @media (max-width: 420px) {
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                            Mushaf Al-Qur'an
-                        </h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
-                            Riwayat Hafs • Lembaran
-                        </span>
-                    </div>
-                    <p id="quranBookmarkInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Penanda akhir bacaan (IndexedDB): Belum ada penanda bacaan.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btnToggleQuranToc" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-xs font-bold transition">
-                        <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i>
-                        <span>Daftar Isi</span>
-                    </button>
-
-                    <button type="button" id="btnToggleQuranTranslation" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition">
-                        <i id="iconQuranTranslation" data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                        <span id="textQuranTranslation">Sembunyikan Terjemah</span>
-                    </button>
-
-                    <button type="button" id="btnSaveQuranBookmark" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
-                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
-                        <span>Tandai Akhir Bacaan</span>
-                    </button>
-
-                    <button type="button" id="btnJumpQuranBookmark" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition active:scale-95">
-                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
-                        <span>Lanjut Terakhir</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Panel Daftar Isi (Surat & Ayat) -->
-            <div id="quranTocDrawer" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-emerald-200/80 dark:border-emerald-800/70 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
-                        <i data-lucide="book-marked" class="w-4 h-4"></i>
-                        Daftar Isi Surat (1–114)
-                    </span>
-                    <button type="button" id="btnCloseQuranToc" class="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white">Tutup</button>
-                </div>
-                <input type="text" id="inputQuranTocSearch" placeholder="Cari nama surat atau nomor..." class="w-full rounded-xl bg-white dark:bg-slate-900 text-xs sm:text-sm px-3.5 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <div id="quranTocSurahList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-56 overflow-y-auto pr-1"></div>
-            </div>
-
-            <!-- Pemilih Surat, Ayat & Navigasi Lembaran -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div class="sm:col-span-6">
-                    <label for="selectQuranSurah" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Surat</label>
-                    <select id="selectQuranSurah" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="1">1. Al-Fatihah (الفاتحة)</option>
-                    </select>
-                </div>
-
-                <div class="sm:col-span-3">
-                    <label for="selectQuranAyat" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Ayat</label>
-                    <select id="selectQuranAyat" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="1">Ayat 1</option>
-                    </select>
-                </div>
-
-                <div class="sm:col-span-3 flex items-end gap-2">
-                    <button type="button" id="btnPrevQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
-                        ← Lembar Sblm
-                    </button>
-                    <button type="button" id="btnNextQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                        Lembar Brkt →
-                    </button>
-                </div>
-            </div>
-
-            <!-- Lembaran Mushaf Aktif -->
-            <div id="quranActiveVerseCard" class="mushaf-sheet p-5 sm:p-7 rounded-3xl border-2 border-amber-400/50 dark:border-emerald-700/70 shadow-inner space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-500/20 dark:border-emerald-800/60">
-                    <span id="quranVerseBadge" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold">
-                        QS. Al-Fatihah : 1
-                    </span>
-                    <span id="quranSurahMeta" class="text-xs font-semibold text-emerald-900/75 dark:text-emerald-300/80">
-                        Lembaran 1 • Riwayat Hafs • 7 Ayat
-                    </span>
-                </div>
-                <p id="quranArabicText" dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-4xl leading-[2.2] text-right text-slate-900 dark:text-white">
-                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                </p>
-                <p id="quranTranslationText" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed pt-3 border-t border-amber-500/20 dark:border-emerald-800/60">
-                    Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.
-                </p>
-                <!-- Kumpulan Ayat dalam 1 Lembaran Mushaf (Geser kiri/kanan di HP untuk ganti lembar) -->
-                <div id="quranPageVersesContainer" class="space-y-3 pt-2 border-t border-amber-500/20 dark:border-emerald-800/60"></div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    <span id="quranSheetCounter">Lembaran 1</span>
-                    <div class="flex items-center gap-3">
-                        <button type="button" id="btnPrevMushafPage" class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition">
-                            ← Lembar Sblm
-                        </button>
-                        <button type="button" id="btnQuickBookmarkHere" class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:underline">
-                            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-                            <span>Simpan di ayat ini</span>
-                        </button>
-                        <button type="button" id="btnNextMushafPage" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
-                            Lembar Brkt →
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ringkasan Lembaran Ayat Lain dalam Surat -->
-            <div id="quranSurahVersesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
-        </section>
-        @media (max-width: 420px) {
             #digitalClock {
                 font-size: clamp(2rem, 10.5vw, 2.5rem);
                 line-height: 1.1;
@@ -286,10 +169,10 @@
 
             <!-- Action Controls -->
             <div class="flex items-center gap-1.5 sm:gap-2.5">
-                <a href="#quranSection" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-xs font-bold transition">
+                <button type="button" data-nav-tab="quran" class="app-nav-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-xs font-bold transition">
                     <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
                     <span>Al-Qur'an</span>
-                </a>
+                </button>
 
                 <div id="apiStatusBadge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                     <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -320,369 +203,438 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-6 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-6">
 
-        <!-- Hero Section: Jam Real-Time, Countdown & Pemilih Wilayah -->
-        <section id="heroCarouselSection" class="relative overflow-hidden rounded-3xl bg-emerald-950 text-white shadow-xl shadow-emerald-950/25 p-5 sm:p-8">
-            <div id="heroCarouselSlides" class="absolute inset-0 z-0 pointer-events-none">
-                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
-                    <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQLJVf_wApLlPqRgtzORnGZ9M4NdhgykTkklfjSMYIv9mirS1rQ2RNR7UfT6kY4LrlQbk6Ur41N29OFSFc" alt="Masjidil Haram Makkah" class="w-full h-full object-cover object-center scale-105">
+        <!-- TAB 1: SHOLAT (Hero + Jadwal Harian + Suara Adzan + Doa + Tabel Bulanan) -->
+        <div id="tabViewSholat" class="space-y-6">
+            <!-- Hero Section: Jam Real-Time, Countdown & Pemilih Wilayah -->
+            <section id="heroCarouselSection" class="relative overflow-hidden rounded-3xl bg-emerald-950 text-white shadow-xl shadow-emerald-950/25 p-5 sm:p-8">
+                <div id="heroCarouselSlides" class="absolute inset-0 z-0 pointer-events-none">
+                    <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+                        <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQLJVf_wApLlPqRgtzORnGZ9M4NdhgykTkklfjSMYIv9mirS1rQ2RNR7UfT6kY4LrlQbk6Ur41N29OFSFc" alt="Masjidil Haram Makkah" class="w-full h-full object-cover object-center scale-105">
+                    </div>
+                    <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
+                        <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTG4gJU7BKpzEMTCBccIOPmbVRZQd4YVkWDQqsoLFOD8xnTbIMdARa9BfadmNXfSM8ttc6wTckAhMJXNIU" alt="Masjid Nabawi Madinah" class="w-full h-full object-cover object-center scale-105">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/85 via-emerald-900/70 to-slate-950/85"></div>
                 </div>
-                <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0">
-                    <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTG4gJU7BKpzEMTCBccIOPmbVRZQd4YVkWDQqsoLFOD8xnTbIMdARa9BfadmNXfSM8ttc6wTckAhMJXNIU" alt="Masjid Nabawi Madinah" class="w-full h-full object-cover object-center scale-105">
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/85 via-emerald-900/70 to-slate-950/85"></div>
-            </div>
 
-            <!-- Bar Label Slide, Teks Arab & Terjemahan Hadits Awal Waktu -->
-            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-3 border-b border-white/15">
-                <div class="space-y-1.5 flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="inline-flex items-center gap-2 text-xs font-bold">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                            <span id="heroSlideCaption" class="text-amber-300">Makkah • Masjidil Haram</span>
+                <!-- Bar Label Slide, Teks Arab & Terjemahan Hadits Awal Waktu -->
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-3 border-b border-white/15">
+                    <div class="space-y-1.5 flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex items-center gap-2 text-xs font-bold">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                                <span id="heroSlideCaption" class="text-amber-300">Makkah • Masjidil Haram</span>
+                            </div>
+                            <p id="heroSlideArabic" dir="rtl" lang="ar" class="font-arabic text-base sm:text-lg text-amber-200 leading-relaxed">
+                                الصَّلَاةُ عَلَى وَقْتِهَا
+                            </p>
                         </div>
-                        <p id="heroSlideArabic" dir="rtl" lang="ar" class="font-arabic text-base sm:text-lg text-amber-200 leading-relaxed">
-                            الصَّلَاةُ عَلَى وَقْتِهَا
+                        <p id="heroSlideQuote" class="text-xs sm:text-[13px] text-emerald-50/95 leading-snug">
+                            <strong>Artinya:</strong> "Amalan yang paling dicintai Allah adalah sholat pada waktunya." <span class="text-amber-300/90 font-semibold">(HR. Bukhari &amp; Muslim)</span>
                         </p>
                     </div>
-                    <p id="heroSlideQuote" class="text-xs sm:text-[13px] text-emerald-50/95 leading-snug">
-                        <strong>Artinya:</strong> "Amalan yang paling dicintai Allah adalah sholat pada waktunya." <span class="text-amber-300/90 font-semibold">(HR. Bukhari &amp; Muslim)</span>
-                    </p>
-                </div>
-                <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
-                    <button type="button" id="btnToggleHeroAutoplay" aria-label="Jeda atau Lanjutkan Putar Otomatis" title="Jeda Putar Otomatis" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-amber-300 border border-white/15 transition">
-                        <i id="iconHeroAutoplay" data-lucide="pause" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" id="btnPrevHeroSlide" aria-label="Slide Sebelumnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
-                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" data-slide-idx="0" aria-label="Slide 1" class="hero-dot w-5 h-2 rounded-full bg-amber-400 transition-all"></button>
-                    <button type="button" data-slide-idx="1" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
-                    <button type="button" data-slide-idx="2" aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
-                    <button type="button" data-slide-idx="3" aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
-                    <button type="button" id="btnNextHeroSlide" aria-label="Slide Berikutnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
-                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Kolom Kiri: Info Lokasi & Tanggal -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium text-emerald-100">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
-                        <span id="activeRegionDisplay">DKI Jakarta • Kota Jakarta Pusat</span>
-                    </div>
-
-                    <div>
-                        <p id="todayGregorian" class="text-lg sm:text-xl font-bold text-white">Memuat tanggal...</p>
-                        <button type="button" id="todayHijri" class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-sm font-bold text-amber-200 transition active:scale-95 cursor-pointer" title="Klik untuk melihat Kalender Islam & Hari Besar">
-                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
-                            <span id="todayHijriText">Memuat kalender Hijriah...</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">Kalender</span>
+                    <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                        <button type="button" id="btnToggleHeroAutoplay" aria-label="Jeda atau Lanjutkan Putar Otomatis" title="Jeda Putar Otomatis" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-amber-300 border border-white/15 transition">
+                            <i id="iconHeroAutoplay" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" id="btnPrevHeroSlide" aria-label="Slide Sebelumnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button type="button" data-slide-idx="0" aria-label="Slide 1" class="hero-dot w-5 h-2 rounded-full bg-amber-400 transition-all"></button>
+                        <button type="button" data-slide-idx="1" aria-label="Slide 2" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                        <button type="button" data-slide-idx="2" aria-label="Slide 3" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                        <button type="button" data-slide-idx="3" aria-label="Slide 4" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all"></button>
+                        <button type="button" id="btnNextHeroSlide" aria-label="Slide Berikutnya" class="p-1.5 rounded-lg bg-black/35 hover:bg-black/55 text-white/90 border border-white/15 transition">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-
-                    <!-- Pemilih Provinsi & Kota/Kabupaten -->
-                    <div class="pt-1 space-y-2.5 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/10">
-                        <div class="flex items-center justify-between gap-2">
-                            <label class="text-xs font-bold uppercase tracking-wider text-emerald-200">Wilayah (GPS / Manual)</label>
-                            <button type="button" id="btnDetectGps" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition active:scale-95">
-                                <i data-lucide="locate-fixed" class="w-3 h-3"></i>
-                                <span>GPS Otomatis</span>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div class="relative">
-                                <select id="selectProvinsi" aria-label="Pilih Provinsi" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
-                                    <option value="DKI Jakarta" class="text-slate-900">DKI Jakarta</option>
-                                </select>
-                                <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            </div>
-
-                            <div class="relative">
-                                <select id="selectKabKota" aria-label="Pilih Kabupaten atau Kota" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
-                                    <option value="Kota Jakarta Pusat" class="text-slate-900">Kota Jakarta Pusat</option>
-                                </select>
-                                <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            </div>
-                        </div>
-                    </div>
                 </div>
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- Kolom Tengah: Jam Digital Real-Time -->
-                <div class="lg:col-span-4 flex flex-col items-center justify-center text-center py-4 lg:py-0 border-y lg:border-y-0 lg:border-x border-white/10">
-                    <span class="text-xs uppercase tracking-widest text-emerald-200/80 font-semibold mb-1">Waktu Lokal Sekarang</span>
-                    <div id="digitalClock" class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums text-white drop-shadow-sm">
-                        00:00:00
-                    </div>
-                    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
-                        <div id="timezoneLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-200 text-xs font-medium border border-white/10">
-                            <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
-                            <span>WIB (UTC+7)</span>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Kolom Kiri: Info Lokasi & Tanggal -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-medium text-emerald-100">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span id="activeRegionDisplay">DKI Jakarta • Kota Jakarta Pusat</span>
                         </div>
-                        <div id="wakeLockBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-medium border border-amber-400/30">
-                            <i data-lucide="shield-check" class="w-3 h-3 text-amber-300"></i>
-                            <span>Standby Aktif</span>
-                        </div>
-                    </div>
-                </div>
 
-                <!-- Kolom Kanan: Sorotan Waktu Sholat Berikutnya, Waktu Habis & Modal Klik -->
-                <div id="nextPrayerCountdownCard" role="button" tabindex="0" title="Klik untuk melihat detail sisa waktu sholat" class="lg:col-span-3 flex flex-col justify-between bg-gradient-to-br from-amber-500/25 to-amber-600/10 hover:from-amber-500/35 hover:to-amber-600/20 backdrop-blur-md rounded-2xl p-5 border border-amber-400/35 cursor-pointer transition active:scale-[0.99]">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Menuju Sholat</span>
-                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-200 bg-black/30 px-2 py-0.5 rounded-full">
-                            <span class="flex h-2 w-2 relative">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-                            </span>
-                            Detail
-                        </span>
-                    </div>
-
-                    <div class="my-2.5">
-                        <div class="flex items-baseline justify-between gap-2">
-                            <h2 id="nextPrayerName" class="text-2xl sm:text-3xl font-extrabold text-white">—</h2>
-                            <span id="nextPrayerTime" class="text-lg font-bold text-amber-300 tabular-nums">--:--</span>
-                        </div>
-                        <p id="currentPrayerStatus" class="text-xs text-emerald-100/80 mt-1">Menghitung jadwal...</p>
-                        <p id="prayerEndsInText" class="text-[11px] font-semibold text-amber-200/95 mt-1">
-                            Waktu sholat habis: --:-- (sisa -- jam -- mnt)
-                        </p>
-                    </div>
-
-                    <div class="bg-black/35 rounded-xl px-3.5 py-2.5 text-center border border-white/10">
-                        <span class="block text-[10px] uppercase tracking-widest text-emerald-200/70">Hitung Mundur</span>
-                        <span id="countdownTimer" class="text-xl sm:text-2xl font-bold font-mono text-amber-300 tracking-wider tabular-nums">
-                            -00:00:00
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Grid Jadwal Sholat Harian (8 Waktu) -->
-        <section aria-label="Jadwal Sholat Hari Ini" class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                        Jadwal Sholat Hari Ini
-                    </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk ikon lonceng pada setiap kartu untuk mengatur alarm otomatis.</p>
-                </div>
-                <button id="btnSimulateTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm shadow-amber-500/20 transition active:scale-95">
-                    <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-                    Simulasi Adzan Sekarang (Test Autoplay)
-                </button>
-            </div>
-
-            <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
-        </section>
-
-        <!-- Panel Studio Suara Adzan Asli + Kompas Kiblat Muslim Pro + Doa -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Pilihan Suara Adzan & Kompas Kiblat (7 Kolom) -->
-            <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                            <i data-lucide="radio" class="w-5 h-5"></i>
-                        </div>
                         <div>
-                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Pilihan Suara Adzan Asli (MP3)</h3>
-                            <p id="activeStreamInfo" class="text-xs text-slate-500 dark:text-slate-400">Putar/stop langsung dari tiap pilihan + Dukungan File MP3 Lokal</p>
+                            <p id="todayGregorian" class="text-lg sm:text-xl font-bold text-white">Memuat tanggal...</p>
+                            <button type="button" id="todayHijri" class="mt-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-sm font-bold text-amber-200 transition active:scale-95 cursor-pointer" title="Klik untuk melihat Kalender Islam & Hari Besar">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-400"></i>
+                                <span id="todayHijriText">Memuat kalender Hijriah...</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">Kalender</span>
+                            </button>
                         </div>
-                    </div>
 
-                    <div id="audioVisualizer" class="hidden items-end gap-1 h-7 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800">
-                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-1"></span>
-                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-2"></span>
-                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-3"></span>
-                        <span class="w-1 bg-emerald-500 rounded-full eq-bar-4"></span>
-                        <span id="visualizerSourceTag" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 ml-1">MP3 Aktif</span>
-                    </div>
-                </div>
-
-                <!-- Daftar Pilihan Muadzin (dengan tombol Play/Stop per item) -->
-                <div id="adzanOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-
-                <!-- Upload File Adzan Sendiri (Ikon Ringkas + Panduan Bila Belum Install) -->
-                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-emerald-400/70 dark:border-emerald-700/70 space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="music-2" class="w-4 h-4"></i>
+                        <!-- Pemilih Provinsi & Kota/Kabupaten -->
+                        <div class="pt-1 space-y-2.5 bg-black/25 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-emerald-200">Wilayah (GPS / Manual)</label>
+                                <button type="button" id="btnDetectGps" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition active:scale-95">
+                                    <i data-lucide="locate-fixed" class="w-3 h-3"></i>
+                                    <span>GPS Otomatis</span>
+                                </button>
                             </div>
-                            <div class="min-w-0">
-                                <p id="customFileStatusText" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
-                                    File Adzan Sendiri (Offline)
-                                </p>
-                            </div>
-                        </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="relative">
+                                    <select id="selectProvinsi" aria-label="Pilih Provinsi" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
+                                        <option value="DKI Jakarta" class="text-slate-900">DKI Jakarta</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
 
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <input type="file" id="inputCustomAdzanFile" accept="audio/*" class="hidden">
-                            <button type="button" id="btnTriggerUploadAdzan" aria-label="Gunakan File Adzan Sendiri" title="Gunakan File Adzan Sendiri (.mp3 / .m4a / .wav)" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm transition active:scale-95">
-                                <i data-lucide="folder-plus" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" id="btnGuideCustomAdzan" aria-label="Panduan File Adzan" title="Panduan Cara Penggunaan" class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-400/40 flex items-center justify-center transition">
-                                <i data-lucide="help-circle" class="w-4 h-4"></i>
-                            </button>
-                            <button type="button" id="btnDeleteCustomAdzan" aria-label="Hapus File Adzan" title="Hapus File Custom" class="hidden w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 hover:bg-rose-200 items-center justify-center transition">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                                <div class="relative">
+                                    <select id="selectKabKota" aria-label="Pilih Kabupaten atau Kota" class="w-full appearance-none rounded-xl bg-white/15 hover:bg-white/20 text-white text-sm font-medium px-3.5 py-2.5 pr-8 border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-400 transition cursor-pointer">
+                                        <option value="Kota Jakarta Pusat" class="text-slate-900">Kota Jakarta Pusat</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 text-emerald-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Panduan Cara Penggunaan (tampil otomatis setiap kali belum install aplikasi) -->
-                    <div id="uninstalledUsageGuideBox" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 dark:border-amber-700/60 text-[11px] text-amber-950 dark:text-amber-100 space-y-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-extrabold flex items-center gap-1.5">
-                                <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
-                                Panduan Penggunaan (Aplikasi Belum Di-Install)
+                    <!-- Kolom Tengah: Jam Digital Real-Time -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center py-4 lg:py-0 border-y lg:border-y-0 lg:border-x border-white/10">
+                        <span class="text-xs uppercase tracking-widest text-emerald-200/80 font-semibold mb-1">Waktu Lokal Sekarang</span>
+                        <div id="digitalClock" class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums text-white drop-shadow-sm">
+                            00:00:00
+                        </div>
+                        <div class="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+                            <div id="timezoneLabel" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-950/70 text-emerald-200 text-xs font-medium border border-white/10">
+                                <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
+                                <span>WIB (UTC+7)</span>
+                            </div>
+                            <div id="wakeLockBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-medium border border-amber-400/30">
+                                <i data-lucide="shield-check" class="w-3 h-3 text-amber-300"></i>
+                                <span>Standby Aktif</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Sorotan Waktu Sholat Berikutnya, Waktu Habis & Modal Klik -->
+                    <div id="nextPrayerCountdownCard" role="button" tabindex="0" title="Klik untuk melihat detail sisa waktu sholat" class="lg:col-span-3 flex flex-col justify-between bg-gradient-to-br from-amber-500/25 to-amber-600/10 hover:from-amber-500/35 hover:to-amber-600/20 backdrop-blur-md rounded-2xl p-5 border border-amber-400/35 cursor-pointer transition active:scale-[0.99]">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Menuju Sholat</span>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-200 bg-black/30 px-2 py-0.5 rounded-full">
+                                <span class="flex h-2 w-2 relative">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+                                </span>
+                                Detail
                             </span>
-                            <button type="button" id="btnHideUsageGuide" class="text-[10px] font-bold underline text-amber-700 dark:text-amber-300">Sembunyikan</button>
                         </div>
-                        <p>1. Klik <strong>Aktifkan Auto-Adzan</strong> lalu klik <strong>Install App</strong> agar pintasan tersimpan di layar utama.</p>
-                        <p>2. Klik ikon <i data-lucide="folder-plus" class="inline w-3 h-3"></i> untuk memilih file MP3 adzan sendiri agar tetap berbunyi offline.</p>
-                        <p>3. Klik tombol <strong>Play/Stop</strong> pada daftar suara adzan untuk mendengarkan pratinjau langsung.</p>
-                    </div>
-                </div>
 
-                <!-- Kontrol Play/Stop Utama & Volume -->
-                <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-2.5">
-                        <button id="btnTestAdzan" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition active:scale-95">
-                            <i id="iconTestAdzan" data-lucide="play" class="w-4 h-4 fill-current"></i>
-                            <span id="textTestAdzan">Putar Suara Adzan</span>
-                        </button>
-
-                        <button id="btnStopAdzanMain" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition">
-                            <i data-lucide="square" class="w-4 h-4 fill-current"></i>
-                            <span>Stop</span>
-                        </button>
-                    </div>
-
-                    <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
-                        <i data-lucide="volume-2" class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0"></i>
-                        <input id="volumeSlider" type="range" min="0" max="100" value="90" aria-label="Volume Adzan" class="w-full sm:w-28 accent-emerald-600 cursor-pointer">
-                        <span id="volumeValue" class="text-xs font-bold text-slate-600 dark:text-slate-300 w-8 text-right tabular-nums">90%</span>
-                    </div>
-                </div>
-
-                <!-- Kompas Kiblat Gaya Muslim Pro + Tombol Atur Adzan -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
-                    <div class="sm:col-span-9 flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white border border-emerald-500/40 shadow-lg">
-                        <!-- Kompas Kiblat Gaya Muslim Pro -->
-                        <div class="relative w-40 h-40 rounded-full bg-slate-950 border-4 border-amber-400/50 shadow-2xl flex items-center justify-center shrink-0">
-                            <!-- Cincin Luar Muslim Pro -->
-                            <div class="absolute inset-1 rounded-full border border-dashed border-emerald-400/40"></div>
-                            <span class="absolute -top-2.5 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold tracking-wider shadow z-30">QIBLA</span>
-
-                            <!-- Piringan Kompas Berputar Mengikuti Arah HP -->
-                            <div id="qiblaCompassDial" class="absolute inset-2 rounded-full transition-transform duration-150 ease-out flex items-center justify-center" style="transform: rotate(0deg);">
-                                <span class="absolute top-1 left-1/2 -translate-x-1/2 text-[11px] font-extrabold text-rose-400">U</span>
-                                <span class="absolute bottom-1 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-300">S</span>
-                                <span class="absolute left-1.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300">B</span>
-                                <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300">T</span>
-                                <!-- Garis Salib Mawar Kompas -->
-                                <div class="w-full h-[1px] bg-emerald-500/20"></div>
-                                <div class="h-full w-[1px] bg-emerald-500/20 absolute"></div>
+                        <div class="my-2.5">
+                            <div class="flex items-baseline justify-between gap-2">
+                                <h2 id="nextPrayerName" class="text-2xl sm:text-3xl font-extrabold text-white">—</h2>
+                                <span id="nextPrayerTime" class="text-lg font-bold text-amber-300 tabular-nums">--:--</span>
                             </div>
+                            <p id="currentPrayerStatus" class="text-xs text-emerald-100/80 mt-1">Menghitung jadwal...</p>
+                            <p id="prayerEndsInText" class="text-[11px] font-semibold text-amber-200/95 mt-1">
+                                Waktu sholat habis: --:-- (sisa -- jam -- mnt)
+                            </p>
+                        </div>
 
-                            <!-- Jarum Penunjuk Ka'bah (Berputar ke Arah Kiblat Relatif terhadap HP) -->
-                            <div id="qiblaNeedleWrapper" class="relative z-20 w-full h-full flex items-start justify-center transition-transform duration-150 ease-out" style="transform: rotate(295deg);">
-                                <div class="mt-2 flex flex-col items-center">
-                                    <div class="w-5 h-5 rounded-md bg-amber-400 text-slate-950 border-2 border-white shadow-lg shadow-amber-400/70 flex items-center justify-center" title="Arah Ka'bah">
-                                        <i data-lucide="navigation" class="w-3 h-3 fill-current"></i>
-                                    </div>
-                                    <div class="w-1 h-12 bg-gradient-to-b from-amber-400 via-amber-300/60 to-transparent rounded-full"></div>
+                        <div class="bg-black/35 rounded-xl px-3.5 py-2.5 text-center border border-white/10">
+                            <span class="block text-[10px] uppercase tracking-widest text-emerald-200/70">Hitung Mundur</span>
+                            <span id="countdownTimer" class="text-xl sm:text-2xl font-bold font-mono text-amber-300 tracking-wider tabular-nums">
+                                -00:00:00
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grid Jadwal Sholat Harian (8 Waktu) -->
+            <section aria-label="Jadwal Sholat Hari Ini" class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                            Jadwal Sholat Hari Ini
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk ikon lonceng pada setiap kartu untuk mengatur alarm otomatis.</p>
+                    </div>
+                    <button id="btnSimulateTop" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm shadow-amber-500/20 transition active:scale-95">
+                        <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                        Simulasi Adzan Sekarang (Test Autoplay)
+                    </button>
+                </div>
+
+                <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3"></div>
+            </section>
+
+            <!-- Panel Studio Suara Adzan Asli + Doa -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Pilihan Suara Adzan (7 Kolom) -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="radio" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Pilihan Suara Adzan Asli (MP3)</h3>
+                                <p id="activeStreamInfo" class="text-xs text-slate-500 dark:text-slate-400">Putar/stop langsung dari tiap pilihan + Dukungan File MP3 Lokal</p>
+                            </div>
+                        </div>
+
+                        <div id="audioVisualizer" class="hidden items-end gap-1 h-7 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800">
+                            <span class="w-1 bg-emerald-500 rounded-full eq-bar-1"></span>
+                            <span class="w-1 bg-emerald-500 rounded-full eq-bar-2"></span>
+                            <span class="w-1 bg-emerald-500 rounded-full eq-bar-3"></span>
+                            <span class="w-1 bg-emerald-500 rounded-full eq-bar-4"></span>
+                            <span id="visualizerSourceTag" class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300 ml-1">MP3 Aktif</span>
+                        </div>
+                    </div>
+
+                    <!-- Daftar Pilihan Muadzin (dengan tombol Play/Stop per item) -->
+                    <div id="adzanOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                    <!-- Upload File Adzan Sendiri (Ikon Ringkas + Panduan Bila Belum Install) -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-dashed border-emerald-400/70 dark:border-emerald-700/70 space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="music-2" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p id="customFileStatusText" class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                                        File Adzan Sendiri (Offline)
+                                    </p>
                                 </div>
                             </div>
 
-                            <!-- Pusat Kompas -->
-                            <div class="absolute w-4 h-4 rounded-full bg-emerald-500 border-2 border-white z-30 shadow"></div>
-                        </div>
-
-                        <div class="flex-1 min-w-0 w-full space-y-2 text-center sm:text-left">
-                            <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2">
-                                <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-                                    <i data-lucide="compass" class="w-4 h-4"></i>
-                                    Kompas Kiblat • Muslim Pro Style
-                                </span>
-                                <button type="button" id="btnEnableCompassSensor" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/30 text-[10px] font-bold transition">
-                                    Aktifkan Sensor HP
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <input type="file" id="inputCustomAdzanFile" accept="audio/*" class="hidden">
+                                <button type="button" id="btnTriggerUploadAdzan" aria-label="Gunakan File Adzan Sendiri" title="Gunakan File Adzan Sendiri (.mp3 / .m4a / .wav)" class="w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm transition active:scale-95">
+                                    <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="btnGuideCustomAdzan" aria-label="Panduan File Adzan" title="Panduan Cara Penggunaan" class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-400/40 flex items-center justify-center transition">
+                                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="btnDeleteCustomAdzan" aria-label="Hapus File Adzan" title="Hapus File Custom" class="hidden w-9 h-9 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 hover:bg-rose-200 items-center justify-center transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             </div>
-                            <p id="qiblaDirectionText" class="text-base font-extrabold text-white">295° Barat Laut</p>
-                            <p id="qiblaCompassStatus" class="text-[11px] text-emerald-200/80">
-                                Arahkan sisi atas HP ke arah tanda Ka'bah emas
-                            </p>
-                            <div id="qiblaAlignedBanner" class="hidden p-2.5 rounded-xl bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs font-extrabold">
-                                MasyaAllah! Arah HP sudah tepat menghadap Kiblat. Semoga sholat kita diterima Allah SWT.
+                        </div>
+
+                        <!-- Panduan Cara Penggunaan (tampil otomatis setiap kali belum install aplikasi) -->
+                        <div id="uninstalledUsageGuideBox" class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 dark:border-amber-700/60 text-[11px] text-amber-950 dark:text-amber-100 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold flex items-center gap-1.5">
+                                    <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+                                    Panduan Penggunaan (Aplikasi Belum Di-Install)
+                                </span>
+                                <button type="button" id="btnHideUsageGuide" class="text-[10px] font-bold underline text-amber-700 dark:text-amber-300">Sembunyikan</button>
                             </div>
+                            <p>1. Klik <strong>Aktifkan Auto-Adzan</strong> lalu klik <strong>Install App</strong> agar pintasan tersimpan di layar utama.</p>
+                            <p>2. Klik ikon <i data-lucide="folder-plus" class="inline w-3 h-3"></i> untuk memilih file MP3 adzan sendiri agar tetap berbunyi offline.</p>
+                            <p>3. Klik tombol <strong>Play/Stop</strong> pada daftar suara adzan untuk mendengarkan pratinjau langsung.</p>
                         </div>
                     </div>
 
-                    <!-- Tombol Ikon Pengaturan Adzan -->
-                    <div class="sm:col-span-3 flex sm:flex-col items-center justify-between sm:justify-center gap-2 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
-                        <button type="button" id="btnOpenAdzanSettingsModal" aria-label="Pengaturan Adzan" title="Pengaturan Adzan" class="w-12 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25 flex items-center justify-center transition active:scale-95">
-                            <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
-                        </button>
-                        <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 text-center leading-tight">Atur Adzan</span>
+                    <!-- Kontrol Play/Stop Utama, Volume & Pengaturan Adzan -->
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2.5">
+                            <button id="btnTestAdzan" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-emerald-600/20 transition active:scale-95">
+                                <i id="iconTestAdzan" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span id="textTestAdzan">Putar Suara Adzan</span>
+                            </button>
+
+                            <button id="btnStopAdzanMain" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition">
+                                <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                                <span>Stop</span>
+                            </button>
+
+                            <button type="button" id="btnOpenAdzanSettingsModal" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 font-bold text-xs sm:text-sm transition">
+                                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                                <span>Atur Adzan</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-slate-50 dark:bg-slate-800/70 px-3.5 py-2 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                            <i data-lucide="volume-2" class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0"></i>
+                            <input id="volumeSlider" type="range" min="0" max="100" value="90" aria-label="Volume Adzan" class="w-full sm:w-28 accent-emerald-600 cursor-pointer">
+                            <span id="volumeValue" class="text-xs font-bold text-slate-600 dark:text-slate-300 w-8 text-right tabular-nums">90%</span>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Kartu Doa Setelah Adzan & Panduan PWA/APK (5 Kolom) -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                Doa Setelah Adzan
+                            </span>
+                            <button id="btnCopyDoa" class="text-xs font-semibold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 flex items-center gap-1 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2.5">
+                            <p dir="rtl" lang="ar" class="font-arabic text-xl sm:text-2xl leading-loose text-right text-slate-900 dark:text-white">
+                                اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ
+                            </p>
+                            <p class="text-xs italic text-emerald-700 dark:text-emerald-400 leading-relaxed">
+                                "Allahumma rabba hadzihid-da'watit-tammah, wash-shalatil-qa'imah, ati Muhammadanil-wasilata wal-fadhilah, wab'atshu maqaman mahmudanil-ladzi wa'adtah."
+                            </p>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <strong>Artinya:</strong> "Ya Allah, Tuhan pemilik panggilan yang sempurna ini dan sholat yang didirikan. Berilah al-wasilah dan keutamaan kepada Nabi Muhammad, dan bangkitkanlah beliau di tempat yang terpuji yang telah Engkau janjikan."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-slate-900 text-slate-200 text-xs space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-amber-400 flex items-center gap-1.5">
+                                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                                Akses Offline &amp; Layar Utama
+                            </span>
+                            <span id="pwaStatusText" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Siap Dipasang</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Jadwal bulanan tersimpan otomatis di browser. Klik <strong>Install App</strong> di atas untuk menambah pintasan ke Layar Utama.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabel Jadwal Sholat Bulanan -->
+            <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                            Jadwal Sholat Bulanan
+                        </h3>
+                        <p id="monthlyTableSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Jadwal lengkap satu bulan penuh untuk wilayah terpilih
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <select id="selectBulan" aria-label="Pilih Bulan" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="1">Januari</option>
+                            <option value="2">Februari</option>
+                            <option value="3">Maret</option>
+                            <option value="4">April</option>
+                            <option value="5">Mei</option>
+                            <option value="6">Juni</option>
+                            <option value="7">Juli</option>
+                            <option value="8">Agustus</option>
+                            <option value="9">September</option>
+                            <option value="10">Oktober</option>
+                            <option value="11">November</option>
+                            <option value="12">Desember</option>
+                        </select>
+
+                        <select id="selectTahun" aria-label="Pilih Tahun" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
+                                <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap">Imsak</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Subuh</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap">Terbit</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap">Dhuha</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Dzuhur</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Ashar</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap text-amber-600 dark:text-amber-400">Maghrib</th>
+                                <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Isya</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyScheduleBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB 2: KOMPAS KIBLAT (Halaman Terpisah & Mandiri) -->
+        <section id="tabViewKiblat" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i data-lucide="compass" class="w-6 h-6 text-emerald-600 dark:text-emerald-400"></i>
+                        Kompas Kiblat • Muslim Pro Style
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                        Arahkan bagian atas perangkat ke arah penanda Ka'bah hingga sejajar.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="btnGpsQibla" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition active:scale-95">
+                        Kalibrasi GPS
+                    </button>
+                    <button type="button" id="btnEnableCompassSensor" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition active:scale-95">
+                        Aktifkan Sensor HP
+                    </button>
                 </div>
             </div>
 
-            <!-- Kartu Doa Setelah Adzan & Panduan PWA/APK (5 Kolom) -->
-            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                            Doa Setelah Adzan
-                        </span>
-                        <button id="btnCopyDoa" class="text-xs font-semibold text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400 flex items-center gap-1 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Salin</span>
-                        </button>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-emerald-900 text-white border border-emerald-500/40 shadow-xl">
+                <!-- Kompas Kiblat Gaya Muslim Pro -->
+                <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-full bg-slate-950 border-4 border-amber-400/50 shadow-2xl flex items-center justify-center shrink-0">
+                    <!-- Cincin Luar Muslim Pro -->
+                    <div class="absolute inset-1.5 rounded-full border border-dashed border-emerald-400/40"></div>
+                    <span class="absolute -top-3 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-wider shadow z-30">QIBLA</span>
+
+                    <!-- Piringan Kompas Berputar Mengikuti Arah HP -->
+                    <div id="qiblaCompassDial" class="absolute inset-2 rounded-full transition-transform duration-150 ease-out flex items-center justify-center" style="transform: rotate(0deg);">
+                        <span class="absolute top-1.5 left-1/2 -translate-x-1/2 text-xs font-extrabold text-rose-400">U</span>
+                        <span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[11px] font-bold text-slate-300">S</span>
+                        <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-300">B</span>
+                        <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-300">T</span>
+                        <!-- Garis Salib Mawar Kompas -->
+                        <div class="w-full h-[1px] bg-emerald-500/20"></div>
+                        <div class="h-full w-[1px] bg-emerald-500/20 absolute"></div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-2.5">
-                        <p dir="rtl" lang="ar" class="font-arabic text-xl sm:text-2xl leading-loose text-right text-slate-900 dark:text-white">
-                            اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ
-                        </p>
-                        <p class="text-xs italic text-emerald-700 dark:text-emerald-400 leading-relaxed">
-                            "Allahumma rabba hadzihid-da'watit-tammah, wash-shalatil-qa'imah, ati Muhammadanil-wasilata wal-fadhilah, wab'atshu maqaman mahmudanil-ladzi wa'adtah."
-                        </p>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                            <strong>Artinya:</strong> "Ya Allah, Tuhan pemilik panggilan yang sempurna ini dan sholat yang didirikan. Berilah al-wasilah dan keutamaan kepada Nabi Muhammad, dan bangkitkanlah beliau di tempat yang terpuji yang telah Engkau janjikan."
-                        </p>
+                    <!-- Jarum Penunjuk Ka'bah (Berputar ke Arah Kiblat Relatif terhadap HP) -->
+                    <div id="qiblaNeedleWrapper" class="relative z-20 w-full h-full flex items-start justify-center transition-transform duration-150 ease-out" style="transform: rotate(295deg);">
+                        <div class="mt-2.5 flex flex-col items-center">
+                            <div class="w-6 h-6 rounded-md bg-amber-400 text-slate-950 border-2 border-white shadow-lg shadow-amber-400/70 flex items-center justify-center" title="Arah Ka'bah">
+                                <i data-lucide="navigation" class="w-3.5 h-3.5 fill-current"></i>
+                            </div>
+                            <div class="w-1 h-16 bg-gradient-to-b from-amber-400 via-amber-300/60 to-transparent rounded-full"></div>
+                        </div>
                     </div>
+
+                    <!-- Pusat Kompas -->
+                    <div class="absolute w-4 h-4 rounded-full bg-emerald-500 border-2 border-white z-30 shadow"></div>
                 </div>
 
-                <div class="p-3.5 rounded-2xl bg-slate-900 text-slate-200 text-xs space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="font-bold text-amber-400 flex items-center gap-1.5">
-                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-                            Akses Offline &amp; Layar Utama
-                        </span>
-                        <span id="pwaStatusText" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Siap Dipasang</span>
-                    </div>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">
-                        Jadwal bulanan tersimpan otomatis di browser. Klik <strong>Install App</strong> di atas untuk menambah pintasan ke Layar Utama.
+                <div class="flex-1 min-w-0 w-full space-y-3 text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-amber-300 text-xs font-extrabold">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Sudut Arah Ka'bah (Makkah)
+                    </span>
+                    <p id="qiblaDirectionText" class="text-3xl sm:text-4xl font-extrabold text-white">295° Barat Laut</p>
+                    <p id="qiblaCompassStatus" class="text-xs sm:text-sm text-emerald-200/85">
+                        Arahkan sisi atas HP ke arah tanda Ka'bah emas
                     </p>
+                    <div id="qiblaAlignedBanner" class="hidden p-3.5 rounded-2xl bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold">
+                        MasyaAllah! Arah HP sudah tepat menghadap Kiblat. Semoga sholat kita diterima Allah SWT.
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Menu Al-Qur'an & Terjemahan (Mushaf Lembaran + Daftar Isi + Riwayat Hafs + IndexedDB) -->
-        <section id="quranSection" class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+        <!-- TAB 3: AL-QUR'AN (Halaman Terpisah & Mandiri) -->
+        <section id="tabViewQuran" class="hidden bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -801,156 +753,26 @@
             <!-- Ringkasan Lembaran Ayat Lain dalam Surat -->
             <div id="quranSurahVersesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
         </section>
-
-        <!-- Tabel Jadwal Sholat Bulanan -->
-        <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                            Al-Qur'an &amp; Terjemahan
-                        </h3>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold border border-emerald-200 dark:border-emerald-800">
-                            Riwayat Hafs
-                        </span>
-                    </div>
-                    <p id="quranBookmarkInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Akhir bacaan tersimpan di IndexedDB: Belum ada penanda bacaan.
-                    </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btnToggleQuranTranslation" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs font-bold transition">
-                        <i id="iconQuranTranslation" data-lucide="eye" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
-                        <span id="textQuranTranslation">Sembunyikan Terjemah</span>
-                    </button>
-
-                    <button type="button" id="btnSaveQuranBookmark" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
-                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
-                        <span>Simpan Akhir Bacaan</span>
-                    </button>
-
-                    <button type="button" id="btnJumpQuranBookmark" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition active:scale-95">
-                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
-                        <span>Lanjut Terakhir</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Pemilih Surat & Ayat -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div class="sm:col-span-6">
-                    <label for="selectQuranSurah" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Pilih Surat (1–114)</label>
-                    <select id="selectQuranSurah" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="1">1. Al-Fatihah (الفاتحة)</option>
-                    </select>
-                </div>
-
-                <div class="sm:col-span-3">
-                    <label for="selectQuranAyat" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Pilih Ayat</label>
-                    <select id="selectQuranAyat" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="1">Ayat 1</option>
-                    </select>
-                </div>
-
-                <div class="sm:col-span-3 flex items-end gap-2">
-                    <button type="button" id="btnPrevQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
-                        ← Ayat Sblm
-                    </button>
-                    <button type="button" id="btnNextQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
-                        Ayat Brkt →
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tampilan Ayat Terpilih & Daftar Ayat Surat -->
-            <div id="quranActiveVerseCard" class="p-5 rounded-2xl bg-gradient-to-br from-emerald-50/90 to-slate-50 dark:from-emerald-950/50 dark:to-slate-900 border border-emerald-200/80 dark:border-emerald-800/70 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span id="quranVerseBadge" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold">
-                        QS. Al-Fatihah : 1
-                    </span>
-                    <span id="quranSurahMeta" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        Riwayat Hafs • 7 Ayat
-                    </span>
-                </div>
-                <p id="quranArabicText" dir="rtl" lang="ar" class="font-arabic text-2xl sm:text-3xl leading-loose text-right text-slate-900 dark:text-white">
-                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                </p>
-                <p id="quranTranslationText" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed pt-2 border-t border-emerald-200/60 dark:border-emerald-800/50">
-                    Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.
-                </p>
-            </div>
-
-            <!-- Ringkasan Ayat Lain dalam Surat -->
-            <div id="quranSurahVersesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
-        </section>
-
-        <!-- Tabel Jadwal Sholat Bulanan -->
-        <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i data-lucide="calendar-days" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
-                        Jadwal Sholat Bulanan
-                    </h3>
-                    <p id="monthlyTableSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Jadwal lengkap satu bulan penuh untuk wilayah terpilih
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <select id="selectBulan" aria-label="Pilih Bulan" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="1">Januari</option>
-                        <option value="2">Februari</option>
-                        <option value="3">Maret</option>
-                        <option value="4">April</option>
-                        <option value="5">Mei</option>
-                        <option value="6">Juni</option>
-                        <option value="7">Juli</option>
-                        <option value="8">Agustus</option>
-                        <option value="9">September</option>
-                        <option value="10">Oktober</option>
-                        <option value="11">November</option>
-                        <option value="12">Desember</option>
-                    </select>
-
-                    <select id="selectTahun" aria-label="Pilih Tahun" class="rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold px-3 py-2 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    </select>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
-                <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-700">
-                            <th class="py-3.5 px-4 whitespace-nowrap">Tanggal</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Imsak</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Subuh</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Terbit</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap">Dhuha</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Dzuhur</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Ashar</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-amber-600 dark:text-amber-400">Maghrib</th>
-                            <th class="py-3.5 px-3 text-center whitespace-nowrap text-emerald-700 dark:text-emerald-400">Isya</th>
-                        </tr>
-                    </thead>
-                    <tbody id="monthlyScheduleBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
-                </table>
-            </div>
-        </section>
     </main>
 
-    <!-- Navigasi Bawah Khusus Mobile (Beranda & Al-Qur'an) -->
-    <nav id="mobileBottomNav" aria-label="Navigasi Utama Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-card bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 px-3 py-1.5 shadow-2xl" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));">
-        <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
-            <button type="button" id="mobileNavBeranda" data-mobile-tab="beranda" class="mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition active:scale-95">
+    <!-- Navigasi Bawah 3 Tab (Sholat, Kiblat, Al-Qur'an) untuk Mobile & Desktop -->
+    <nav id="appBottomNav" aria-label="Navigasi Utama" class="fixed bottom-0 inset-x-0 z-40 glass-card bg-white/95 dark:bg-slate-900/95 border-t border-slate-200 dark:border-slate-800 px-3 py-1.5 shadow-2xl" style="padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));">
+        <div class="max-w-2xl mx-auto grid grid-cols-3 gap-2">
+            <button type="button" data-nav-tab="sholat" class="app-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition active:scale-95">
                 <i data-lucide="clock-4" class="w-4 h-4"></i>
-                <span>Beranda</span>
+                <span>Sholat</span>
             </button>
-            <button type="button" id="mobileNavQuran" data-mobile-tab="quran" class="mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95">
+            <button type="button" data-nav-tab="kiblat" class="app-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>Kiblat</span>
+            </button>
+            <button type="button" data-nav-tab="quran" class="app-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95">
                 <i data-lucide="book-open-check" class="w-4 h-4"></i>
                 <span>Al-Qur'an</span>
             </button>
         </div>
     </nav>
+
     <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
             <div class="flex flex-wrap items-center gap-2">
@@ -1218,7 +1040,7 @@
     </div>
 
     <!-- Toast Container -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+    <div id="toastContainer" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
 
     <!-- Elemen Audio HTML5 Utama -->
     <audio id="adzanAudioPlayer" preload="auto" playsinline></audio>
@@ -1294,7 +1116,7 @@
             "Riau": ["Kota Pekanbaru", "Kota Dumai", "Kab. Kampar", "Kab. Siak"],
             "Sumatera Selatan": ["Kota Palembang", "Kota Lubuklinggau", "Kota Prabumulih"],
             "Lampung": ["Kota Bandar Lampung", "Kota Metro", "Kab. Lampung Selatan"],
-            "Kalimantan Timur": ["Kota Samarinda", "Kota Balikpapan", "Kota Bontang", "Kab. Kutai Kartanegara"],
+            "Kalimantan Timur": ["Kota Samarinda", "Kota Balikpapan", "Kota Bontang", "Kab. Kutai Timur", "Kab. Kutai Kartanegara"],
             "Kalimantan Selatan": ["Kota Banjarmasin", "Kota Banjarbaru", "Kab. Banjar"],
             "Sulawesi Selatan": ["Kota Makassar", "Kota Parepare", "Kota Palopo", "Kab. Gowa"],
             "Bali": ["Kota Denpasar", "Kab. Badung", "Kab. Gianyar", "Kab. Buleleng"],
@@ -2100,22 +1922,25 @@
             const qiblaEl = document.getElementById('qiblaDirectionText');
             if (qiblaEl) {
                 const qiblaMap = {
-                    'Kalimantan Timur': '292° Barat Laut',
-                    'Kalimantan Selatan': '293° Barat Laut',
-                    'DKI Jakarta': '295° Barat Laut',
-                    'Jawa Barat': '295° Barat Laut',
-                    'Banten': '295° Barat Laut',
-                    'Jawa Tengah': '294° Barat Laut',
-                    'DI Yogyakarta': '294° Barat Laut',
-                    'Jawa Timur': '294° Barat Laut',
-                    'Sulawesi Selatan': '292° Barat Laut',
-                    'Bali': '294° Barat Laut',
-                    'Nusa Tenggara Barat': '293° Barat Laut',
-                    'Sumatera Utara': '292° Barat Laut',
-                    'Sumatera Barat': '294° Barat Laut',
-                    'Aceh': '292° Barat Laut'
+                    'Kalimantan Timur': { deg: 292, text: '292° Barat Laut' },
+                    'Kalimantan Selatan': { deg: 293, text: '293° Barat Laut' },
+                    'DKI Jakarta': { deg: 295, text: '295° Barat Laut' },
+                    'Jawa Barat': { deg: 295, text: '295° Barat Laut' },
+                    'Banten': { deg: 295, text: '295° Barat Laut' },
+                    'Jawa Tengah': { deg: 294, text: '294° Barat Laut' },
+                    'DI Yogyakarta': { deg: 294, text: '294° Barat Laut' },
+                    'Jawa Timur': { deg: 294, text: '294° Barat Laut' },
+                    'Sulawesi Selatan': { deg: 292, text: '292° Barat Laut' },
+                    'Bali': { deg: 294, text: '294° Barat Laut' },
+                    'Nusa Tenggara Barat': { deg: 293, text: '293° Barat Laut' },
+                    'Sumatera Utara': { deg: 292, text: '292° Barat Laut' },
+                    'Sumatera Barat': { deg: 294, text: '294° Barat Laut' },
+                    'Aceh': { deg: 292, text: '292° Barat Laut' }
                 };
-                qiblaEl.textContent = qiblaMap[state.provinsi] || '293° Barat Laut';
+                const qInfo = qiblaMap[state.provinsi] || { deg: 293, text: '293° Barat Laut' };
+                currentQiblaDeg = qInfo.deg;
+                qiblaEl.textContent = qInfo.text;
+                updateQiblaCompassVisual();
             }
             lucide.createIcons();
         }
@@ -2822,7 +2647,8 @@
                 renderQuranAyatView();
                 renderQuranSurahVersesList(surahMeta);
             });
-document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () => btnSaveBm?.click());
+
+            document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () => btnSaveBm?.click());
 
             const tocDrawer = document.getElementById('quranTocDrawer');
             const tocSearch = document.getElementById('inputQuranTocSearch');
@@ -2867,6 +2693,7 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             });
             document.getElementById('btnCloseQuranToc')?.addEventListener('click', () => tocDrawer?.classList.add('hidden'));
             tocSearch?.addEventListener('input', (e) => renderTocList(e.target.value));
+
             btnSaveBm?.addEventListener('click', async () => {
                 const surahMeta = state.quranSurahs.find(s => Number(s.nomor) === state.quranCurrentSurah) || state.quranSurahs[0];
                 const bmData = {
@@ -2905,7 +2732,7 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             const infoEl = document.getElementById('quranBookmarkInfo');
             const jumpBtn = document.getElementById('btnJumpQuranBookmark');
             if (!state.quranBookmark) {
-                if (infoEl) infoEl.textContent = 'Akhir bacaan tersimpan di IndexedDB: Belum ada penanda bacaan.';
+                if (infoEl) infoEl.textContent = 'Penanda akhir bacaan (IndexedDB): Belum ada penanda bacaan.';
                 if (jumpBtn) jumpBtn.classList.add('hidden');
                 return;
             }
@@ -3159,7 +2986,6 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             document.getElementById('btnUnlockAllAudio').addEventListener('click', unlockBrowserAudioAndWakeLock);
             document.getElementById('btnAudioStatePill').addEventListener('click', unlockBrowserAudioAndWakeLock);
 
-            // Klik kotak countdown -> buka modal "Segera sholat, waktunya sisa ..."
             document.getElementById('nextPrayerCountdownCard')?.addEventListener('click', openCountdownDetailModal);
             document.getElementById('nextPrayerCountdownCard')?.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -3179,7 +3005,6 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
                 }
             });
 
-            // Tombol panduan cara penggunaan pada file adzan
             document.getElementById('btnGuideCustomAdzan')?.addEventListener('click', () => {
                 const guide = document.getElementById('pwaGuideModal');
                 guide?.classList.remove('hidden');
@@ -3471,6 +3296,7 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             });
 
             document.getElementById('btnDetectGps')?.addEventListener('click', detectLocationByGps);
+            document.getElementById('btnGpsQibla')?.addEventListener('click', detectLocationByGps);
 
             const offsetInput = document.getElementById('inputScheduleOffsetMin');
             if (offsetInput) {
@@ -3527,59 +3353,51 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             syncInstalledPwaHeader();
             window.addEventListener('appinstalled', syncInstalledPwaHeader);
         }
-// Navigasi Bawah Khusus Mobile: Beranda vs Al-Qur'an
-        let activeMobileTab = 'beranda';
 
-        function applyMobileNavigationState(tabName) {
-            activeMobileTab = tabName;
-            const isMobile = window.matchMedia('(max-width: 767px)').matches;
-            const quranSec = document.getElementById('quranSection');
-            const mainEl = document.querySelector('main');
-            const btnBeranda = document.getElementById('mobileNavBeranda');
-            const btnQuran = document.getElementById('mobileNavQuran');
+        // --- NAVIGASI 3 TAB UTAMA: SHOLAT, KIBLAT, AL-QUR'AN ---
+        let activeAppTab = 'sholat';
 
-            if (btnBeranda && btnQuran) {
-                if (tabName === 'quran') {
-                    btnQuran.className = 'mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition active:scale-95';
-                    btnBeranda.className = 'mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95';
+        function applyAppNavigationState(tabName) {
+            activeAppTab = tabName;
+            const views = {
+                sholat: document.getElementById('tabViewSholat'),
+                kiblat: document.getElementById('tabViewKiblat'),
+                quran: document.getElementById('tabViewQuran')
+            };
+
+            Object.entries(views).forEach(([key, el]) => {
+                if (!el) return;
+                el.classList.toggle('hidden', key !== tabName);
+            });
+
+            document.querySelectorAll('.app-nav-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-nav-tab') === tabName;
+                const isHeaderBtn = btn.closest('header') !== null;
+                if (isHeaderBtn) {
+                    btn.className = isSelected
+                        ? 'app-nav-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white border border-emerald-600 text-xs font-bold transition'
+                        : 'app-nav-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/80 hover:bg-emerald-100 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 text-xs font-bold transition';
                 } else {
-                    btnBeranda.className = 'mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition active:scale-95';
-                    btnQuran.className = 'mobile-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95';
-                }
-            }
-
-            if (!mainEl || !quranSec) return;
-
-            if (!isMobile) {
-                Array.from(mainEl.children).forEach(child => child.classList.remove('hidden'));
-                return;
-            }
-
-            if (tabName === 'quran') {
-                Array.from(mainEl.children).forEach(child => {
-                    child.classList.toggle('hidden', child.id !== 'quranSection');
-                });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                Array.from(mainEl.children).forEach(child => {
-                    child.classList.toggle('hidden', child.id === 'quranSection');
-                });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        function initMobileBottomNavigation() {
-            document.getElementById('mobileNavBeranda')?.addEventListener('click', () => applyMobileNavigationState('beranda'));
-            document.getElementById('mobileNavQuran')?.addEventListener('click', () => applyMobileNavigationState('quran'));
-            document.querySelector('a[href="#quranSection"]')?.addEventListener('click', (e) => {
-                if (window.matchMedia('(max-width: 767px)').matches) {
-                    e.preventDefault();
-                    applyMobileNavigationState('quran');
+                    btn.className = isSelected
+                        ? 'app-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white shadow-md shadow-emerald-600/25 transition active:scale-95'
+                        : 'app-nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition active:scale-95';
                 }
             });
-            window.addEventListener('resize', () => applyMobileNavigationState(activeMobileTab));
-            applyMobileNavigationState(activeMobileTab);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        function initAppBottomNavigation() {
+            document.querySelectorAll('.app-nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = btn.getAttribute('data-nav-tab') || 'sholat';
+                    applyAppNavigationState(target);
+                });
+            });
+            applyAppNavigationState('sholat');
+        }
+
         // Bootstrap Aplikasi
         window.addEventListener('DOMContentLoaded', async () => {
             const savedTheme = localStorage.getItem('nida_theme');
@@ -3632,7 +3450,8 @@ document.getElementById('btnQuickBookmarkHere')?.addEventListener('click', () =>
             await loadProvinsi(false);
             initConditionalPreAlertControls();
             await initQuranSection();
-            initMobileBottomNavigation();
+            initAppBottomNavigation();
+
             if (!localStorage.getItem('nida_kabkota')) {
                 await detectLocationByGps();
             }

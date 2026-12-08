@@ -17,7 +17,7 @@
     <link id="dynamicFavicon" rel="icon" type="image/png" sizes="300x300" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
     <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1zWWZJYNVI3jhcNDTNTZT8qm-fmGo0P0P=w300">
-
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet"> 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -100,6 +100,119 @@
             #prayerCardsGrid > div {
                 padding: 0.75rem;
             }
+        }
+        /* === UI Al-Qur'an yang Lebih Rapi === */
+        #quranSurahVersesList {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding: 0.25rem 0.25rem 1rem 0.25rem;
+            scrollbar-gutter: stable;
+        }
+        @media (min-width: 768px) {
+            #quranSurahVersesList {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        #quranSurahVersesList > div {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            transition: all 0.2s ease;
+            line-height: 1.6;
+        }
+        #quranSurahVersesList > div:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(255, 255, 255, 0.85);
+        }
+        .dark #quranSurahVersesList > div {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+        .dark #quranSurahVersesList > div:hover {
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        /* Pemisah visual antar ayat */
+        #quranSurahVersesList > div + div {
+            position: relative;
+        }
+
+        /* === PERBAIKAN UX AL-QUR'AN === */
+        #quranVersesListWrapper {
+            animation: fadeInUp 0.3s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #quranSurahVersesList > div {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 5rem;
+        }
+
+        #quranSurahVersesList > div .ayat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px dashed rgba(16, 185, 129, 0.25);
+        }
+
+        #quranSurahVersesList > div .ayat-header .ayat-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #059669;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .dark #quranSurahVersesList > div .ayat-header .ayat-label {
+            color: #34d399;
+        }
+
+        /* Arab dan terjemahan dalam daftar ayat */
+        #quranSurahVersesList .ayat-arabic {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 1.35rem;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+            margin-bottom: 0.5rem;
+            color: #064e3b;
+        }
+        .dark #quranSurahVersesList .ayat-arabic {
+            color: #fef3c7;
+        }
+        #quranSurahVersesList .ayat-translation {
+            font-size: 0.75rem;
+            color: #64748b;
+            line-height: 1.5;
+            border-top: 1px dashed rgba(16, 185, 129, 0.3);
+            padding-top: 0.5rem;
+        }
+        .dark #quranSurahVersesList .ayat-translation {
+            color: #94a3b8;
+            border-top-color: rgba(16, 185, 129, 0.3);
+        }
+        #quranSurahVersesList .ayat-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background: #065f46;
+            color: #fbbf24;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.5rem;
         }
         @media (max-height: 540px) and (orientation: landscape) {
             #adzanAlertModal > div,
@@ -662,9 +775,9 @@
                         <span id="textQuranTranslation">Sembunyikan Terjemah</span>
                     </button>
 
-                    <button type="button" id="btnSaveQuranBookmark" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition active:scale-95">
-                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
-                        <span>Tandai Akhir Bacaan</span>
+                    <button type="button" id="btnToggleQuranMode" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/80 hover:bg-amber-100 dark:hover:bg-amber-900 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 text-xs font-bold transition">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        <span id="textQuranMode">Mode Lembaran</span>
                     </button>
 
                     <button type="button" id="btnJumpQuranBookmark" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition active:scale-95">
@@ -704,17 +817,19 @@
                 </div>
 
                 <div class="sm:col-span-3 flex items-end gap-2">
-                    <button type="button" id="btnPrevQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition">
-                        ← Lembar Sblm
+                    <button type="button" id="btnPrevQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        <span>Sebelumnya</span>
                     </button>
-                    <button type="button" id="btnNextQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                        Lembar Brkt →
+                    <button type="button" id="btnNextQuranAyat" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <span>Selanjutnya</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Lembaran Mushaf Aktif -->
-            <div id="quranActiveVerseCard" class="mushaf-sheet p-5 sm:p-7 rounded-3xl border-2 border-amber-400/50 dark:border-emerald-700/70 shadow-inner space-y-4">
+            <div id="quranActiveVerseCard" class="mushaf-sheet p-5 sm:p-8 rounded-3xl border-2 border-amber-400/50 dark:border-emerald-700/70 shadow-inner space-y-5 max-w-3xl mx-auto">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-500/20 dark:border-emerald-800/60">
                     <span id="quranVerseBadge" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-extrabold">
                         QS. Al-Fatihah : 1
@@ -736,22 +851,42 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     <span id="quranSheetCounter">Lembaran 1</span>
                     <div class="flex items-center gap-3">
-                        <button type="button" id="btnPrevMushafPage" class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition">
-                            ← Lembar Sblm
+                        <button type="button" id="btnPrevMushafPage" class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition flex items-center gap-1">
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                            <span>Lembar Sebelumnya</span>
                         </button>
                         <button type="button" id="btnQuickBookmarkHere" class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 hover:underline">
                             <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
                             <span>Simpan di ayat ini</span>
                         </button>
-                        <button type="button" id="btnNextMushafPage" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition">
-                            Lembar Brkt →
+                        <button type="button" id="btnNextMushafPage" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1">
+                            <span>Lembar Berikutnya</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Ringkasan Lembaran Ayat Lain dalam Surat -->
-            <div id="quranSurahVersesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+            <!-- MODE LEMBARAN (Mushaf Style) - Tersembunyi secara default -->
+            <div id="quranMushafView" class="hidden mushaf-sheet p-5 sm:p-8 rounded-3xl border-2 border-amber-400/50 dark:border-emerald-700/70 shadow-inner space-y-4 max-w-4xl mx-auto mt-6">
+                <div class="text-center pb-4 border-b border-amber-500/20 dark:border-emerald-800/60">
+                    <h2 id="mushafSurahTitle" class="font-arabic text-3xl text-emerald-900 dark:text-amber-300 font-bold">سورة الفاتحة</h2>
+                    <p id="mushafSurahMeta" class="text-xs text-slate-500 mt-1">Makkiyah • 7 Ayat</p>
+                </div>
+                <div id="mushafArabicTextContainer" class="font-arabic text-2xl sm:text-3xl leading-[2.5] text-right text-slate-900 dark:text-white" style="text-align: justify; text-align-last: center; direction: rtl;">
+                    <!-- Teks Arab mengalir di sini -->
+                </div>
+                <div class="flex justify-between items-center pt-4 border-t border-amber-500/20 dark:border-emerald-800/60 text-xs font-bold text-slate-500">
+                    <button onclick="prevMushafSurah()" class="px-3 py-1.5 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 transition flex items-center gap-1">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i> Surat Sblm
+                    </button>
+                    <span id="mushafPageIndicator">Halaman 1</span>
+                    <button onclick="nextMushafSurah()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center gap-1">
+                        Surat Brkt <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
         </section>
     </main>
 
@@ -1187,7 +1322,8 @@
             todaySchedule: null,
             isPlayingAudio: false,
             activePlayingAdzanId: null,
-            lastTriggeredKey: '',
+            lastTriggeredKey: localStorage.getItem('nida_last_triggered_key') || '',
+            lastTriggeredDate: localStorage.getItem('nida_last_triggered_date') || '',
             audioUnlocked: false,
             audioCtx: null,
             keepAliveOsc: null,
@@ -1556,12 +1692,20 @@
                 if (!state.isPlayingAudio) return;
 
                 if (mirrorIndex >= candidateUrls.length) {
-                    stopAdzanAudio(false);
+                    state.isPlayingAudio = false;
+                    state.activePlayingAdzanId = null;
+                    updateAudioPlayerUI(false);
                     if (sourceTag) sourceTag.textContent = 'Tidak Tersedia';
                     const reason = !navigator.onLine
                         ? 'Perangkat sedang offline dan belum ada file MP3 adzan lokal yang tersimpan.'
                         : 'Seluruh server audio MP3 sedang tidak merespons atau pemutaran diblokir browser. Klik "Aktifkan Auto-Adzan" atau pilih file MP3 lokal.';
                     openAudioUnavailableModal(reason);
+                    // JANGAN tutup modal adzan — user tetap harus lihat pengumuman waktu sholat
+                    const alertModal = document.getElementById('adzanAlertModal');
+                    if (alertModal) {
+                        alertModal.classList.remove('hidden');
+                        alertModal.classList.add('flex');
+                    }
                     return;
                 }
 
@@ -1637,7 +1781,7 @@
             renderAdzanOptions();
         }
 
-        function triggerPrayerAlert(prayerKey, prayerLabel, prayerTime) {
+        async function triggerPrayerAlert(prayerKey, prayerLabel, prayerTime) {
             const modal = document.getElementById('adzanAlertModal');
             document.getElementById('modalPrayerTitle').textContent = `Waktu ${prayerLabel}`;
             document.getElementById('modalPrayerRegion').textContent = `${state.kabkota} • ${prayerTime}`;
@@ -1654,6 +1798,10 @@
             modal.classList.add('flex');
             lucide.createIcons();
 
+            // Guard: coba unlock audio sekali agar play() tidak ditolak browser
+            if (!state.audioUnlocked) {
+                try { await unlockBrowserAudioAndWakeLock(); } catch (e) {}
+            }
             playAdzanAudio(adzanToPlay);
 
             if ('Notification' in window && Notification.permission === 'granted') {
@@ -2319,14 +2467,27 @@
         function updateQiblaCompassVisual() {
             const dial = document.getElementById('qiblaCompassDial');
             const needle = document.getElementById('qiblaNeedleWrapper');
+
+            // Guard: jika elemen tidak ada, hentikan fungsi
+            if (!dial && !needle) return;
+
+            // Guard: pastikan dua variabel global ini ada
+            const heading = (typeof currentDeviceHeading === 'number') ? currentDeviceHeading : 0;
+            const qiblaDeg = (typeof currentQiblaDeg === 'number') ? currentQiblaDeg : 295;
+
             if (dial) {
-                dial.style.transform = `rotate(${-currentDeviceHeading}deg)`;
+                dial.style.transform = `rotate(${-heading}deg)`;
             }
-            const relativeAngle = ((currentQiblaDeg - currentDeviceHeading) % 360 + 360) % 360;
+
+            const relativeAngle = ((qiblaDeg - heading) % 360 + 360) % 360;
+
             if (needle) {
                 needle.style.transform = `rotate(${relativeAngle}deg)`;
             }
-            checkQiblaAlignment(relativeAngle);
+
+            if (typeof checkQiblaAlignment === 'function') {
+                checkQiblaAlignment(relativeAngle);
+            }
         }
 
         function handleDeviceOrientationEvent(e) {
@@ -3464,6 +3625,922 @@
                 }
             }, 450);
         });
+                // === PATCH: Sembunyikan Ayat Ganda di Daftar Bawah ===
+        // Fungsi ini dipanggil setiap kali daftar ayat dirender ulang
+        function filterDuplicateVerses() {
+            const activeAyat = state.quranCurrentAyat;
+            const listContainer = document.getElementById('quranSurahVersesList');
+            if (!listContainer || !activeAyat) return;
+
+            // Tampilkan semua dulu
+            Array.from(listContainer.children).forEach(el => {
+                el.style.display = '';
+            });
+
+            // Sembunyikan elemen yang memiliki nomor ayat sama dengan ayat aktif
+            Array.from(listContainer.children).forEach(el => {
+                const text = el.textContent || '';
+                // Deteksi pola "Ayat 1", "1. ", ": 1", dll.
+                const patterns = [
+                    new RegExp(`Ayat\\s*${activeAyat}\\b`, 'i'),
+                    new RegExp(`\\b${activeAyat}\\.\\s`, 'i'),
+                    new RegExp(`:\\s*${activeAyat}\\b`, 'i')
+                ];
+                if (patterns.some(p => p.test(text))) {
+                    el.style.display = 'none';
+                }
+            });
+        }
+
+        // Jalankan setiap kali selectQuranAyat berubah dan saat halaman dimuat
+        const originalSelectAyat = document.getElementById('selectQuranAyat');
+        if (originalSelectAyat) {
+            originalSelectAyat.addEventListener('change', () => {
+                setTimeout(filterDuplicateVerses, 100);
+            });
+        }
+
+        // Jalankan filter saat halaman pertama kali dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(filterDuplicateVerses, 500);
+        });
+
+        // Override render jika ada fungsi renderQuranSurahVersesList
+        if (typeof window.renderQuranSurahVersesList === 'function') {
+            const originalRender = window.renderQuranSurahVersesList;
+            window.renderQuranSurahVersesList = function(...args) {
+                originalRender.apply(this, args);
+                setTimeout(filterDuplicateVerses, 50);
+            };
+        }
+                // === FITUR MODE LEMBARAN AL-QUR'AN ===
+        window.isMushafMode = window.isMushafMode || false;
+
+        document.getElementById('btnToggleQuranMode')?.addEventListener('click', () => {
+            isMushafMode = !isMushafMode;
+            const activeCard = document.getElementById('quranActiveVerseCard');
+            const mushafView = document.getElementById('quranMushafView');
+            const versesList = document.getElementById('quranSurahVersesList');
+            const btnText = document.getElementById('textQuranMode');
+
+            if (isMushafMode) {
+                activeCard.classList.add('hidden');
+                versesList.classList.add('hidden');
+                mushafView.classList.remove('hidden');
+                btnText.textContent = 'Mode Terjemah';
+                renderMushafView();
+            } else {
+                activeCard.classList.remove('hidden');
+                versesList.classList.remove('hidden');
+                mushafView.classList.add('hidden');
+                btnText.textContent = 'Mode Lembaran';
+            }
+            lucide.createIcons();
+        });
+
+        function renderMushafView() {
+            if (!state.quranVerses || state.quranVerses.length === 0) return;
+            
+            const surahData = state.quranSurahs.find(s => s.nomor === state.quranCurrentSurah);
+            document.getElementById('mushafSurahTitle').textContent = surahData ? surahData.nama : '';
+            document.getElementById('mushafSurahMeta').textContent = `${surahData ? surahData.tempatTurun : ''} • ${surahData ? surahData.jumlahAyat : 0} Ayat`;
+            
+            // Render teks arab tanpa terjemah, dengan penanda nomor ayat
+            const container = document.getElementById('mushafArabicTextContainer');
+            container.innerHTML = state.quranVerses.map(ayat => {
+                return `<span class="inline-block">${ayat.teksArab} <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-amber-400 text-amber-600 dark:text-amber-400 text-sm mx-1 align-middle font-sans" style="font-size: 0.75rem; vertical-align: middle;">${ayat.nomorAyat}</span></span> `;
+            }).join('');
+            
+            // Scroll ke atas
+            container.scrollTop = 0;
+        }
+
+        // Fungsi navigasi surat di mode mushaf
+        async function prevMushafSurah() {
+            if (state.quranCurrentSurah > 1) {
+                state.quranCurrentSurah--;
+                document.getElementById('selectQuranSurah').value = state.quranCurrentSurah;
+                // Panggil fungsi load surat Anda yang asli di sini
+                if (typeof loadQuranSurah === 'function') await loadQuranSurah(state.quranCurrentSurah);
+                renderMushafView();
+            }
+        }
+
+        async function nextMushafSurah() {
+            if (state.quranCurrentSurah < 114) {
+                state.quranCurrentSurah++;
+                document.getElementById('selectQuranSurah').value = state.quranCurrentSurah;
+                // Panggil fungsi load surat Anda yang asli di sini
+                if (typeof loadQuranSurah === 'function') await loadQuranSurah(state.quranCurrentSurah);
+                renderMushafView();
+            }
+        }
+                // === PATCH FINAL: Sembunyikan Ayat Ganda & Update Counter ===
+        function refreshQuranVersesList() {
+            const listContainer = document.getElementById('quranSurahVersesList');
+            const countBadge = document.getElementById('quranVersesCount');
+            if (!listContainer) return;
+
+            const activeAyat = state.quranCurrentAyat;
+            const totalVerses = state.quranVerses ? state.quranVerses.length : 0;
+            let visibleCount = 0;
+
+            Array.from(listContainer.children).forEach(el => {
+                const text = el.textContent || '';
+                const isDuplicate = activeAyat && (
+                    new RegExp(`Ayat\\s*${activeAyat}\\b`, 'i').test(text) ||
+                    new RegExp(`\\b${activeAyat}\\.\\s`, 'i').test(text) ||
+                    new RegExp(`:\\s*${activeAyat}\\b`, 'i').test(text)
+                );
+
+                if (isDuplicate) {
+                    el.style.display = 'none';
+                } else {
+                    el.style.display = '';
+                    visibleCount++;
+                }
+            });
+
+            if (countBadge) {
+                countBadge.textContent = `${visibleCount} dari ${totalVerses} Ayat`;
+            }
+        }
+
+        // Jalankan saat halaman dimuat & saat ayat berubah
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(refreshQuranVersesList, 800);
+        });
+
+        const ayatSelect = document.getElementById('selectQuranAyat');
+        if (ayatSelect) {
+            ayatSelect.addEventListener('change', () => setTimeout(refreshQuranVersesList, 150));
+        }
+
+        const surahSelect = document.getElementById('selectQuranSurah');
+        if (surahSelect) {
+            surahSelect.addEventListener('change', () => setTimeout(refreshQuranVersesList, 800));
+        }
+
+        // Panggil juga saat tombol navigasi mushaf diklik
+        setTimeout(refreshQuranVersesList, 1500);
+               // === FITUR MODE LEMBARAN AL-QUR'AN (FIXED) ===
+        if (typeof window.isMushafMode === 'undefined') {
+            window.isMushafMode = false;
+        }
+
+        document.getElementById('btnToggleQuranMode')?.addEventListener('click', () => {
+            window.isMushafMode = !window.isMushafMode;
+            const activeCard = document.getElementById('quranActiveVerseCard');
+            const mushafView = document.getElementById('quranMushafView');
+            const versesListWrapper = document.getElementById('quranSurahVersesList')?.parentElement;
+            const btnText = document.getElementById('textQuranMode');
+
+            if (window.isMushafMode) {
+                if (activeCard) activeCard.classList.add('hidden');
+                if (versesListWrapper) versesListWrapper.classList.add('hidden');
+                if (mushafView) mushafView.classList.remove('hidden');
+                if (btnText) btnText.textContent = 'Mode Terjemah';
+                renderMushafView();
+            } else {
+                if (activeCard) activeCard.classList.remove('hidden');
+                if (versesListWrapper) versesListWrapper.classList.remove('hidden');
+                if (mushafView) mushafView.classList.add('hidden');
+                if (btnText) btnText.textContent = 'Mode Lembaran';
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+
+        function renderMushafView() {
+            if (!state.quranVerses || state.quranVerses.length === 0) return;
+            
+            const surahData = state.quranSurahs.find(s => s.nomor === state.quranCurrentSurah);
+            const titleEl = document.getElementById('mushafSurahTitle');
+            const metaEl = document.getElementById('mushafSurahMeta');
+            const container = document.getElementById('mushafArabicTextContainer');
+            const indicator = document.getElementById('mushafPageIndicator');
+
+            if (titleEl) titleEl.textContent = surahData ? surahData.nama : '';
+            if (metaEl) metaEl.textContent = `${surahData ? surahData.tempatTurun : ''} • ${surahData ? surahData.jumlahAyat : 0} Ayat`;
+            
+            if (container) {
+                container.innerHTML = state.quranVerses.map(ayat => {
+                    return `<span class="inline-block">${ayat.teksArab} <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-amber-400 text-amber-600 dark:text-amber-400 text-sm mx-1 align-middle font-sans" style="font-size: 0.75rem; vertical-align: middle;">${ayat.nomorAyat}</span></span> `;
+                }).join('');
+            }
+            if (indicator) indicator.textContent = `Surat ${state.quranCurrentSurah} dari 114`;
+        }
+
+        async function prevMushafSurah() {
+            if (state.quranCurrentSurah > 1) {
+                state.quranCurrentSurah--;
+                const sel = document.getElementById('selectQuranSurah');
+                if (sel) sel.value = state.quranCurrentSurah;
+                if (typeof loadQuranSurah === 'function') await loadQuranSurah(state.quranCurrentSurah);
+                renderMushafView();
+            }
+        }
+
+        async function nextMushafSurah() {
+            if (state.quranCurrentSurah < 114) {
+                state.quranCurrentSurah++;
+                const sel = document.getElementById('selectQuranSurah');
+                if (sel) sel.value = state.quranCurrentSurah;
+                if (typeof loadQuranSurah === 'function') await loadQuranSurah(state.quranCurrentSurah);
+                renderMushafView();
+            }
+        }
+                // ============================================================
+        // === LOGIKA OTOMATISASI AL-QUR'AN (SURAT & AYAT) ===
+        // ============================================================
+
+        // 1. Fungsi untuk merender satu ayat aktif ke kartu utama
+        function renderActiveQuranVerse(surahNomor, ayatNomor) {
+            if (!state.quranVerses || state.quranVerses.length === 0) return;
+
+            // Cari ayat yang sesuai
+            const ayatData = state.quranVerses.find(a => Number(a.nomorAyat) === Number(ayatNomor)) || state.quranVerses[0];
+            if (!ayatData) return;
+
+            // Ambil info surat
+            const surahData = state.quranSurahs.find(s => Number(s.nomor) === Number(surahNomor));
+            const surahName = surahData ? surahData.namaLatin : `Surat ${surahNomor}`;
+
+            // Update Badge & Meta
+            const badge = document.getElementById('quranVerseBadge');
+            if (badge) badge.textContent = `QS. ${surahName} : ${ayatNomor}`;
+
+            const meta = document.getElementById('quranSurahMeta');
+            if (meta) meta.textContent = `Lembaran ${ayatNomor} • Riwayat Hafs • ${state.quranVerses.length} Ayat`;
+
+            // Update Teks Arab & Terjemahan
+            const arabicEl = document.getElementById('quranArabicText');
+            if (arabicEl) arabicEl.textContent = ayatData.teksArab || '';
+
+            const transEl = document.getElementById('quranTranslationText');
+            if (transEl) {
+                transEl.textContent = ayatData.teksIndonesia || '';
+                transEl.style.display = state.quranShowTranslation ? 'block' : 'none';
+            }
+
+            // Update counter lembaran
+            const sheetCounter = document.getElementById('quranSheetCounter');
+            if (sheetCounter) sheetCounter.textContent = `Ayat ${ayatNomor} dari ${state.quranVerses.length}`;
+
+            // Update bookmark info
+            const bookmarkInfo = document.getElementById('quranBookmarkInfo');
+            if (bookmarkInfo && !state.quranBookmark) {
+                bookmarkInfo.textContent = `Penanda akhir bacaan (IndexedDB): Belum ada penanda bacaan.`;
+            }
+        }
+
+        // 2. Fungsi untuk merender daftar semua ayat di bawah
+        function renderQuranVersesList() {
+            const listContainer = document.getElementById('quranSurahVersesList');
+            if (!listContainer || !state.quranVerses) return;
+
+            listContainer.innerHTML = ''; // Kosongkan dulu
+
+            state.quranVerses.forEach(ayat => {
+                // Jangan render ayat yang sedang aktif di kartu utama
+                if (Number(ayat.nomorAyat) === Number(state.quranCurrentAyat)) return;
+
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <div class="ayat-header">
+                        <span class="ayat-label">Ayat ${ayat.nomorAyat}</span>
+                        <span class="ayat-number">${ayat.nomorAyat}</span>
+                    </div>
+                    <div class="ayat-arabic" dir="rtl">${ayat.teksArab || ''}</div>
+                    <div class="ayat-translation">${state.quranShowTranslation ? (ayat.teksIndonesia || '') : ''}</div>
+                `;
+                
+                // Klik untuk lompat ke ayat ini
+                div.style.cursor = 'pointer';
+                div.addEventListener('click', () => {
+                    const selectAyat = document.getElementById('selectQuranAyat');
+                    if (selectAyat) {
+                        selectAyat.value = ayat.nomorAyat;
+                        selectAyat.dispatchEvent(new Event('change'));
+                    }
+                    // Scroll ke atas
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                listContainer.appendChild(div);
+            });
+
+            // Update counter
+            const countBadge = document.getElementById('quranVersesCount');
+            if (countBadge) {
+                countBadge.textContent = `${state.quranVerses.length - 1} Ayat Lainnya`;
+            }
+        }
+
+        // 3. Fungsi untuk memuat data surat dari API
+        async function loadQuranSurahData(surahNomor) {
+            try {
+                // Coba ambil dari cache dulu
+                const cacheKey = `quran_cache_surah_${surahNomor}`;
+                const cached = localStorage.getItem(cacheKey);
+                
+                if (cached) {
+                    try {
+                        const parsed = JSON.parse(cached);
+                        state.quranVerses = parsed.verses;
+                        state.quranSurahs = parsed.surahs || state.quranSurahs;
+                        console.log(`[Quran] Loaded Surat ${surahNomor} dari cache`);
+                        return true;
+                    } catch (e) {}
+                }
+
+                // Fetch dari API
+                const res = await fetch(`${QURAN_API_BASE}/${surahNomor}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                
+                const json = await res.json();
+                const data = json.data || json;
+
+                // Simpan ke state
+                if (data.ayat && Array.isArray(data.ayat)) {
+                    state.quranVerses = data.ayat;
+                } else if (data.verses && Array.isArray(data.verses)) {
+                    state.quranVerses = data.verses;
+                }
+
+                // Simpan ke cache
+                try {
+                    localStorage.setItem(cacheKey, JSON.stringify({
+                        verses: state.quranVerses,
+                        surahs: state.quranSurahs
+                    }));
+                } catch (e) {}
+
+                console.log(`[Quran] Loaded Surat ${surahNomor} dari API, total ${state.quranVerses.length} ayat`);
+                return true;
+            } catch (err) {
+                console.warn(`[Quran] Gagal load Surat ${surahNomor}:`, err.message);
+                
+                // Fallback: generate data dummy minimal 1 ayat
+                if (!state.quranVerses || state.quranVerses.length === 0) {
+                    state.quranVerses = [{
+                        nomorAyat: 1,
+                        teksArab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                        teksIndonesia: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.'
+                    }];
+                }
+                return false;
+            }
+        }
+
+        // 4. Fungsi untuk mengisi dropdown Ayat
+        function populateAyatDropdown(totalAyat) {
+            const select = document.getElementById('selectQuranAyat');
+            if (!select) return;
+
+            select.innerHTML = '';
+            for (let i = 1; i <= totalAyat; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `Ayat ${i}`;
+                select.appendChild(opt);
+            }
+
+            // Set ke ayat aktif saat ini
+            if (state.quranCurrentAyat <= totalAyat) {
+                select.value = state.quranCurrentAyat;
+            } else {
+                select.value = 1;
+                state.quranCurrentAyat = 1;
+            }
+        }
+
+        // 5. Fungsi UTAMA: Refresh tampilan (dipanggil saat ganti surat/ayat)
+        async function refreshQuranView(surahNomor, ayatNomor) {
+            console.log(`[Quran] Refresh view: Surat ${surahNomor}, Ayat ${ayatNomor}`);
+
+            // Update state
+            state.quranCurrentSurah = Number(surahNomor);
+            state.quranCurrentAyat = Number(ayatNomor);
+
+            // Load data surat
+            await loadQuranSurahData(surahNomor);
+
+            // Update dropdown ayat
+            populateAyatDropdown(state.quranVerses.length);
+
+            // Pastikan ayat tidak melebihi total
+            if (state.quranCurrentAyat > state.quranVerses.length) {
+                state.quranCurrentAyat = 1;
+                document.getElementById('selectQuranAyat').value = 1;
+            }
+
+            // Render
+            renderActiveQuranVerse(state.quranCurrentSurah, state.quranCurrentAyat);
+            renderQuranVersesList();
+        }
+
+        // 6. Pasang Event Listener saat halaman siap
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Saat dropdown Surat berubah ---
+            const selectSurah = document.getElementById('selectQuranSurah');
+            // --- Isi dropdown Surat dengan 114 surat ---
+            const selectSurahInit = document.getElementById('selectQuranSurah');
+            if (selectSurahInit && selectSurahInit.options.length <= 1) {
+                // Fetch list surat dari API
+                fetch(QURAN_API_BASE)
+                    .then(res => res.json())
+                    .then(json => {
+                        const surahList = json.data || [];
+                        if (surahList.length > 0) {
+                            selectSurahInit.innerHTML = '';
+                            surahList.forEach(s => {
+                                const opt = document.createElement('option');
+                                opt.value = s.nomor;
+                                opt.textContent = `${s.nomor}. ${s.namaLatin} (${s.nama})`;
+                                selectSurahInit.appendChild(opt);
+                            });
+                            // Set nilai awal
+                            selectSurahInit.value = state.quranCurrentSurah;
+                        }
+                    })
+                    .catch(() => {
+                        // Fallback: isi dengan FALLBACK_SURAHS
+                        selectSurahInit.innerHTML = '';
+                        FALLBACK_SURAHS.forEach(s => {
+                            const opt = document.createElement('option');
+                            opt.value = s.nomor;
+                            opt.textContent = `${s.nomor}. ${s.namaLatin} (${s.nama})`;
+                            selectSurahInit.appendChild(opt);
+                        });
+                    });
+            }
+
+            // --- Saat dropdown Ayat berubah ---
+            const selectAyat = document.getElementById('selectQuranAyat');
+            if (selectAyat) {
+                selectAyat.addEventListener('change', (e) => {
+                    const ayatBaru = Number(e.target.value);
+                    state.quranCurrentAyat = ayatBaru;
+                    renderActiveQuranVerse(state.quranCurrentSurah, state.quranCurrentAyat);
+                    renderQuranVersesList();
+                });
+            }
+
+            // --- Tombol Sebelumnya (Ayat) ---
+            const btnPrevAyat = document.getElementById('btnPrevQuranAyat');
+            if (btnPrevAyat) {
+                btnPrevAyat.addEventListener('click', () => {
+                    if (state.quranCurrentAyat > 1) {
+                        const selectA = document.getElementById('selectQuranAyat');
+                        selectA.value = state.quranCurrentAyat - 1;
+                        selectA.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+
+            // --- Tombol Selanjutnya (Ayat) ---
+            const btnNextAyat = document.getElementById('btnNextQuranAyat');
+            if (btnNextAyat) {
+                btnNextAyat.addEventListener('click', () => {
+                    if (state.quranCurrentAyat < state.quranVerses.length) {
+                        const selectA = document.getElementById('selectQuranAyat');
+                        selectA.value = state.quranCurrentAyat + 1;
+                        selectA.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+
+            // --- Tombol Toggle Terjemahan ---
+            const btnToggleTrans = document.getElementById('btnToggleQuranTranslation');
+            if (btnToggleTrans) {
+                btnToggleTrans.addEventListener('click', () => {
+                    state.quranShowTranslation = !state.quranShowTranslation;
+                    localStorage.setItem('adzanpro_quran_trans', state.quranShowTranslation);
+                    
+                    const textEl = document.getElementById('textQuranTranslation');
+                    if (textEl) textEl.textContent = state.quranShowTranslation ? 'Sembunyikan Terjemah' : 'Tampilkan Terjemah';
+                    
+                    renderActiveQuranVerse(state.quranCurrentSurah, state.quranCurrentAyat);
+                    renderQuranVersesList();
+                });
+            }
+
+            // --- Tombol Navigasi Surat (Prev/Next di bawah) ---
+            const btnPrevMushaf = document.getElementById('btnPrevMushafPage');
+            if (btnPrevMushaf) {
+                btnPrevMushaf.addEventListener('click', () => {
+                    if (state.quranCurrentSurah > 1) {
+                        const selectS = document.getElementById('selectQuranSurah');
+                        selectS.value = state.quranCurrentSurah - 1;
+                        selectS.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+
+            const btnNextMushaf = document.getElementById('btnNextMushafPage');
+            if (btnNextMushaf) {
+                btnNextMushaf.addEventListener('click', () => {
+                    if (state.quranCurrentSurah < 114) {
+                        const selectS = document.getElementById('selectQuranSurah');
+                        selectS.value = state.quranCurrentSurah + 1;
+                        selectS.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+
+            // --- Inisialisasi awal: load Surat 1 (Al-Fatihah) ---
+            setTimeout(async () => {
+                await refreshQuranView(state.quranCurrentSurah, state.quranCurrentAyat);
+            }, 500);
+        });
+                // ============================================================
+        // PATCH: MODE LEMBARAN + HILANGKAN DAFTAR AYAT LENGKAP
+        // Ditempel di akhir script agar menimpa definisi lama (jika ada).
+        // ============================================================
+
+        // 1. Pastikan state global mode lembaran ada
+        if (typeof window.isMushafMode === 'undefined') {
+            window.isMushafMode = false;
+        }
+
+        // 2. Fungsi render mode lembaran (aman & mandiri)
+        window.renderMushafView = function () {
+            const titleEl = document.getElementById('mushafSurahTitle');
+            const metaEl  = document.getElementById('mushafSurahMeta');
+            const container = document.getElementById('mushafArabicTextContainer');
+            const indicator = document.getElementById('mushafPageIndicator');
+
+            if (!container) return;
+
+            if (!state.quranVerses || state.quranVerses.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-500 italic py-6">Memuat teks surat...</p>';
+                return;
+            }
+
+            const surahData = (state.quranSurahs || []).find(s => Number(s.nomor) === Number(state.quranCurrentSurah));
+            if (titleEl) titleEl.textContent = surahData ? surahData.nama : '';
+            if (metaEl)  metaEl.textContent  = surahData
+                ? `${surahData.tempatTurun || ''} • ${surahData.jumlahAyat || state.quranVerses.length} Ayat`
+                : '';
+
+            container.innerHTML = state.quranVerses.map(ayat => {
+                const nomor = ayat.nomorAyat || ayat.nomor || '';
+                const teks  = ayat.teksArab || ayat.arab || '';
+                return `<span class="inline-block">${teks} <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-amber-400 text-amber-600 dark:text-amber-400 mx-1 align-middle font-sans" style="font-size:.75rem;vertical-align:middle;">${nomor}</span></span> `;
+            }).join('');
+
+            if (indicator) indicator.textContent = `Surat ${state.quranCurrentSurah} dari 114`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        };
+
+        // 3. Handler tombol toggle Mode Lembaran
+        (function bindMushafToggle() {
+            const btn = document.getElementById('btnToggleQuranMode');
+            if (!btn) return;
+
+            // Hindari bind ganda
+            if (btn.dataset.mushafBound === '1') return;
+            btn.dataset.mushafBound = '1';
+
+            btn.addEventListener('click', function () {
+                window.isMushafMode = !window.isMushafMode;
+
+                const activeCard = document.getElementById('quranActiveVerseCard');
+                const mushafView = document.getElementById('quranMushafView');
+                const versesWrap = document.getElementById('quranVersesListWrapper');
+                const btnText    = document.getElementById('textQuranMode');
+
+                if (window.isMushafMode) {
+                    if (activeCard) activeCard.classList.add('hidden');
+                    if (versesWrap) versesWrap.classList.add('hidden');
+                    if (mushafView) mushafView.classList.remove('hidden');
+                    if (btnText)    btnText.textContent = 'Mode Terjemah';
+                    window.renderMushafView();
+                } else {
+                    if (activeCard) activeCard.classList.remove('hidden');
+                    if (versesWrap) versesWrap.classList.remove('hidden');
+                    if (mushafView) mushafView.classList.add('hidden');
+                    if (btnText)    btnText.textContent = 'Mode Lembaran';
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            });
+        })();
+
+        // 4. Fungsi navigasi surat untuk mode lembaran (dipanggil dari onclick HTML)
+        window.prevMushafSurah = function () {
+            if (state.quranCurrentSurah > 1) {
+                state.quranCurrentSurah--;
+                const sel = document.getElementById('selectQuranSurah');
+                if (sel) { sel.value = state.quranCurrentSurah; sel.dispatchEvent(new Event('change')); }
+                window.renderMushafView();
+            }
+        };
+        window.nextMushafSurah = function () {
+            if (state.quranCurrentSurah < 114) {
+                state.quranCurrentSurah++;
+                const sel = document.getElementById('selectQuranSurah');
+                if (sel) { sel.value = state.quranCurrentSurah; sel.dispatchEvent(new Event('change')); }
+                window.renderMushafView();
+            }
+        };
+
+        // 5. Pastikan fungsi lama yang menyentuh quranSurahVersesList tidak error
+        //    (karena ID-nya sudah kita hapus dari HTML).
+        (function guardMissingVerseList() {
+            const ids = ['quranSurahVersesList', 'quranVersesCount', 'quranVersesListWrapper'];
+            ids.forEach(id => {
+                // Buat elemen dummy tersembunyi agar kode lama tidak crash
+                if (!document.getElementById(id)) {
+                    const dummy = document.createElement('div');
+                    dummy.id = id;
+                    dummy.style.display = 'none';
+                    document.body.appendChild(dummy);
+                }
+            });
+        })();
+                // ============================================================
+        // PATCH TOTAL AL-QUR'AN — GANTI SURAT, GANTI AYAT, MODE LEMBARAN
+        // Ditempel di akhir <script>. Menimpa fungsi lama agar pasti jalan.
+        // ============================================================
+
+        (function initQuranPanel() {
+            'use strict';
+
+            if (window.__quranPanelInitialized) return;
+            window.__quranPanelInitialized = true;
+
+            // Pastikan state global
+            if (typeof window.isMushafMode === 'undefined') window.isMushafMode = false;
+
+            // ---- 1. LOAD DATA SURAT (dengan cache) ----
+            window.__loadQuranSurahData = async function (surahNomor) {
+                const cacheKey = 'quran_surah_' + surahNomor;
+                const cached = localStorage.getItem(cacheKey);
+                if (cached) {
+                    try {
+                        const parsed = JSON.parse(cached);
+                        state.quranVerses = parsed.verses;
+                        console.log('[Quran] surat', surahNomor, 'dari cache,', state.quranVerses.length, 'ayat');
+                        return true;
+                    } catch (e) {}
+                }
+                try {
+                    const res = await fetch(QURAN_API_BASE + '/' + surahNomor);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const json = await res.json();
+                    const data = json.data || json;
+                    const verses = data.ayat || data.verses || [];
+                    if (verses.length > 0) {
+                        state.quranVerses = verses;
+                        try { localStorage.setItem(cacheKey, JSON.stringify({ verses })); } catch (e) {}
+                        console.log('[Quran] surat', surahNomor, 'dari API,', verses.length, 'ayat');
+                        return true;
+                    }
+                    throw new Error('Data kosong');
+                } catch (err) {
+                    console.warn('[Quran] gagal load surat', surahNomor, ':', err.message);
+                    // Fallback minimal agar tidak kosong
+                    state.quranVerses = [{
+                        nomorAyat: 1,
+                        teksArab: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                        teksIndonesia: 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.'
+                    }];
+                    return false;
+                }
+            };
+
+            // ---- 2. ISI DROPDOWN AYAT ----
+            window.__populateAyatDropdown = function (total) {
+                const sel = document.getElementById('selectQuranAyat');
+                if (!sel) return;
+                sel.innerHTML = '';
+                for (let i = 1; i <= total; i++) {
+                    const opt = document.createElement('option');
+                    opt.value = i;
+                    opt.textContent = 'Ayat ' + i;
+                    sel.appendChild(opt);
+                }
+                if (state.quranCurrentAyat <= total) sel.value = state.quranCurrentAyat;
+                else { sel.value = 1; state.quranCurrentAyat = 1; }
+            };
+
+            // ---- 3. RENDER KARTU AYAT AKTIF ----
+            window.__renderActiveVerse = function () {
+                if (!state.quranVerses || state.quranVerses.length === 0) return;
+                const ayat = state.quranVerses.find(a => Number(a.nomorAyat || a.nomor) === Number(state.quranCurrentAyat)) || state.quranVerses[0];
+                if (!ayat) return;
+
+                const surah = (state.quranSurahs || []).find(s => Number(s.nomor) === Number(state.quranCurrentSurah));
+
+                const badge = document.getElementById('quranVerseBadge');
+                if (badge) badge.textContent = 'QS. ' + (surah ? surah.namaLatin : state.quranCurrentSurah) + ' : ' + state.quranCurrentAyat;
+
+                const meta = document.getElementById('quranSurahMeta');
+                if (meta) meta.textContent = 'Lembaran ' + state.quranCurrentAyat + ' • Riwayat Hafs • ' + state.quranVerses.length + ' Ayat';
+
+                const arabic = document.getElementById('quranArabicText');
+                if (arabic) arabic.textContent = ayat.teksArab || ayat.arab || '';
+
+                const trans = document.getElementById('quranTranslationText');
+                if (trans) {
+                    trans.textContent = ayat.teksIndonesia || ayat.terjemahan || '';
+                    trans.style.display = state.quranShowTranslation ? 'block' : 'none';
+                }
+
+                const sheet = document.getElementById('quranSheetCounter');
+                if (sheet) sheet.textContent = 'Ayat ' + state.quranCurrentAyat + ' dari ' + state.quranVerses.length;
+            };
+
+            // ---- 4. RENDER MODE LEMBARAN ----
+            window.__renderMushaf = function () {
+                const titleEl = document.getElementById('mushafSurahTitle');
+                const metaEl  = document.getElementById('mushafSurahMeta');
+                const cont    = document.getElementById('mushafArabicTextContainer');
+                const ind     = document.getElementById('mushafPageIndicator');
+                if (!cont) return;
+
+                if (!state.quranVerses || state.quranVerses.length === 0) {
+                    cont.innerHTML = '<p class="text-center italic text-slate-500 py-4">Memuat teks surat...</p>';
+                    return;
+                }
+
+                const surah = (state.quranSurahs || []).find(s => Number(s.nomor) === Number(state.quranCurrentSurah));
+                if (titleEl) titleEl.textContent = surah ? surah.nama : '';
+                if (metaEl)  metaEl.textContent  = surah ? ((surah.tempatTurun || '') + ' • ' + (surah.jumlahAyat || state.quranVerses.length) + ' Ayat') : '';
+
+                cont.innerHTML = state.quranVerses.map(a => {
+                    const n = a.nomorAyat || a.nomor || '';
+                    const t = a.teksArab || a.arab || '';
+                    return '<span class="inline-block">' + t +
+                        ' <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-amber-400 text-amber-600 dark:text-amber-400 mx-1 align-middle font-sans" style="font-size:.75rem;vertical-align:middle;">' +
+                        n + '</span></span> ';
+                }).join('');
+
+                if (ind) ind.textContent = 'Surat ' + state.quranCurrentSurah + ' dari 114';
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            };
+
+            // ---- 5. FUNGSI UTAMA: REFRESH SEMUA ----
+            window.__refreshQuranView = async function () {
+                await window.__loadQuranSurahData(state.quranCurrentSurah);
+                window.__populateAyatDropdown(state.quranVerses.length);
+                window.__renderActiveVerse();
+                if (window.isMushafMode) window.__renderMushaf();
+            };
+
+            // ---- 6. BIND SEMUA EVENT (sekali saja) ----
+            // selectQuranSurah
+            const selSurah = document.getElementById('selectQuranSurah');
+            if (selSurah && !selSurah.dataset.bound) {
+                selSurah.dataset.bound = '1';
+                selSurah.addEventListener('change', function (e) {
+                    state.quranCurrentSurah = Number(e.target.value);
+                    state.quranCurrentAyat = 1;
+                    window.__refreshQuranView();
+                });
+            }
+
+            // selectQuranAyat
+            const selAyat = document.getElementById('selectQuranAyat');
+            if (selAyat && !selAyat.dataset.bound) {
+                selAyat.dataset.bound = '1';
+                selAyat.addEventListener('change', function (e) {
+                    state.quranCurrentAyat = Number(e.target.value);
+                    window.__renderActiveVerse();
+                });
+            }
+
+            // btnPrevQuranAyat
+            const btnPrevAyat = document.getElementById('btnPrevQuranAyat');
+            if (btnPrevAyat && !btnPrevAyat.dataset.bound) {
+                btnPrevAyat.dataset.bound = '1';
+                btnPrevAyat.addEventListener('click', function () {
+                    if (state.quranCurrentAyat > 1) {
+                        state.quranCurrentAyat--;
+                        const s = document.getElementById('selectQuranAyat');
+                        if (s) s.value = state.quranCurrentAyat;
+                        window.__renderActiveVerse();
+                    }
+                });
+            }
+
+            // btnNextQuranAyat
+            const btnNextAyat = document.getElementById('btnNextQuranAyat');
+            if (btnNextAyat && !btnNextAyat.dataset.bound) {
+                btnNextAyat.dataset.bound = '1';
+                btnNextAyat.addEventListener('click', function () {
+                    if (state.quranCurrentAyat < state.quranVerses.length) {
+                        state.quranCurrentAyat++;
+                        const s = document.getElementById('selectQuranAyat');
+                        if (s) s.value = state.quranCurrentAyat;
+                        window.__renderActiveVerse();
+                    }
+                });
+            }
+
+            // btnToggleQuranMode
+            const btnMode = document.getElementById('btnToggleQuranMode');
+            if (btnMode && !btnMode.dataset.bound) {
+                btnMode.dataset.bound = '1';
+                btnMode.addEventListener('click', function () {
+                    window.isMushafMode = !window.isMushafMode;
+                    const card = document.getElementById('quranActiveVerseCard');
+                    const view = document.getElementById('quranMushafView');
+                    const txt  = document.getElementById('textQuranMode');
+                    if (window.isMushafMode) {
+                        if (card) card.classList.add('hidden');
+                        if (view) view.classList.remove('hidden');
+                        if (txt)  txt.textContent = 'Mode Terjemah';
+                        window.__renderMushaf();
+                    } else {
+                        if (card) card.classList.remove('hidden');
+                        if (view) view.classList.add('hidden');
+                        if (txt)  txt.textContent = 'Mode Lembaran';
+                    }
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                });
+            }
+
+            // btnToggleQuranTranslation
+            const btnTrans = document.getElementById('btnToggleQuranTranslation');
+            if (btnTrans && !btnTrans.dataset.bound) {
+                btnTrans.dataset.bound = '1';
+                btnTrans.addEventListener('click', function () {
+                    state.quranShowTranslation = !state.quranShowTranslation;
+                    localStorage.setItem('adzanpro_quran_trans', state.quranShowTranslation);
+                    const t = document.getElementById('textQuranTranslation');
+                    if (t) t.textContent = state.quranShowTranslation ? 'Sembunyikan Terjemah' : 'Tampilkan Terjemah';
+                    window.__renderActiveVerse();
+                });
+            }
+
+            // btnPrevMushafPage / btnNextMushafPage (kartu)
+            const btnPrevPage = document.getElementById('btnPrevMushafPage');
+            if (btnPrevPage && !btnPrevPage.dataset.bound) {
+                btnPrevPage.dataset.bound = '1';
+                btnPrevPage.addEventListener('click', function () { if (window.prevMushafSurah) window.prevMushafSurah(); });
+            }
+            const btnNextPage = document.getElementById('btnNextMushafPage');
+            if (btnNextPage && !btnNextPage.dataset.bound) {
+                btnNextPage.dataset.bound = '1';
+                btnNextPage.addEventListener('click', function () { if (window.nextMushafSurah) window.nextMushafSurah(); });
+            }
+
+            // ---- 7. FUNGSI prevMushafSurah & nextMushafSurah (dipanggil onclick HTML) ----
+            window.prevMushafSurah = function () {
+                if (state.quranCurrentSurah > 1) {
+                    state.quranCurrentSurah--;
+                    const s = document.getElementById('selectQuranSurah');
+                    if (s) s.value = state.quranCurrentSurah;
+                    state.quranCurrentAyat = 1;
+                    window.__refreshQuranView();
+                }
+            };
+            window.nextMushafSurah = function () {
+                if (state.quranCurrentSurah < 114) {
+                    state.quranCurrentSurah++;
+                    const s = document.getElementById('selectQuranSurah');
+                    if (s) s.value = state.quranCurrentSurah;
+                    state.quranCurrentAyat = 1;
+                    window.__refreshQuranView();
+                }
+            };
+
+            // ---- 8. ISI DROPDOWN SURAT 1–114 (jika masih hanya 1 opsi) ----
+            if (selSurah && selSurah.options.length <= 1) {
+                fetch(QURAN_API_BASE)
+                    .then(r => r.json())
+                    .then(json => {
+                        const list = json.data || [];
+                        if (list.length > 0) {
+                            selSurah.innerHTML = '';
+                            list.forEach(s => {
+                                const o = document.createElement('option');
+                                o.value = s.nomor;
+                                o.textContent = s.nomor + '. ' + s.namaLatin + ' (' + s.nama + ')';
+                                selSurah.appendChild(o);
+                            });
+                            selSurah.value = state.quranCurrentSurah;
+                        } else throw new Error('kosong');
+                    })
+                    .catch(() => {
+                        selSurah.innerHTML = '';
+                        FALLBACK_SURAHS.forEach(s => {
+                            const o = document.createElement('option');
+                            o.value = s.nomor;
+                            o.textContent = s.nomor + '. ' + s.namaLatin + ' (' + s.nama + ')';
+                            selSurah.appendChild(o);
+                        });
+                        selSurah.value = state.quranCurrentSurah;
+                    });
+            }
+
+            // ---- 9. MUAT AWAL SURAT 1 ----
+            // Tunggu sebentar agar DOM siap, lalu muat Al-Fatihah
+            setTimeout(function () { window.__refreshQuranView(); }, 600);
+
+            console.log('[Quran] Panel initialized. Semua event ter-bind.');
+        })();
     </script>
 </body>
 </html>
